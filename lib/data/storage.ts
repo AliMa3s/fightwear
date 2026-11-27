@@ -1,0 +1,101 @@
+/**
+ * localStorage helpers for the demo. Everything lives under one prefix so
+ * "Demo resetten" can wipe it in one go. Only used inside lib/data and lib/payments.
+ */
+import { createSeed, SEED_VERSION } from '@/data/seed';
+import { setStorageKeyResolver, type DataTopic } from './events';
+
+const PREFIX = 'fastgear:v1:';
+
+export const KEYS = {
+  seeded: 'seeded',
+  products: 'products',
+  users: 'users',
+  orders: 'orders',
+  orderCounter: 'order-counter',
+  cart: 'cart',
+  session: 'session',
+  adminSession: 'admin-session',
+  payments: 'payments',
+} as const;
+
+type Key = (typeof KEYS)[keyof typeof KEYS];
+
+const KEY_TOPICS: Record<Key, DataTopic | 'all'> = {
+  seeded: 'all',
+  products: 'products',
+  users: 'users',
+  orders: 'orders',
+  'order-counter': 'orders',
+  cart: 'cart',
+  session: 'session',
+  'admin-session': 'admin',
+  payments: 'payments',
+};
+
+setStorageKeyResolver((fullKey) => {
+  if (!fullKey.startsWith(PREFIX)) return null;
+  return KEY_TOPICS[fullKey.slice(PREFIX.length) as Key] ?? null;
+});
+
+export class StorageFullError extends Error {
+  constructor() {
+    super('De opslag van deze browser is vol.');
+    this.name = 'StorageFullError';
+  }
+}
+
+function hasStorage(): boolean {
+  try {
+    return typeof window !== 'undefined' && !!window.localStorage;
+  } catch {
+    return false;
+  }
+}
+
+export function readJSON<T>(key: Key, fallback: T): T {
+  if (!hasStorage()) return fallback;
+  try {
+    const raw = window.localStorage.getItem(PREFIX + key);
+    return raw === null ? fallback : (JSON.parse(raw) as T);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeJSON(key: Key, value: unknown): void {
+  if (!hasStorage()) return;
+  try {
+    window.localStorage.setItem(PREFIX + key, JSON.stringify(value));
+  } catch {
+    throw new StorageFullError();
+  }
+}
+
+export function removeKey(key: Key): void {
+  if (!hasStorage()) return;
+  window.localStorage.removeItem(PREFIX + key);
+}
+
+/** Remove every key of this demo from localStorage. */
+export function clearAllKeys(): void {
+  if (!hasStorage()) return;
+  const keys: string[] = [];
+  for (let i = 0; i < window.localStorage.length; i++) {
+    const key = window.localStorage.key(i);
+    if (key?.startsWith(PREFIX)) keys.push(key);
+  }
+  keys.forEach((key) => window.localStorage.removeItem(key));
+}
+
+/** Load the seed data on the very first visit (or after a reset). */
+export function ensureSeeded(): void {
+  if (!hasStorage()) return;
+  if (window.localStorage.getItem(PREFIX + KEYS.seeded) !== null) return;
+  const seed = createSeed(new Date());
+  writeJSON(KEYS.products, seed.products);
+  writeJSON(KEYS.users, seed.users);
+  writeJSON(KEYS.orders, seed.orders);
+  writeJSON(KEYS.orderCounter, seed.orderCounter);
+  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString() });
+}

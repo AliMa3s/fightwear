@@ -1,0 +1,710 @@
+/**
+ * Seed data loaded on the first visit (and after "Demo resetten").
+ * Demo accounts all use the password "demo1234" (stored as a PBKDF2 hash).
+ */
+import { siteConfig } from '@/config/site';
+import { ONE_SIZE_ID, variantIdFromLabel } from '@/lib/catalog';
+import type { StoredUser } from '@/lib/data/users';
+import { includedVat } from '@/lib/format';
+import { getPrice } from '@/lib/pricing';
+import type {
+  CustomerType,
+  DeliveryMethod,
+  Order,
+  OrderLine,
+  OrderStatus,
+  PaymentMethod,
+  Product,
+  ProductImage,
+  ProductVariant,
+  ShippingAddress,
+} from '@/lib/types';
+
+export const SEED_VERSION = 1;
+
+const DAY = 24 * 60 * 60 * 1000;
+
+const sizes = (entries: Array<[label: string, stock: number]>): ProductVariant[] =>
+  entries.map(([label, stock]) => ({ id: variantIdFromLabel(label), label, stock }));
+
+const oneSize = (stock: number): ProductVariant[] => [{ id: ONE_SIZE_ID, label: 'Eén maat', stock }];
+
+const photo = (slot: string, alt: string): ProductImage => ({ kind: 'static', src: `products/${slot}`, alt });
+
+type SeedProduct = Omit<Product, 'createdAt' | 'updatedAt'> & { ageDays: number };
+
+const PRODUCTS: SeedProduct[] = [
+  // ——— Handschoenen ———
+  {
+    id: 'pro-sparring-bokshandschoenen',
+    name: 'Pro Sparring Bokshandschoenen',
+    category: 'handschoenen',
+    description:
+      'Onze stevigste sparringhandschoen. Een meerlaagse schuimkern vangt de klappen op — voor jou én je sparringpartner — en de lange klittenbandsluiting geeft je pols extra steun.\n\nDe ademende voering blijft koel tijdens lange trainingen. Ideaal voor kickboksen, boksen en Muay Thai.',
+    images: [
+      photo('gloves-black-1', 'Zwarte bokshandschoenen'),
+      photo('gloves-black-2', 'Zwarte bokshandschoenen in gebruik tijdens de training'),
+    ],
+    price: 6995,
+    discount: { memberPrice: 5995, staffPrice: 5495 },
+    variantKind: 'gewicht',
+    variants: sizes([
+      ['10 oz', 4],
+      ['12 oz', 7],
+      ['14 oz', 5],
+      ['16 oz', 3],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 1,
+    ageDays: 120,
+  },
+  {
+    id: 'velocity-muay-thai-handschoenen',
+    name: 'Velocity Muay Thai Handschoenen',
+    category: 'handschoenen',
+    description:
+      'Thaise stijl met een compacte vuist en een flexibele handpalm, zodat clinchen en catchen vlot gaan. Synthetisch leer met extra vulling op de knokkels.\n\nEen handschoen die meegaat van je eerste les tot je eerste wedstrijd.',
+    images: [photo('gloves-white-1', 'Lichte Muay Thai handschoenen')],
+    price: 7995,
+    discount: { memberPrice: 7195, staffPrice: 6495 },
+    variantKind: 'gewicht',
+    variants: sizes([
+      ['10 oz', 3],
+      ['12 oz', 5],
+      ['14 oz', 4],
+      ['16 oz', 2],
+    ]),
+    visible: true,
+    badge: 'nieuw',
+    sortOrder: 2,
+    ageDays: 6,
+  },
+  {
+    id: 'strike-trainingshandschoenen',
+    name: 'Strike Trainingshandschoenen',
+    category: 'handschoenen',
+    description:
+      'Allround trainingshandschoen voor wie twee of drie keer per week traint. Duurzaam synthetisch leer, een voorgevormde vuist en een brede sluiting die je ook alleen snel dichtmaakt.\n\nPerfect voor zakwerk, pads en lichte sparring.',
+    images: [
+      photo('gloves-red-1', 'Rode bokshandschoenen'),
+      photo('gloves-red-2', 'Rode bokshandschoenen van dichtbij'),
+    ],
+    price: 4995,
+    discount: { memberPrice: 4495, staffPrice: 3995 },
+    variantKind: 'gewicht',
+    variants: sizes([
+      ['10 oz', 6],
+      ['12 oz', 8],
+      ['14 oz', 2],
+      ['16 oz', 0],
+    ]),
+    visible: true,
+    badge: 'sale',
+    sortOrder: 3,
+    ageDays: 200,
+  },
+  {
+    id: 'junior-bokshandschoenen',
+    name: 'Junior Bokshandschoenen',
+    category: 'handschoenen',
+    description:
+      'Lichte handschoenen voor jonge vechters van 5 tot 14 jaar. Extra zachte vulling, een korte manchet die kinderen zelf kunnen sluiten en een binnenkant die makkelijk droogt.',
+    images: [photo('gloves-kids-1', 'Kleine bokshandschoenen voor kinderen')],
+    price: 2995,
+    discount: { memberPrice: 2595, staffPrice: 2395 },
+    variantKind: 'gewicht',
+    variants: sizes([
+      ['6 oz', 8],
+      ['8 oz', 6],
+      ['10 oz', 4],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 9,
+    ageDays: 90,
+  },
+
+  // ——— Kleding ———
+  {
+    id: 'club-t-shirt-fight-academy',
+    name: 'Club T-shirt Fight Academy',
+    category: 'kleding',
+    description:
+      'Het officiële clubshirt van Fight Academy Deinze. Zacht, stevig katoen met een rechte pasvorm die mooi blijft, ook na veel wasbeurten.\n\nVoor op training, op wedstrijddagen of gewoon in het weekend.',
+    images: [
+      photo('tee-black-1', 'Zwart T-shirt'),
+      photo('tee-black-2', 'Sporter in een zwart T-shirt'),
+    ],
+    price: 2495,
+    discount: { memberPrice: 1995, staffPrice: 1495 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 4],
+      ['S', 9],
+      ['M', 12],
+      ['L', 10],
+      ['XL', 6],
+      ['XXL', 2],
+      ['116', 3],
+      ['128', 5],
+      ['140', 6],
+      ['152', 4],
+      ['164', 2],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 4,
+    ageDays: 150,
+  },
+  {
+    id: 'club-hoodie',
+    name: 'Club Hoodie',
+    category: 'kleding',
+    description:
+      'Warme hoodie met een geborstelde binnenkant, een ruime kangoeroezak en een dubbel gevoerde kap.\n\nHét stuk om in op te warmen of om na de training warm naar huis te gaan.',
+    images: [
+      photo('hoodie-black-1', 'Zwarte hoodie'),
+      photo('hoodie-black-2', 'Sporter in een donkere hoodie'),
+    ],
+    price: 5495,
+    discount: { memberPrice: 4795, staffPrice: 4295 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 2],
+      ['S', 5],
+      ['M', 7],
+      ['L', 6],
+      ['XL', 3],
+      ['XXL', 1],
+      ['128', 3],
+      ['140', 4],
+      ['152', 2],
+      ['164', 2],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 5,
+    ageDays: 100,
+  },
+  {
+    id: 'performance-training-tee',
+    name: 'Performance Training Tee',
+    category: 'kleding',
+    description:
+      'Licht, sneldrogend en ademend: dit shirt voert zweet af tijdens de zwaarste rondes. Platte naden, zodat niets schuurt onder je bescherming of tijdens het clinchen.',
+    images: [photo('tee-performance-1', 'Grijs sportshirt')],
+    price: 2995,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 3],
+      ['S', 6],
+      ['M', 8],
+      ['L', 8],
+      ['XL', 4],
+      ['XXL', 2],
+    ]),
+    visible: true,
+    badge: 'nieuw',
+    sortOrder: 6,
+    ageDays: 4,
+  },
+  {
+    id: 'fast-zip-hoodie',
+    name: 'FAST Zip Hoodie',
+    category: 'kleding',
+    description:
+      'Hoodie met een volledige rits en zakken waarin je sleutels veilig zitten. Getailleerde pasvorm in een soepele katoenmix die niet uitlubbert.',
+    images: [photo('hoodie-zip-grey-1', 'Grijze hoodie met rits')],
+    price: 5995,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 2],
+      ['S', 4],
+      ['M', 5],
+      ['L', 5],
+      ['XL', 2],
+      ['XXL', 0],
+    ]),
+    visible: true,
+    badge: 'nieuw',
+    sortOrder: 7,
+    ageDays: 9,
+  },
+  {
+    id: 'kickboks-short',
+    name: 'Kickboks Short',
+    category: 'kleding',
+    description:
+      'Korte fightshort met zijsplitten voor maximale beenvrijheid bij trappen en knieën. Brede elastische tailleband en lichte, sneldrogende stof.',
+    images: [photo('shorts-kickbox-1', 'Zwarte fightshort')],
+    price: 3495,
+    discount: { memberPrice: 2995, staffPrice: 2695 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 3],
+      ['S', 5],
+      ['M', 6],
+      ['L', 4],
+      ['XL', 3],
+      ['XXL', 1],
+      ['140', 3],
+      ['152', 3],
+      ['164', 2],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 8,
+    ageDays: 75,
+  },
+  {
+    id: 'oversized-t-shirt-train-hard',
+    name: 'Oversized T-shirt Train Hard',
+    category: 'kleding',
+    description:
+      'Ruim gesneden shirt in zwaar katoen (240 g/m²) met verlaagde schouders. Voor en na de training — of gewoon omdat het goed zit.',
+    images: [photo('tee-oversized-1', 'Oversized T-shirt')],
+    price: 3295,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 2],
+      ['S', 4],
+      ['M', 6],
+      ['L', 5],
+      ['XL', 3],
+      ['XXL', 2],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 10,
+    ageDays: 45,
+  },
+  {
+    id: 'muay-thai-short-siam',
+    name: 'Muay Thai Short Siam',
+    category: 'kleding',
+    description:
+      'Traditionele Thaise short in glanzend satijn met een brede tailleband. Extra kort gesneden, zodat je vrij kan trappen en knieën.',
+    images: [photo('shorts-muaythai-red-1', 'Muay Thai short')],
+    price: 3995,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 2],
+      ['S', 4],
+      ['M', 5],
+      ['L', 3],
+      ['XL', 2],
+      ['128', 2],
+      ['140', 3],
+      ['152', 2],
+    ]),
+    visible: true,
+    badge: 'nieuw',
+    sortOrder: 11,
+    ageDays: 12,
+  },
+  {
+    id: 'kids-t-shirt-little-fighter',
+    name: 'Kids T-shirt Little Fighter',
+    category: 'kleding',
+    description:
+      'Stevig katoenen shirt voor de kidslessen. Wasbaar op 40 °C en gemaakt om lang mee te gaan — ook na heel veel trainingen.',
+    images: [photo('tee-kids-1', 'T-shirt voor kinderen')],
+    price: 1795,
+    discount: { memberPrice: 1495, staffPrice: 1295 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['116', 5],
+      ['128', 7],
+      ['140', 6],
+      ['152', 4],
+      ['164', 3],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 12,
+    ageDays: 60,
+  },
+  {
+    id: 'muay-thai-short-classic',
+    name: 'Muay Thai Short Classic',
+    category: 'kleding',
+    description:
+      'De klassieker in donker satijn. Lichtgewicht, sterk gestikt en gemaakt voor duizenden trappen.',
+    images: [photo('shorts-muaythai-black-1', 'Donkere Muay Thai short')],
+    price: 3495,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 1],
+      ['S', 3],
+      ['M', 2],
+      ['L', 2],
+      ['XL', 1],
+    ]),
+    visible: true,
+    badge: 'sale',
+    sortOrder: 14,
+    ageDays: 240,
+  },
+
+  // ——— Bescherming ———
+  {
+    id: 'scheenbeschermers-pro',
+    name: 'Scheenbeschermers Pro',
+    category: 'bescherming',
+    description:
+      'Scheen- en wreefbeschermers met een dikke schuimlaag en een anatomische vorm die niet verschuift. Twee brede klittenbanden en een elastische voetlus houden alles op zijn plaats.',
+    images: [photo('shin-guards-1', 'Scheenbeschermers')],
+    price: 6495,
+    discount: { memberPrice: 5795, staffPrice: 5295 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['S', 3],
+      ['M', 5],
+      ['L', 4],
+      ['XL', 2],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 13,
+    ageDays: 110,
+  },
+  {
+    id: 'hoofdbeschermer-sparring',
+    name: 'Hoofdbeschermer Sparring',
+    category: 'bescherming',
+    description:
+      'Open hoofdbeschermer die voorhoofd, wangen en kin beschermt zonder je zicht te beperken. Verstelbaar aan de achterkant en met een zachte binnenvoering.',
+    images: [photo('headgear-1', 'Hoofdbeschermer voor sparring')],
+    price: 5995,
+    discount: { memberPrice: 5395, staffPrice: 4995 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['S', 2],
+      ['M', 4],
+      ['L', 3],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 15,
+    ageDays: 130,
+  },
+  {
+    id: 'gebitsbeschermer',
+    name: 'Gebitsbeschermer',
+    category: 'bescherming',
+    description:
+      'Kookbare gebitsbeschermer die je thuis zelf op maat vormt. Inclusief bewaardoosje. Verplicht bij sparring — ook voor de kids.',
+    images: [photo('mouthguard-1', 'Gebitsbeschermer')],
+    price: 1295,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['Junior', 12],
+      ['Senior', 18],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 16,
+    ageDays: 180,
+  },
+
+  // ——— Accessoires ———
+  {
+    id: 'bandages',
+    name: 'Bandages',
+    category: 'accessoires',
+    description:
+      'Semi-elastische bandages met duimlus en klittenband. Ze beschermen je polsen en knokkels onder je handschoenen.\n\n2,5 m voor kids, 3,5 m voor jongeren en 4,5 m voor volwassenen.',
+    images: [
+      photo('handwraps-1', 'Opgerolde bandages'),
+      photo('handwraps-2', 'Handen die worden ingetaped met bandages'),
+    ],
+    price: 995,
+    discount: { memberPrice: 795, staffPrice: 695 },
+    variantKind: 'maat',
+    variants: sizes([
+      ['2,5 m', 14],
+      ['3,5 m', 10],
+      ['4,5 m', 22],
+    ]),
+    visible: true,
+    badge: null,
+    sortOrder: 17,
+    ageDays: 160,
+  },
+  {
+    id: 'fight-bag-sporttas',
+    name: 'Fight Bag Sporttas 45 L',
+    category: 'accessoires',
+    description:
+      'Ruime sporttas met een apart schoenenvak en een geventileerd vak voor natte handschoenen. Waterafstotend en met een gewatteerde schouderband.',
+    images: [photo('bag-1', 'Zwarte sporttas')],
+    price: 4495,
+    discount: null,
+    variantKind: 'geen',
+    variants: oneSize(7),
+    visible: true,
+    badge: null,
+    sortOrder: 18,
+    ageDays: 80,
+  },
+  {
+    id: 'drinkfles-750-ml',
+    name: 'Drinkfles 750 ml',
+    category: 'accessoires',
+    description:
+      'Dubbelwandige roestvrijstalen fles die je water urenlang koud houdt. Lekvrije dop — past in elke sporttas.',
+    images: [photo('bottle-1', 'Sportdrinkfles')],
+    price: 1495,
+    discount: null,
+    variantKind: 'geen',
+    variants: oneSize(15),
+    visible: true,
+    badge: null,
+    sortOrder: 19,
+    ageDays: 30,
+  },
+  {
+    id: 'speed-springtouw',
+    name: 'Speed Springtouw',
+    category: 'accessoires',
+    description:
+      'Snel springtouw met kogellagers en een verstelbare kabel. Ideaal voor je warming-up en om aan je conditie te werken.',
+    images: [photo('jumprope-1', 'Springtouw')],
+    price: 1295,
+    discount: null,
+    variantKind: 'geen',
+    variants: oneSize(2),
+    visible: true,
+    badge: null,
+    sortOrder: 20,
+    ageDays: 140,
+  },
+];
+
+// Password for every demo account: "demo1234".
+const USERS: Array<Omit<StoredUser, 'createdAt'> & { ageDays: number }> = [
+  {
+    id: 'user_demo_lid',
+    name: 'Sofie Vermeulen',
+    email: 'lid@demo.be',
+    phone: '0470 12 34 56',
+    childName: 'Lotte — kids kickboks woensdag',
+    customerType: 'abonnee',
+    passwordHash: 'pbkdf2-sha256$100000$eSJwWh2vbpxXR3MiyG6K3w==$20JLp0uNduYsMkddvIb/q6L4kBFXL6oY4bIJhfZr9zY=',
+    ageDays: 64,
+  },
+  {
+    id: 'user_demo_personeel',
+    name: 'Kevin Claes',
+    email: 'personeel@demo.be',
+    phone: '0486 55 44 33',
+    childName: '',
+    customerType: 'personeel',
+    passwordHash: 'pbkdf2-sha256$100000$YKuQb26gH+3G3T4fE/w1kw==$rtBwqmMqdWDN2PLE9l3sLi+Yx8wMPsD4GggmH+TsOuM=',
+    ageDays: 210,
+  },
+  {
+    id: 'user_demo_klant',
+    name: 'Jonas De Smet',
+    email: 'klant@demo.be',
+    phone: '0499 87 65 43',
+    childName: '',
+    customerType: 'klant',
+    passwordHash: 'pbkdf2-sha256$100000$ado+q2M0j32yBo11r2zK0w==$celIktzfAwvCtct5y7jxsTdKXBxgKabEmyyiAeuOfp8=',
+    ageDays: 12,
+  },
+  {
+    id: 'user_demo_amira',
+    name: 'Amira El Idrissi',
+    email: 'amira@demo.be',
+    phone: '0472 33 22 11',
+    childName: '',
+    customerType: 'abonnee',
+    passwordHash: 'pbkdf2-sha256$100000$iEQ2vSX9hMka1qM9YhlIgw==$N2cHLfVspz1h3WQqVz7A4EIkyzH5Ie83OOOsHRMQp08=',
+    ageDays: 35,
+  },
+  {
+    id: 'user_demo_thomas',
+    name: 'Thomas Van den Broeck',
+    email: 'thomas@demo.be',
+    phone: '',
+    childName: '',
+    customerType: 'klant',
+    passwordHash: 'pbkdf2-sha256$100000$6tQjHBy4irbL0/DZChuj5w==$rN2YfGQuANvj2mzp+1/fWXxjYE8OsTqZcY2tyn9WD3I=',
+    ageDays: 20,
+  },
+  {
+    id: 'user_demo_noah',
+    name: 'Nathalie Peeters',
+    email: 'nathalie@demo.be',
+    phone: '0468 10 20 30',
+    childName: 'Noah — juniors zaterdag',
+    customerType: 'klant',
+    passwordHash: 'pbkdf2-sha256$100000$llcQoKEe3aPuCYzbQWACNg==$PapXzpBjua6f6pN3SaTw8omxF0tllgJv62RRCpXQogE=',
+    ageDays: 3,
+  },
+];
+
+interface SeedOrder {
+  number: number;
+  userId: string;
+  hoursAgo: number;
+  status: OrderStatus;
+  delivery: DeliveryMethod;
+  address?: ShippingAddress;
+  paymentMethod: PaymentMethod;
+  note?: string;
+  lines: Array<[productId: string, variantLabel: string | null, quantity: number]>;
+  /** Extra status steps after "betaald", with hours after the order. */
+  steps?: Array<[status: OrderStatus, hoursLater: number]>;
+}
+
+const ORDERS: SeedOrder[] = [
+  {
+    number: 1001,
+    userId: 'user_demo_thomas',
+    hoursAgo: 15 * 24,
+    status: 'afgehaald',
+    delivery: 'afhalen',
+    paymentMethod: 'bancontact',
+    lines: [
+      ['club-t-shirt-fight-academy', 'M', 1],
+      ['bandages', '4,5 m', 2],
+    ],
+    steps: [
+      ['klaar', 20],
+      ['afgehaald', 70],
+    ],
+  },
+  {
+    number: 1002,
+    userId: 'user_demo_amira',
+    hoursAgo: 6 * 24,
+    status: 'verzonden',
+    delivery: 'verzending',
+    address: { street: 'Kortrijksesteenweg 120', postalCode: '9000', city: 'Gent' },
+    paymentMethod: 'wero',
+    lines: [['velocity-muay-thai-handschoenen', '10 oz', 1]],
+    steps: [['verzonden', 26]],
+  },
+  {
+    number: 1003,
+    userId: 'user_demo_lid',
+    hoursAgo: 2 * 24,
+    status: 'klaar',
+    delivery: 'afhalen',
+    paymentMethod: 'bancontact',
+    note: 'Ik kom woensdag na de kidsles.',
+    lines: [
+      ['junior-bokshandschoenen', '8 oz', 1],
+      ['kids-t-shirt-little-fighter', '128', 1],
+    ],
+    steps: [['klaar', 18]],
+  },
+  {
+    number: 1004,
+    userId: 'user_demo_noah',
+    hoursAgo: 22,
+    status: 'betaald',
+    delivery: 'afhalen',
+    paymentMethod: 'bancontact',
+    lines: [
+      ['kickboks-short', '152', 1],
+      ['gebitsbeschermer', 'Junior', 1],
+    ],
+  },
+  {
+    number: 1005,
+    userId: 'user_demo_klant',
+    hoursAgo: 3,
+    status: 'betaald',
+    delivery: 'verzending',
+    address: { street: 'Markt 7', postalCode: '9800', city: 'Deinze' },
+    paymentMethod: 'wero',
+    lines: [
+      ['pro-sparring-bokshandschoenen', '14 oz', 1],
+      ['club-hoodie', 'L', 1],
+    ],
+  },
+];
+
+function buildOrder(seed: SeedOrder, products: Product[], users: StoredUser[], now: number): Order {
+  const user = users.find((u) => u.id === seed.userId)!;
+  const createdAt = now - seed.hoursAgo * 60 * 60 * 1000;
+  const lines: OrderLine[] = seed.lines.map(([productId, variantLabel, quantity]) => {
+    const product = products.find((p) => p.id === productId)!;
+    const variant = product.variants.find((v) => v.label === variantLabel) ?? product.variants[0];
+    const price = getPrice(product, user.customerType as CustomerType);
+    return {
+      productId,
+      variantId: variant.id,
+      name: product.name,
+      variantLabel: product.variantKind === 'geen' ? null : variant.label,
+      image: product.images[0] ?? null,
+      quantity,
+      unitPrice: price.price,
+      normalUnitPrice: price.normalPrice,
+      priceLabel: price.label,
+    };
+  });
+  const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
+  const shippingCost = seed.delivery === 'verzending' ? siteConfig.shipping.flatRate : 0;
+  const total = subtotal + shippingCost;
+  const at = (hoursLater: number) => new Date(createdAt + hoursLater * 60 * 60 * 1000).toISOString();
+  const history = [{ status: 'betaald' as OrderStatus, at: at(0) }, ...(seed.steps ?? []).map(([status, h]) => ({ status, at: at(h) }))];
+
+  return {
+    id: `order_seed_${seed.number}`,
+    number: `FG-${new Date(createdAt).getFullYear()}-${seed.number}`,
+    paymentId: `tr_seed_${seed.number}`,
+    status: seed.status,
+    history,
+    customer: {
+      userId: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      childName: user.childName,
+      customerType: user.customerType,
+    },
+    lines,
+    delivery: { method: seed.delivery, address: seed.address ?? null },
+    paymentMethod: seed.paymentMethod,
+    note: seed.note ?? '',
+    subtotal,
+    shippingCost,
+    total,
+    vatAmount: includedVat(total),
+    createdAt: at(0),
+    updatedAt: history[history.length - 1].at,
+  };
+}
+
+export function createSeed(nowDate: Date) {
+  const now = nowDate.getTime();
+  const products: Product[] = PRODUCTS.map(({ ageDays, ...product }) => {
+    const created = new Date(now - ageDays * DAY).toISOString();
+    return { ...product, createdAt: created, updatedAt: created };
+  });
+  const users: StoredUser[] = USERS.map(({ ageDays, ...user }) => ({
+    ...user,
+    createdAt: new Date(now - ageDays * DAY).toISOString(),
+  }));
+  const orders = ORDERS.map((order) => buildOrder(order, products, users, now));
+  return { products, users, orders, orderCounter: 1006 };
+}
+
+/** Shown on the login page so the club owner can try member prices quickly. */
+export const DEMO_ACCOUNTS = [
+  { email: 'lid@demo.be', type: 'abonnee' as CustomerType },
+  { email: 'personeel@demo.be', type: 'personeel' as CustomerType },
+  { email: 'klant@demo.be', type: 'klant' as CustomerType },
+];
+export const DEMO_PASSWORD = 'demo1234';

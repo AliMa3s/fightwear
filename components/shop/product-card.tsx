@@ -16,9 +16,11 @@ interface ProductCardProps {
   sizes?: string;
   className?: string;
   onNavigate?: () => void;
+  /** Fade up when scrolled into view (off inside horizontal scrollers). */
+  reveal?: boolean;
 }
 
-export function ProductCard({ product, customerType, priority, sizes, className, onNavigate }: ProductCardProps) {
+export function ProductCard({ product, customerType, priority, sizes, className, onNavigate, reveal = true }: ProductCardProps) {
   const price = getPrice(product, customerType);
   const stock = totalStock(product);
   const soldOut = stock === 0;
@@ -26,7 +28,7 @@ export function ProductCard({ product, customerType, priority, sizes, className,
   const [first, second] = product.images;
 
   return (
-    <article className={cn('group relative', className)}>
+    <article className={cn('group relative', reveal && 'reveal', className)}>
       <Link
         href={routes.product(product.id)}
         onClick={onNavigate}

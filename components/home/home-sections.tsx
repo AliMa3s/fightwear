@@ -43,7 +43,7 @@ export function NewArrivals() {
         <SectionHeading title={t.home.newTitle} text={t.home.newText} action={<SeeAll href={routes.shop()} />} />
       </div>
       <div className="wrap">
-        <ul className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
+        <ul className="reveal no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
           {loading
             ? [0, 1, 2, 3].map((i) => (
                 <li key={i} className={cn('w-[68%] shrink-0 snap-start sm:w-[40%] lg:w-auto', i >= 4 && 'lg:hidden')}>
@@ -56,6 +56,7 @@ export function NewArrivals() {
                     product={product}
                     customerType={user?.customerType ?? null}
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 60vw"
+                    reveal={false}
                   />
                 </li>
               ))}
@@ -89,8 +90,8 @@ export function MemberBlock() {
   const isMember = !!user && user.customerType !== 'klant';
 
   return (
-    <section className="wrap pt-16 sm:pt-24">
-      <div data-theme="dark" className="relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
+    <section className="reveal wrap pt-16 sm:pt-24">
+      <div data-theme="dark" className="shine relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
         <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-ink-50/15 blur-3xl" />
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
           <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>

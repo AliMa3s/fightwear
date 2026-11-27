@@ -384,6 +384,191 @@
   }
 }
 
+/*
+ * ——— Hero motion ———
+ * Subtle and compositor-only (transform/opacity): a slow zoom on the photo, orange
+ * speed streaks that echo the logo spark, a breathing glow and static film grain.
+ * Everything stops for visitors who prefer reduced motion (see below).
+ */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.13) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes hero-streak {
+  0% {
+    transform: translate3d(0, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+  8%,
+  38% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: translate3d(200vw, 0, 0) skewX(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translate3d(-4%, 3%, 0) scale(0.92);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+    opacity: 0.8;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-130%) skewX(-24deg);
+  }
+  35%,
+  100% {
+    transform: translateX(330%) skewX(-24deg);
+  }
+}
+
+.hero-photo {
+  animation: hero-zoom 26s ease-in-out infinite alternate;
+  transform-origin: 62% 38%;
+  will-change: transform;
+}
+
+.hero-streaks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-streaks > span {
+  position: absolute;
+  left: -60vw;
+  height: 2px;
+  width: 50vw;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--accent) 65%, color-mix(in oklab, var(--accent) 35%, white));
+  opacity: 0;
+  animation: hero-streak 7.5s cubic-bezier(0.55, 0, 0.25, 1) infinite;
+}
+.hero-streaks > span:nth-child(1) {
+  top: 23%;
+  animation-delay: 0.8s;
+}
+.hero-streaks > span:nth-child(2) {
+  top: 29%;
+  width: 28vw;
+  height: 1px;
+  animation-delay: 1.25s;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7));
+}
+.hero-streaks > span:nth-child(3) {
+  top: 61%;
+  width: 40vw;
+  animation-delay: 3.4s;
+}
+.hero-streaks > span:nth-child(4) {
+  top: 66%;
+  width: 20vw;
+  height: 1px;
+  animation-delay: 3.7s;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5));
+}
+.hero-streaks > span:nth-child(5) {
+  top: 84%;
+  width: 34vw;
+  animation-delay: 5.6s;
+}
+
+.hero-glow {
+  position: absolute;
+  left: -20%;
+  bottom: -40%;
+  width: 85vmax;
+  height: 85vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 34%, transparent), transparent 72%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: hero-glow 9s ease-in-out infinite alternate;
+}
+
+/* Static film grain: adds texture to dark photo sections. */
+.grain {
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A slow light sweep across a block (used on the member block). */
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.16), transparent);
+  pointer-events: none;
+  animation: shine 8s ease-in-out 2s infinite;
+}
+
+/*
+ * ——— Scroll animations ———
+ * CSS scroll-driven animations: no JavaScript, so content can never get stuck invisible.
+ * Browsers without support (and reduced-motion users) simply see everything immediately.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.25rem, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-out-up {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+}
+
+@keyframes parallax-down {
+  to {
+    transform: translate3d(0, 16vh, 0);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    .scroll-out {
+      animation: scroll-out-up linear both;
+      animation-timeline: view();
+      animation-range: exit 5% exit 85%;
+    }
+    .parallax {
+      animation: parallax-down linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
 /* ——— Motion preferences ——— */
 @media (prefers-reduced-motion: reduce) {
   *,

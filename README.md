@@ -14,6 +14,9 @@ look like and how easy it is to manage.
 - Light and dark mode: follows the visitor's device setting by default; a moon/sun button in the header (shop and admin) and
   a “Weergave: Automatisch / Licht / Donker” choice in the footer and menu override it (remembered per browser, no flash on load).
   Photo sections (hero, category tiles, member block) stay dark in both modes.
+- Motion, kept subtle: the hero has a slow zoom, orange speed streaks, a breathing glow and film grain; while scrolling the
+  hero drifts away with a parallax and sections/product cards fade up into view (CSS scroll-driven animations, no JavaScript).
+  All of it switches off for visitors who prefer reduced motion — e.g. Windows with “Animation effects” turned off.
 - Home with hero, category tiles, new arrivals, member-price block and a link to the club website (`FIGHT_ACADEMY_URL`).
 - Shop with category & size filters (bottom sheet on mobile), search, sorting (aanbevolen / nieuw / prijs) and empty states.
 - Product page: swipeable gallery, size/weight picker, stock indicator (“Nog 3 op voorraad”, “Uitverkocht”), quantity, size guide,
@@ -62,16 +65,21 @@ Node.js 20.9 or newer.
 
 You can also just register a new account and make it a member in **Beheer → Klanten**.
 
-## Deploy to GitHub Pages
+## Deploy (Netlify)
 
-1. Push this repository to GitHub (branch `main`).
-2. In the repository: **Settings → Pages → Build and deployment → Source: “GitHub Actions”**.
-3. Every push to `main` runs `.github/workflows/deploy.yml`: install, lint, typecheck, build, deploy.
+The code stays in a **private** GitHub repository; Netlify builds and hosts the site.
 
-The site is a static export (`output: 'export'`). The workflow sets `NEXT_PUBLIC_BASE_PATH` from GitHub Pages (`/<repo>` for
-`https://<user>.github.io/<repo>/`, empty for a custom domain), and `basePath` / `assetPrefix` / all image paths follow it.
-`npm run build` also runs `scripts/postbuild.mjs`, which writes the route-segment prefetch files under the dotted names the
-Next.js client requests (Next 16 exports them as nested folders, which a plain static host can't map). To test locally:
+1. In Netlify: **Add new project → Import an existing project → GitHub** and pick this repository.
+2. Netlify reads `netlify.toml` (build `npm run build`, publish `out`, Node 22) — just click **Deploy**.
+3. Every push to `main` deploys automatically; pull requests get their own preview link.
+   `.github/workflows/ci.yml` runs lint, typecheck and build on every push as an extra check.
+
+The site is a static export (`output: 'export'`) — no server code. `npm run build` also runs `scripts/postbuild.mjs`, which writes
+the route-segment prefetch files under the dotted names the Next.js client requests (Next 16 exports them as nested folders,
+which a plain static host can't map).
+
+**Other hosts / a sub-path:** the build also works under a sub-path (e.g. GitHub Pages at `https://<user>.github.io/<repo>/`):
+set `NEXT_PUBLIC_BASE_PATH=/<repo>` at build time and `basePath` / `assetPrefix` / all image paths follow it. To test locally:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/fast-gear npm run build

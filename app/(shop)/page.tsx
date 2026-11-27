@@ -14,26 +14,40 @@ export default function HomePage() {
   return (
     <>
       {/* ——— Hero (always dark: text sits on a photo) ——— */}
-      <section data-theme="dark" className="relative isolate overflow-hidden bg-ink-950 text-ink-100">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={asset('/images/hero/hero-main-wide.webp')} width={1920} height={1080} />
-          <img
-            src={asset('/images/hero/hero-main-tall.webp')}
-            alt="Vechtsporter in actie tijdens een training"
-            width={900}
-            height={1200}
-            fetchPriority="high"
-            decoding="sync"
-            className="absolute inset-0 -z-20 size-full object-cover object-[60%_center]"
-          />
-        </picture>
+      {/* overflow-clip (not hidden): keeps the page as the scroll timeline for the scroll effects. */}
+      <section data-theme="dark" className="relative isolate overflow-clip bg-ink-950 text-ink-100">
+        {/* Photo: slow zoom (hero-photo) plus a gentle parallax while scrolling away. */}
+        <div className="parallax absolute inset-0 -z-20">
+          <picture>
+            <source media="(min-width: 768px)" srcSet={asset('/images/hero/hero-main-wide.webp')} width={1920} height={1080} />
+            <img
+              src={asset('/images/hero/hero-main-tall.webp')}
+              alt="Vechtsporter in actie tijdens een training"
+              width={900}
+              height={1200}
+              fetchPriority="high"
+              decoding="sync"
+              className="hero-photo absolute inset-0 size-full object-cover object-[60%_center]"
+            />
+          </picture>
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--ink-950)_8%,rgb(11_11_12/0.86)_42%,rgb(11_11_12/0.35)_74%,rgb(11_11_12/0.5))] md:bg-[linear-gradient(100deg,var(--ink-950)_10%,rgb(11_11_12/0.78)_42%,rgb(11_11_12/0.1)_78%)]"
         />
+        {/* Motion layer: breathing glow, speed streaks (echo the logo spark) and film grain. */}
+        <div aria-hidden="true" className="hero-glow -z-10" />
+        <div aria-hidden="true" className="hero-streaks -z-10">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+        <div aria-hidden="true" className="grain absolute inset-0 -z-10" />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink-950 to-transparent" />
 
-        <div className="wrap flex min-h-[80svh] flex-col justify-end pb-12 pt-36 md:min-h-[min(46rem,calc(100svh-var(--header-h)-2rem))] md:justify-center md:py-24">
+        <div className="scroll-out wrap flex min-h-[80svh] flex-col justify-end pb-12 pt-36 md:min-h-[min(46rem,calc(100svh-var(--header-h)-2rem))] md:justify-center md:py-24">
           <p className="eyebrow animate-fade-up text-accent-ink">{t.home.eyebrow}</p>
           <h1 className="heading mt-4 animate-fade-up text-[clamp(3.75rem,17vw,9.5rem)] leading-[0.84] text-ink-50 [animation-delay:60ms]">
             <span className="block">{t.home.heroTitleLines[0]}</span>
@@ -79,10 +93,10 @@ export default function HomePage() {
 
       {/* ——— Categories ——— */}
       <section className="wrap pt-16 sm:pt-20">
-        <h2 className="heading mb-6 text-4xl text-ink-50 sm:mb-8 sm:text-5xl">{t.home.categoriesTitle}</h2>
+        <h2 className="reveal heading mb-6 text-4xl text-ink-50 sm:mb-8 sm:text-5xl">{t.home.categoriesTitle}</h2>
         <ul data-theme="dark" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {CATEGORY_IDS.map((category) => (
-            <li key={category}>
+            <li key={category} className="reveal">
               <Link
                 href={routes.shop({ categorie: category })}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-ink-900 ring-1 ring-inset ring-ink-50/[0.05]"
@@ -125,7 +139,7 @@ export default function HomePage() {
 
       {/* ——— Club ——— */}
       <section className="wrap pt-20 sm:pt-28">
-        <div className="grid items-center gap-8 overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 md:grid-cols-2 md:gap-0">
+        <div className="reveal grid items-center gap-8 overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 md:grid-cols-2 md:gap-0">
           <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[26rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

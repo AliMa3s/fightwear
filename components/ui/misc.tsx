@@ -119,7 +119,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn('mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
+    <div className={cn('reveal mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
       <div className="min-w-0">
         {eyebrow && <p className="eyebrow mb-2 text-accent-ink">{eyebrow}</p>}
         <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{title}</h2>

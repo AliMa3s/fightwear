@@ -127,6 +127,8 @@ export const nl = {
       'Handschoenen, kledij en bescherming voor kickboksen, boksen en Muay Thai. Gratis afhalen in de club of thuis geleverd.',
     heroCta: 'Shop nu',
     heroCtaSecondary: 'Bekijk handschoenen',
+    heroBadge: 'Officiële clubshop • Fight Academy Deinze • ',
+    scrollCue: 'Scroll',
     usps: [
       { title: 'Gratis afhalen', text: 'Haal je bestelling op in de club' },
       { title: 'Ledenprijzen', text: 'Abonnees betalen automatisch minder' },

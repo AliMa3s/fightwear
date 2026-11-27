@@ -17,7 +17,10 @@ look like and how easy it is to manage.
 - Motion (all CSS, no JavaScript):
   - The FAST GEAR logo drives in on load; every few seconds its orange spark flicks and a glint runs through “GEAR”
     (the spark also zips on hover).
-  - Hero: slow zoom, orange speed streaks, a breathing glow and film grain; it drifts away with a parallax while scrolling.
+  - Hero: the headline lines slide up from a mask and “STA STERK.” lands with a punch; slanted orange speed streaks,
+    rising embers, a rotating club badge, a light sweep over the main button and a scroll cue; slow photo zoom, breathing
+    glow and film grain. On desktop the layers shift with the mouse (`components/home/hero-pointer.tsx`, the only
+    JavaScript involved); while scrolling the hero drifts away with a parallax.
   - Two slanted text bands move across the home page (and get an extra push while you scroll past).
   - While scrolling: the header turns solid with a thin orange progress line, titles slide in with a growing accent line,
     cards arrive one after the other, photos settle into place or drift (parallax). Uses CSS scroll-driven animations.

@@ -16,7 +16,8 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
       </a>
       <DemoBanner />
       <SiteHeader />
-      <main id="inhoud" className="min-h-[60vh]">
+      {/* overflow-x-clip: elements sliding in from the side never cause sideways scrolling. */}
+      <main id="inhoud" className="min-h-[60vh] overflow-x-clip">
         {children}
       </main>
       <SiteFooter />

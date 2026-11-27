@@ -105,6 +105,11 @@ export function MethodBadge({ method, className }: { method: PaymentMethod; clas
   );
 }
 
+/** Short slanted accent bar under a section title; grows in while scrolling (grow-line). */
+export function AccentLine({ className }: { className?: string }) {
+  return <span aria-hidden="true" className={cn('grow-line block h-1 w-14 -skew-x-[24deg] bg-accent', className)} />;
+}
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -119,13 +124,15 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn('reveal mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
-      <div className="min-w-0">
+    <div className={cn('mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
+      {/* Title slides in from the left, the accent line grows, the action comes in from the right. */}
+      <div className="reveal-left min-w-0">
         {eyebrow && <p className="eyebrow mb-2 text-accent-ink">{eyebrow}</p>}
         <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{title}</h2>
+        <AccentLine className="mt-3" />
         {text && <p className="mt-3 max-w-xl text-[15px] text-ink-400">{text}</p>}
       </div>
-      {action && <div className="shrink-0">{action}</div>}
+      {action && <div className="reveal-right shrink-0">{action}</div>}
     </div>
   );
 }

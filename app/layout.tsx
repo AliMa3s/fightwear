@@ -24,11 +24,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: siteConfig.backgroundColorLight },
-    { media: '(prefers-color-scheme: dark)', color: siteConfig.backgroundColor },
-  ],
-  colorScheme: 'dark light',
+  // Light is the default theme; the theme script updates this when a visitor picks dark.
+  themeColor: siteConfig.backgroundColorLight,
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

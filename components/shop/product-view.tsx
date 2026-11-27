@@ -10,7 +10,7 @@ import { useCart } from '@/components/providers/cart-provider';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { ChevronDownIcon, ReturnIcon, RulerIcon, SearchIcon, StoreIcon, TagIcon } from '@/components/ui/icons';
-import { EmptyState, Skeleton } from '@/components/ui/misc';
+import { AccentLine, EmptyState, Skeleton } from '@/components/ui/misc';
 import { QuantityStepper } from '@/components/ui/quantity';
 import { siteConfig } from '@/config/site';
 import { seedCatalog } from '@/data/seed';
@@ -170,7 +170,7 @@ function ProductDetail({ product }: { product: Product }) {
         <div className="mt-4 grid grid-cols-1 gap-8 sm:mt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
           <Gallery images={product.images} badge={product.badge} name={product.name} />
 
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+          <div className="animate-fade-up [animation-delay:80ms] lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
             <p className="eyebrow text-ink-400">{t.categories[product.category].label}</p>
             <h1 className="heading mt-2 text-[clamp(2rem,9.2vw,2.75rem)] text-ink-50 sm:text-[clamp(2.75rem,7vw,3.75rem)] lg:text-[clamp(2.5rem,3.6vw,3.5rem)]">
               {product.name}
@@ -300,7 +300,10 @@ function ProductDetail({ product }: { product: Product }) {
 
         {related.length > 0 && (
           <section className="mt-20 sm:mt-28">
-            <h2 className="heading mb-6 text-4xl text-ink-50 sm:mb-8 sm:text-5xl">{t.product.related}</h2>
+            <div className="reveal-left mb-6 sm:mb-8">
+              <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{t.product.related}</h2>
+              <AccentLine className="mt-3" />
+            </div>
             <ProductGrid>
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} customerType={user?.customerType ?? null} />

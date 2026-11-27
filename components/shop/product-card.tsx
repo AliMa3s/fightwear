@@ -16,11 +16,9 @@ interface ProductCardProps {
   sizes?: string;
   className?: string;
   onNavigate?: () => void;
-  /** Fade up when scrolled into view (off inside horizontal scrollers). */
-  reveal?: boolean;
 }
 
-export function ProductCard({ product, customerType, priority, sizes, className, onNavigate, reveal = true }: ProductCardProps) {
+export function ProductCard({ product, customerType, priority, sizes, className, onNavigate }: ProductCardProps) {
   const price = getPrice(product, customerType);
   const stock = totalStock(product);
   const soldOut = stock === 0;
@@ -28,7 +26,7 @@ export function ProductCard({ product, customerType, priority, sizes, className,
   const [first, second] = product.images;
 
   return (
-    <article className={cn('group relative', reveal && 'reveal', className)}>
+    <article className={cn('group relative', className)}>
       <Link
         href={routes.product(product.id)}
         onClick={onNavigate}
@@ -96,9 +94,10 @@ export function ProductGrid({
   withSidebar?: boolean;
 }) {
   return (
+    // stagger: cards fade up one after the other as they scroll into view.
     <div
       className={cn(
-        'grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:gap-x-6',
+        'stagger grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:gap-x-6',
         withSidebar ? 'xl:grid-cols-4' : 'lg:grid-cols-4',
         className,
       )}

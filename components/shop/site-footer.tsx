@@ -12,7 +12,7 @@ export function SiteFooter() {
   const { company } = siteConfig;
   return (
     <footer className="mt-24 border-t border-ink-800 bg-ink-925">
-      <div className="wrap grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
+      <div className="stagger wrap grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 font-display text-xl font-bold uppercase tracking-[0.04em] text-ink-200">{siteConfig.tagline}</p>

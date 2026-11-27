@@ -108,8 +108,35 @@
   --header-h: 3.5rem;
 }
 
-/* Dark theme: the default, and forced on photo sections with data-theme="dark". */
+/* Light theme (the default): warm off-white page, white surfaces, near-black text. */
 :root,
+[data-theme='light'] {
+  color-scheme: light;
+  --ink-950: #f5f5f2;
+  --ink-925: #eeeeea;
+  --ink-900: #ffffff;
+  --ink-850: #f3f3f0;
+  --ink-800: #eaeae6;
+  --ink-750: #e1e1dc;
+  --ink-700: #d6d6d0;
+  --ink-600: #b9b9b2;
+  --ink-500: #66666f;
+  --ink-400: #56565f;
+  --ink-300: #45454d;
+  --ink-200: #33333a;
+  --ink-100: #1f1f24;
+  --ink-50: #0b0b0c;
+  --success: #0d7d55;
+  --warning: #8a5100;
+  --danger: #c62828;
+  --info: #1d6fc4;
+  --bancontact: #1f5fa8;
+  --wero: #7a6400;
+  --switch-knob: #ffffff;
+  --accent-ink: color-mix(in oklab, var(--accent) 78%, black);
+}
+
+/* Dark theme: chosen by the visitor, and forced on photo sections with data-theme="dark". */
 [data-theme='dark'] {
   color-scheme: dark;
   --ink-950: #0b0b0c;
@@ -134,33 +161,6 @@
   --wero: #efe08a;
   --switch-knob: #b4b4be;
   --accent-ink: var(--accent);
-}
-
-/* Light theme: warm off-white page, white surfaces, near-black text. */
-[data-theme='light'] {
-  color-scheme: light;
-  --ink-950: #f5f5f2;
-  --ink-925: #eeeeea;
-  --ink-900: #ffffff;
-  --ink-850: #f3f3f0;
-  --ink-800: #eaeae6;
-  --ink-750: #e1e1dc;
-  --ink-700: #d6d6d0;
-  --ink-600: #b9b9b2;
-  --ink-500: #66666f;
-  --ink-400: #56565f;
-  --ink-300: #45454d;
-  --ink-200: #33333a;
-  --ink-100: #1f1f24;
-  --ink-50: #0b0b0c;
-  --success: #0d7d55;
-  --warning: #9a5b00;
-  --danger: #c62828;
-  --info: #1d6fc4;
-  --bancontact: #1f5fa8;
-  --wero: #7a6400;
-  --switch-knob: #ffffff;
-  --accent-ink: color-mix(in oklab, var(--accent) 78%, black);
 }
 
 @media (width >= 64rem) {
@@ -385,11 +385,13 @@
 }
 
 /*
- * ——— Hero motion ———
- * Subtle and compositor-only (transform/opacity): a slow zoom on the photo, orange
- * speed streaks that echo the logo spark, a breathing glow and static film grain.
- * Everything stops for visitors who prefer reduced motion (see below).
+ * ═══════════════════ MOTION ═══════════════════
+ * CSS only and compositor-friendly (transform / opacity).
+ * Devices that ask for reduced motion get a calm version: fades, nothing moves
+ * (see the reduced-motion rules at the end).
  */
+
+/* ——— Keyframes ——— */
 @keyframes hero-zoom {
   from {
     transform: scale(1.03);
@@ -398,7 +400,6 @@
     transform: scale(1.13) translate3d(-1.5%, -1%, 0);
   }
 }
-
 @keyframes hero-streak {
   0% {
     transform: translate3d(0, 0, 0) skewX(-28deg);
@@ -414,7 +415,6 @@
     opacity: 0;
   }
 }
-
 @keyframes hero-glow {
   from {
     transform: translate3d(-4%, 3%, 0) scale(0.92);
@@ -425,7 +425,6 @@
     opacity: 0.8;
   }
 }
-
 @keyframes shine {
   0% {
     transform: translateX(-130%) skewX(-24deg);
@@ -435,20 +434,267 @@
     transform: translateX(330%) skewX(-24deg);
   }
 }
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes band-left {
+  from {
+    translate: 6vw 0;
+  }
+  to {
+    translate: -6vw 0;
+  }
+}
+@keyframes band-right {
+  from {
+    translate: -6vw 0;
+  }
+  to {
+    translate: 6vw 0;
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2.5rem, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-3rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translate3d(3rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scroll-out-up {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+}
+@keyframes scroll-out-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes parallax-down {
+  to {
+    transform: translate3d(0, 16vh, 0);
+  }
+}
+@keyframes img-settle {
+  from {
+    transform: scale(1.25);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes img-drift {
+  from {
+    transform: translate3d(0, -7%, 0) scale(1.16);
+  }
+  to {
+    transform: translate3d(0, 7%, 0) scale(1.16);
+  }
+}
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes header-solid {
+  to {
+    background-color: color-mix(in oklab, var(--ink-950) 97%, transparent);
+    box-shadow: 0 14px 34px -22px rgb(0 0 0 / 0.45);
+  }
+}
+@keyframes logo-f-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-45%, 0, 0) skewX(-16deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes logo-spark-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-170%, 0, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(24%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Every 8 s the spark shoots off to the right and slides back in… */
+@keyframes logo-spark-flick {
+  0%,
+  28% {
+    opacity: 1;
+    transform: none;
+  }
+  32% {
+    opacity: 0;
+    transform: translate3d(110%, 0, 0);
+  }
+  33% {
+    opacity: 0;
+    transform: translate3d(-110%, 0, 0);
+  }
+  40%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* …while a glint runs through GEAR. */
+@keyframes logo-sheen {
+  0%,
+  32% {
+    background-position: 160% 0;
+  }
+  52%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+@keyframes logo-spark-zip {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  45% {
+    opacity: 0;
+    transform: translate3d(120%, 0, 0);
+  }
+  46% {
+    opacity: 0;
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-0.6em, 0, 0) skewX(-14deg);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
 
+/* ——— Logo (header): drives in on load, then every 8 s the spark flicks and GEAR glints ——— */
+.logo-f,
+.logo-spark,
+.logo-spark-wrap {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.logo-animated .logo-f {
+  animation: logo-f-in 0.7s var(--ease-out-expo) 0.05s both;
+}
+.logo-animated .logo-spark {
+  animation:
+    logo-spark-in 0.8s var(--ease-out-expo) 0.35s both,
+    logo-spark-flick 8s ease-in-out 1.2s infinite;
+}
+.logo-animated .logo-word {
+  display: inline-block;
+  animation: word-in 0.65s var(--ease-out-expo) 0.12s both;
+}
+.logo-animated .logo-sheen {
+  /* Extra room on the right so the italic R is never cut off by the text clip. */
+  margin-right: -0.1em;
+  padding-right: 0.1em;
+  background: linear-gradient(100deg, var(--accent) 40%, color-mix(in oklab, var(--accent) 40%, #ffd166) 50%, var(--accent) 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    word-in 0.65s var(--ease-out-expo) 0.24s both,
+    logo-sheen 8s ease-in-out 1.2s infinite;
+}
+.logo-link .logo-mark {
+  transition: transform 0.4s var(--ease-out-expo);
+}
+.logo-link:hover .logo-mark {
+  transform: translateX(2px) skewX(-8deg);
+}
+.logo-link:hover .logo-spark-wrap {
+  animation: logo-spark-zip 0.6s var(--ease-out-expo);
+}
+@media (forced-colors: active) {
+  .logo-animated .logo-sheen {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* ——— Hero ——— */
 .hero-photo {
   animation: hero-zoom 26s ease-in-out infinite alternate;
   transform-origin: 62% 38%;
   will-change: transform;
 }
-
 .hero-streaks {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
 }
-
 .hero-streaks > span {
   position: absolute;
   left: -60vw;
@@ -487,7 +733,6 @@
   width: 34vw;
   animation-delay: 5.6s;
 }
-
 .hero-glow {
   position: absolute;
   left: -20%;
@@ -497,11 +742,12 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 34%, transparent), transparent 72%);
   mix-blend-mode: screen;
+  opacity: 0.6;
   pointer-events: none;
   animation: hero-glow 9s ease-in-out infinite alternate;
 }
 
-/* Static film grain: adds texture to dark photo sections. */
+/* Static film grain for dark photo sections. */
 .grain {
   pointer-events: none;
   opacity: 0.09;
@@ -509,52 +755,118 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* A slow light sweep across a block (used on the member block). */
+/* A slow light sweep across a block (member block). Parked off-card when not animating. */
 .shine::after {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
   width: 35%;
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.16), transparent);
+  transform: translateX(-130%) skewX(-24deg);
   pointer-events: none;
   animation: shine 8s ease-in-out 2s infinite;
 }
 
+/* ——— Moving text bands ——— */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee-track[data-direction='reverse'] {
+  animation-direction: reverse;
+  animation-duration: 50s;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ——— Scroll progress line under the header ——— */
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 45%, #ffd166));
+  scale: 0 1;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Neighbours in a .stagger row arrive one after the other. */
+.stagger > :nth-child(4n + 2) {
+  --stagger: 1;
+}
+.stagger > :nth-child(4n + 3) {
+  --stagger: 2;
+}
+.stagger > :nth-child(4n + 4) {
+  --stagger: 3;
+}
+
 /*
- * ——— Scroll animations ———
- * CSS scroll-driven animations: no JavaScript, so content can never get stuck invisible.
- * Browsers without support (and reduced-motion users) simply see everything immediately.
+ * ——— Scroll-driven animations ———
+ * Things move in as they scroll into view, so the page feels alive while scrolling.
+ * A reveal is done after its element has travelled 12–15rem into view (plus 2rem per
+ * stagger step), short enough that content at the bottom of a page always finishes.
+ * Browsers without scroll timelines simply show everything immediately.
+ * Containers around these elements use overflow: clip, never hidden: a hidden overflow
+ * creates a scroll container, which would become the element's (non-scrolling) timeline.
  */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 2.25rem, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes scroll-out-up {
-  to {
-    opacity: 0;
-    transform: translate3d(0, -10vh, 0);
-  }
-}
-
-@keyframes parallax-down {
-  to {
-    transform: translate3d(0, 16vh, 0);
-  }
-}
-
 @supports (animation-timeline: view()) {
+  /* The header turns solid once you scroll; a thin accent line shows how far down you are. */
+  .site-header {
+    animation: header-solid linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 160px;
+  }
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root block);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom,
+    .stagger > * {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      animation-range: entry calc(var(--stagger, 0) * 2rem) entry calc(clamp(12rem, 100%, 15rem) + var(--stagger, 0) * 2rem);
+    }
+    .reveal-left {
+      animation-name: reveal-left;
+    }
+    .reveal-right {
+      animation-name: reveal-right;
+    }
+    .reveal-zoom {
+      animation-name: reveal-zoom;
+    }
+    .settle-img {
+      animation: img-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .drift-img {
+      animation: img-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .grow-line {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 4rem entry 14rem;
+    }
+    .band-left,
+    .band-right {
+      animation: band-left linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .band-right {
+      animation-name: band-right;
     }
     .scroll-out {
       animation: scroll-out-up linear both;
@@ -567,9 +879,31 @@
       animation-range: exit 0% exit 100%;
     }
   }
+
+  /* Reduced motion: the same rhythm, but fades only. Nothing moves. */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom,
+    .stagger > * {
+      animation: reveal-fade linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry calc(var(--stagger, 0) * 2rem) entry calc(clamp(12rem, 100%, 15rem) + var(--stagger, 0) * 2rem) !important;
+    }
+    .scroll-out {
+      animation: scroll-out-fade linear both !important;
+      animation-timeline: view() !important;
+      animation-range: exit 5% exit 85% !important;
+    }
+    .site-header,
+    .scroll-progress {
+      animation-duration: auto !important;
+    }
+  }
 }
 
-/* ——— Motion preferences ——— */
+/* ——— Reduced motion: stop everything that runs on a clock ——— */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -578,5 +912,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .logo-animated *,
+  .marquee-track,
+  .hero-streaks > span,
+  .shine::after {
+    animation: none !important;
   }
 }

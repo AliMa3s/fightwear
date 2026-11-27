@@ -39,13 +39,13 @@ export const nl = {
 
   theme: {
     label: 'Weergave',
-    system: 'Automatisch',
     light: 'Licht',
     dark: 'Donker',
     switchToLight: 'Lichte weergave',
     switchToDark: 'Donkere weergave',
-    systemHint: 'Automatisch volgt de instelling van je toestel.',
   },
+
+  marquee: ['FAST Gear', 'Kickboksen', 'Boksen', 'Muay Thai', 'Train hard', 'Sta sterk'],
 
   nav: {
     shop: 'Shop',

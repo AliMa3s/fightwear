@@ -11,12 +11,18 @@ look like and how easy it is to manage.
 
 **Shop (Dutch, nl-BE, mobile-first)**
 
-- Light and dark mode: follows the visitor's device setting by default; a moon/sun button in the header (shop and admin) and
-  a “Weergave: Automatisch / Licht / Donker” choice in the footer and menu override it (remembered per browser, no flash on load).
+- Light mode by default for every visitor; a moon/sun button in the header (shop and admin) and a “Weergave: Licht / Donker”
+  choice in the footer and menu switch to dark (remembered per browser, no flash on load).
   Photo sections (hero, category tiles, member block) stay dark in both modes.
-- Motion, kept subtle: the hero has a slow zoom, orange speed streaks, a breathing glow and film grain; while scrolling the
-  hero drifts away with a parallax and sections/product cards fade up into view (CSS scroll-driven animations, no JavaScript).
-  All of it switches off for visitors who prefer reduced motion — e.g. Windows with “Animation effects” turned off.
+- Motion (all CSS, no JavaScript):
+  - The FAST GEAR logo drives in on load; every few seconds its orange spark flicks and a glint runs through “GEAR”
+    (the spark also zips on hover).
+  - Hero: slow zoom, orange speed streaks, a breathing glow and film grain; it drifts away with a parallax while scrolling.
+  - Two slanted text bands move across the home page (and get an extra push while you scroll past).
+  - While scrolling: the header turns solid with a thin orange progress line, titles slide in with a growing accent line,
+    cards arrive one after the other, photos settle into place or drift (parallax). Uses CSS scroll-driven animations.
+  - Visitors whose device asks for less motion (Windows with “Animation effects” off, iOS/Android “Reduce motion”) get a
+    calm version: content still fades in, but nothing moves or loops.
 - Home with hero, category tiles, new arrivals, member-price block and a link to the club website (`FIGHT_ACADEMY_URL`).
 - Shop with category & size filters (bottom sheet on mobile), search, sorting (aanbevolen / nieuw / prijs) and empty states.
 - Product page: swipeable gallery, size/weight picker, stock indicator (“Nog 3 op voorraad”, “Uitverkocht”), quantity, size guide,

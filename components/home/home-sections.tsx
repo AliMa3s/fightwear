@@ -56,7 +56,6 @@ export function NewArrivals() {
                     product={product}
                     customerType={user?.customerType ?? null}
                     sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 60vw"
-                    reveal={false}
                   />
                 </li>
               ))}
@@ -91,7 +90,8 @@ export function MemberBlock() {
 
   return (
     <section className="reveal wrap pt-16 sm:pt-24">
-      <div data-theme="dark" className="shine relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
+      {/* overflow-clip (not hidden) keeps the page as the scroll timeline for the photo drift. */}
+      <div data-theme="dark" className="shine relative isolate grid grid-cols-1 overflow-clip rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
         <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-ink-50/15 blur-3xl" />
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
           <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>
@@ -120,7 +120,7 @@ export function MemberBlock() {
             ))}
           </div>
         </div>
-        <div className="relative min-h-[20rem] md:min-h-full">
+        <div className="relative min-h-[20rem] overflow-clip md:min-h-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={asset('/images/hero/hero-promo.webp')}
@@ -129,7 +129,7 @@ export function MemberBlock() {
             height={900}
             loading="lazy"
             decoding="async"
-            className="absolute inset-0 size-full object-cover"
+            className="drift-img absolute inset-0 size-full object-cover"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-accent md:via-transparent" />
           {sample?.discount && (

@@ -35,14 +35,15 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-ink-50/[0.06] bg-ink-950/85 backdrop-blur-xl backdrop-saturate-150">
+      {/* site-header: turns solid while scrolling; scroll-progress: thin line showing how far down you are. */}
+      <header className="site-header sticky top-0 z-40 border-b border-ink-50/[0.06] bg-ink-950/85 backdrop-blur-xl backdrop-saturate-150">
         <div className="wrap flex h-[var(--header-h)] items-center gap-1">
           <IconButton label={t.nav.openMenu} onClick={() => setMenuOpen(true)} className="-ml-2.5 lg:hidden">
             <MenuIcon />
           </IconButton>
 
-          <Link href={routes.home} className="mr-auto flex min-h-11 items-center rounded-md lg:mr-8">
-            <Logo />
+          <Link href={routes.home} className="logo-link mr-auto flex min-h-11 items-center rounded-md lg:mr-8">
+            <Logo animated />
           </Link>
 
           <nav aria-label="Hoofdmenu" className="mr-auto hidden items-center gap-1 lg:flex">
@@ -99,6 +100,7 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
+        <span aria-hidden="true" className="scroll-progress" />
       </header>
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />

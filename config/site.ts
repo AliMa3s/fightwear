@@ -19,7 +19,9 @@ export const siteConfig = {
   accentColor: '#FF4D1A',
   /** Text color used on top of the accent color (keep it dark for contrast). */
   accentForeground: '#0B0B0C',
+  /** Page background in dark and light mode (also used for the browser bar color). */
   backgroundColor: '#0B0B0C',
+  backgroundColorLight: '#F5F5F2',
 
   locale: 'nl-BE',
   currency: 'EUR',

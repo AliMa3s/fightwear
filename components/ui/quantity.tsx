@@ -16,7 +16,7 @@ interface QuantityStepperProps {
 
 export function QuantityStepper({ value, onChange, min = 1, max, label, size = 'md', className }: QuantityStepperProps) {
   const button = cn(
-    'flex shrink-0 items-center justify-center text-ink-100 transition-colors hover:bg-white/[0.06] disabled:pointer-events-none disabled:text-ink-600',
+    'flex shrink-0 items-center justify-center text-ink-100 transition-colors hover:bg-ink-50/[0.06] disabled:pointer-events-none disabled:text-ink-600',
     size === 'sm' ? 'size-11' : 'size-12',
   );
   return (

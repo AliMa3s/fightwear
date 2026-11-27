@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { ExternalIcon } from '@/components/ui/icons';
 import { MethodBadge } from '@/components/ui/misc';
+import { ThemeSwitcher } from '@/components/ui/theme-switch';
 import { FIGHT_ACADEMY_URL, siteConfig } from '@/config/site';
 import { CATEGORY_IDS } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
@@ -20,7 +21,7 @@ export function SiteFooter() {
             href={FIGHT_ACADEMY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink-50 underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent"
+            className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-ink-50 underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent-ink"
           >
             {t.nav.clubWebsite}
             <ExternalIcon size={18} />
@@ -55,6 +56,8 @@ export function SiteFooter() {
             <br />
             {siteConfig.club.pickupAddress}
           </p>
+          <h2 className="eyebrow mt-7 text-ink-400">{t.theme.label}</h2>
+          <ThemeSwitcher className="mt-3 max-w-xs" />
         </div>
       </div>
 

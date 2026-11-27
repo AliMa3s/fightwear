@@ -13,7 +13,7 @@ export function PriceLabel({ label, className }: { label: string; className?: st
   return (
     <span
       className={cn(
-        'inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[12px] font-semibold text-accent ring-1 ring-inset ring-accent-line',
+        'inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[12px] font-semibold text-accent-ink ring-1 ring-inset ring-accent-line',
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function Price({
 }) {
   return (
     <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1', className)}>
-      <span className={cn('font-display font-bold leading-none tabular', SIZES[size], info.discounted ? 'text-accent' : 'text-ink-50')}>
+      <span className={cn('font-display font-bold leading-none tabular', SIZES[size], info.discounted ? 'text-accent-ink' : 'text-ink-50')}>
         {info.discounted && info.label && <span className="sr-only">{info.label}: </span>}
         {formatPrice(info.price)}
       </span>

@@ -18,7 +18,7 @@ function SeeAll({ href }: { href: string }) {
   return (
     <Link
       href={href}
-      className="group inline-flex min-h-11 items-center gap-1.5 font-display text-[17px] font-bold uppercase tracking-[0.06em] text-ink-100 hover:text-accent"
+      className="group inline-flex min-h-11 items-center gap-1.5 font-display text-[17px] font-bold uppercase tracking-[0.06em] text-ink-100 hover:text-accent-ink"
     >
       {t.home.seeAll}
       <ArrowRightIcon size={18} className="transition-transform group-hover:translate-x-0.5" />
@@ -90,8 +90,8 @@ export function MemberBlock() {
 
   return (
     <section className="wrap pt-16 sm:pt-24">
-      <div className="relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
-        <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-white/15 blur-3xl" />
+      <div data-theme="dark" className="relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
+        <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-ink-50/15 blur-3xl" />
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
           <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>
           <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-accent-fg/80 sm:text-[17px]">
@@ -132,13 +132,13 @@ export function MemberBlock() {
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-accent md:via-transparent" />
           {sample?.discount && (
-            <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/10 bg-ink-950/85 p-4 text-ink-100 shadow-2xl backdrop-blur-md sm:left-auto sm:w-72">
+            <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-ink-50/10 bg-ink-950/85 p-4 text-ink-100 shadow-2xl backdrop-blur-md sm:left-auto sm:w-72">
               <p className="text-sm text-ink-400">{sample.name}</p>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-bold text-accent tabular">{formatPrice(sample.discount.memberPrice)}</span>
+                <span className="font-display text-3xl font-bold text-accent-ink tabular">{formatPrice(sample.discount.memberPrice)}</span>
                 <span className="text-ink-400 line-through tabular">{formatPrice(sample.price)}</span>
               </div>
-              <span className="mt-2 inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[12px] font-semibold text-accent ring-1 ring-inset ring-accent-line">
+              <span className="mt-2 inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[12px] font-semibold text-accent-ink ring-1 ring-inset ring-accent-line">
                 {t.prices.memberPrice}
               </span>
             </div>

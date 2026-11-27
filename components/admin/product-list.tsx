@@ -149,7 +149,7 @@ function ProductRow({ product, onToggle }: { product: Product; onToggle: (produc
         </Link>
         <p className="mt-0.5 text-sm text-ink-400">
           {t.categories[product.category].label} · <span className="text-ink-200 tabular">{formatPrice(product.price)}</span>
-          {product.discount && <span className="ml-1.5 text-accent">· {t.admin.products.discount}</span>}
+          {product.discount && <span className="ml-1.5 text-accent-ink">· {t.admin.products.discount}</span>}
         </p>
         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
           <span className={cn('tabular', stock === 0 ? 'text-danger' : 'text-ink-400')}>

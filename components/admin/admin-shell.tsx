@@ -6,6 +6,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Logo, LogoMark } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
+import { ThemeToggle } from '@/components/ui/theme-switch';
 import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, PackageIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
 import { useToast } from '@/components/ui/toast';
 import { adminLogin, adminLogout, isAdminLoggedIn } from '@/lib/data/admin';
@@ -62,8 +63,9 @@ function AdminLogin({ onLoggedIn }: { onLoggedIn: () => void }) {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative flex min-h-dvh flex-col">
       <AdminDemoBar />
+      <ThemeToggle className="absolute right-3 top-11" />
       <main className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm">
           <div className="text-center">
@@ -103,7 +105,7 @@ function AdminLogin({ onLoggedIn }: { onLoggedIn: () => void }) {
             </Button>
           </form>
           <p className="mt-4 flex items-center justify-center gap-2 text-sm text-ink-400">
-            <InfoIcon size={16} className="text-accent" />
+            <InfoIcon size={16} className="text-accent-ink" />
             {t.admin.login.demoHint}
           </p>
           <p className="mt-6 text-center">
@@ -119,8 +121,8 @@ function AdminLogin({ onLoggedIn }: { onLoggedIn: () => void }) {
 
 function AdminDemoBar() {
   return (
-    <div className="border-b border-white/[0.06] bg-ink-900 px-3 py-1.5 text-center text-[11.5px] tracking-[-0.005em] text-ink-300 sm:text-[12.5px]">
-      <InfoIcon size={13} className="mr-1.5 inline-block -translate-y-px text-accent" />
+    <div className="border-b border-ink-50/[0.06] bg-ink-900 px-3 py-1.5 text-center text-[11.5px] tracking-[-0.005em] text-ink-300 sm:text-[12.5px]">
+      <InfoIcon size={13} className="mr-1.5 inline-block -translate-y-px text-accent-ink" />
       {t.demo.banner}
     </div>
   );
@@ -135,21 +137,26 @@ function AdminFrame({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh">
       <AdminDemoBar />
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-ink-50/[0.06] bg-ink-950/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
           <Link href={routes.admin.home} className="flex min-h-11 items-center gap-2.5">
             <Logo compact markClassName="size-8" />
-            <span className="text-[17px] font-semibold text-ink-50">
-              FAST Gear <span className="font-normal text-ink-400">· {t.admin.brand}</span>
+            <span className="whitespace-nowrap text-[17px] font-semibold text-ink-50">
+              <span className="hidden min-[400px]:inline">FAST Gear </span>
+              <span className="font-normal text-ink-400">
+                <span className="hidden min-[400px]:inline">· </span>
+                {t.admin.brand}
+              </span>
             </span>
           </Link>
           <div className="ml-auto flex items-center gap-1">
+            <ThemeToggle />
             <Link
               href={routes.home}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.admin.viewShop}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-white/[0.05] hover:text-ink-50"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-ink-50/[0.05] hover:text-ink-50"
             >
               <span className="hidden sm:inline">{t.admin.viewShop}</span>
               <ExternalIcon size={18} />
@@ -160,7 +167,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
                 await adminLogout();
                 toast({ tone: 'info', title: t.admin.loggedOut });
               }}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-white/[0.05] hover:text-ink-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-ink-50/[0.05] hover:text-ink-50"
             >
               <LogoutIcon size={18} />
               <span className="hidden sm:inline">{t.admin.logout}</span>
@@ -181,10 +188,10 @@ function AdminFrame({ children }: { children: ReactNode }) {
                 aria-current={active ? 'page' : undefined}
                 className={cn(
                   'flex min-h-12 items-center gap-3 rounded-xl px-4 text-[15px] font-medium transition-colors',
-                  active ? 'bg-ink-800 text-ink-50' : 'text-ink-300 hover:bg-white/[0.04] hover:text-ink-50',
+                  active ? 'bg-ink-800 text-ink-50' : 'text-ink-300 hover:bg-ink-50/[0.04] hover:text-ink-50',
                 )}
               >
-                <Icon size={20} className={active ? 'text-accent' : 'text-ink-400'} />
+                <Icon size={20} className={active ? 'text-accent-ink' : 'text-ink-400'} />
                 {label}
               </Link>
             );
@@ -211,7 +218,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
                     active ? 'text-ink-50' : 'text-ink-400',
                   )}
                 >
-                  <span className={cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors', active && 'bg-accent-soft text-accent')}>
+                  <span className={cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors', active && 'bg-accent-soft text-accent-ink')}>
                     <Icon size={22} />
                   </span>
                   {label}

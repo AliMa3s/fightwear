@@ -81,7 +81,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   toast.action?.onClick();
                   dismiss(toast.id);
                 }}
-                className="min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold text-accent transition-colors hover:bg-white/5"
+                className="min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold text-accent-ink transition-colors hover:bg-ink-50/5"
               >
                 {toast.action.label}
               </button>
@@ -90,7 +90,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label={t.common.close}
-              className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink-400 transition-colors hover:bg-white/5 hover:text-ink-100"
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink-400 transition-colors hover:bg-ink-50/5 hover:text-ink-100"
             >
               <CloseIcon size={18} />
             </button>

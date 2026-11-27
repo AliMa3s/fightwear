@@ -94,7 +94,7 @@ export function CartView() {
                 <dd className="font-semibold text-ink-50 tabular">{formatPrice(totals.normalSubtotal)}</dd>
               </div>
               {totals.savings > 0 && (
-                <div className="flex justify-between gap-4 text-accent">
+                <div className="flex justify-between gap-4 text-accent-ink">
                   <dt>{user?.customerType === 'personeel' ? t.prices.staffPrice : t.prices.memberPrice}</dt>
                   <dd className="font-semibold tabular">− {formatPrice(totals.savings)}</dd>
                 </div>

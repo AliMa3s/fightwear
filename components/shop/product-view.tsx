@@ -172,7 +172,9 @@ function ProductDetail({ product }: { product: Product }) {
 
           <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
             <p className="eyebrow text-ink-400">{t.categories[product.category].label}</p>
-            <h1 className="heading mt-2 text-[2.75rem] text-ink-50 sm:text-6xl">{product.name}</h1>
+            <h1 className="heading mt-2 text-[clamp(2rem,9.2vw,2.75rem)] text-ink-50 sm:text-[clamp(2.75rem,7vw,3.75rem)] lg:text-[clamp(2.5rem,3.6vw,3.5rem)]">
+              {product.name}
+            </h1>
 
             <div className="mt-5 flex flex-wrap items-end gap-x-3 gap-y-2">
               <Price info={price} size="lg" />
@@ -181,11 +183,11 @@ function ProductDetail({ product }: { product: Product }) {
 
             {showMemberTeaser && (
               <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-accent-line bg-accent-soft px-4 py-3 text-sm text-ink-200">
-                <TagIcon size={18} className="mt-0.5 shrink-0 text-accent" />
+                <TagIcon size={18} className="mt-0.5 shrink-0 text-accent-ink" />
                 <span>
                   {t.prices.memberTeaser}{' '}
                   {!user && (
-                    <Link href={routes.login(routes.product(product.id))} className="font-semibold text-accent underline-offset-4 hover:underline">
+                    <Link href={routes.login(routes.product(product.id))} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
                       {t.auth.toLogin}
                     </Link>
                   )}
@@ -241,7 +243,7 @@ function ProductDetail({ product }: { product: Product }) {
                         {out && (
                           <span
                             aria-hidden="true"
-                            className="absolute inset-0 bg-[linear-gradient(to_top_right,transparent_calc(50%-0.5px),var(--color-ink-700)_50%,transparent_calc(50%+0.5px))]"
+                            className="absolute inset-0 bg-[linear-gradient(to_top_right,transparent_calc(50%-0.5px),var(--ink-700)_50%,transparent_calc(50%+0.5px))]"
                           />
                         )}
                       </button>
@@ -323,7 +325,7 @@ function ProductDetail({ product }: { product: Product }) {
               {product.name}
               {variant && hasVariants ? ` · ${variant.label}` : ''}
             </p>
-            <p className={cn('font-display text-xl font-bold leading-tight tabular', price.discounted ? 'text-accent' : 'text-ink-50')}>
+            <p className={cn('font-display text-xl font-bold leading-tight tabular', price.discounted ? 'text-accent-ink' : 'text-ink-50')}>
               {formatPrice(price.price)}
             </p>
           </div>

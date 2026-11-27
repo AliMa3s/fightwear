@@ -259,7 +259,7 @@ export function Switch({ checked, onChange, label, description, hideLabel, disab
             className={cn(
               'rounded-full shadow-sm transition-transform duration-300 ease-[var(--ease-spring)]',
               knob,
-              checked ? 'bg-accent-fg' : 'bg-ink-300',
+              checked ? 'bg-accent-fg' : 'bg-knob shadow-[0_1px_2px_rgb(0_0_0/0.3)]',
             )}
           />
         </span>
@@ -313,7 +313,7 @@ export function RadioCard({ name, value, checked, onChange, title, description, 
       >
         <span className={cn('size-2.5 rounded-full bg-accent transition-transform', checked ? 'scale-100' : 'scale-0')} />
       </span>
-      {icon && <span className={cn('shrink-0', checked ? 'text-accent' : 'text-ink-300')}>{icon}</span>}
+      {icon && <span className={cn('shrink-0', checked ? 'text-accent-ink' : 'text-ink-300')}>{icon}</span>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="font-semibold text-ink-50">{title}</span>
         {description && <span className="text-sm text-ink-400">{description}</span>}

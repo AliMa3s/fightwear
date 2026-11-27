@@ -59,7 +59,7 @@ export function CartLineRow({ line, size = 'full', onNavigate, onRemove }: CartL
               <Link
                 href={routes.product(line.product.id)}
                 onClick={onNavigate}
-                className="line-clamp-2 font-medium leading-snug text-ink-50 hover:text-white hover:underline hover:decoration-ink-500 hover:underline-offset-4"
+                className="line-clamp-2 font-medium leading-snug text-ink-50 hover:text-ink-50 hover:underline hover:decoration-ink-500 hover:underline-offset-4"
               >
                 {name}
               </Link>
@@ -75,7 +75,7 @@ export function CartLineRow({ line, size = 'full', onNavigate, onRemove }: CartL
             type="button"
             onClick={handleRemove}
             aria-label={t.cart.removeItem(name)}
-            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-ink-400 transition-colors hover:bg-white/[0.06] hover:text-ink-100"
+            className="-mr-2 -mt-2 flex size-11 shrink-0 items-center justify-center rounded-full text-ink-400 transition-colors hover:bg-ink-50/[0.06] hover:text-ink-100"
           >
             <TrashIcon size={19} />
           </button>
@@ -91,7 +91,7 @@ export function CartLineRow({ line, size = 'full', onNavigate, onRemove }: CartL
               label={t.cart.quantityFor(name)}
             />
             <div className="text-right">
-              <p className={cn('font-display text-xl font-bold leading-none tabular', line.price?.discounted ? 'text-accent' : 'text-ink-50')}>
+              <p className={cn('font-display text-xl font-bold leading-none tabular', line.price?.discounted ? 'text-accent-ink' : 'text-ink-50')}>
                 {formatPrice(line.lineTotal)}
               </p>
               {line.price?.discounted && (

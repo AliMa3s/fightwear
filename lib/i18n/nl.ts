@@ -37,6 +37,16 @@ export const nl = {
     bannerShort: 'Demo — data blijft in deze browser',
   },
 
+  theme: {
+    label: 'Weergave',
+    system: 'Automatisch',
+    light: 'Licht',
+    dark: 'Donker',
+    switchToLight: 'Lichte weergave',
+    switchToDark: 'Donkere weergave',
+    systemHint: 'Automatisch volgt de instelling van je toestel.',
+  },
+
   nav: {
     shop: 'Shop',
     allProducts: 'Alle producten',

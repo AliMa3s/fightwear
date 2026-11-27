@@ -8,6 +8,7 @@ import { useAuth } from '@/components/providers/auth-provider';
 import { useCart } from '@/components/providers/cart-provider';
 import { IconButton } from '@/components/ui/button';
 import { BagIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/ui/icons';
+import { ThemeToggle } from '@/components/ui/theme-switch';
 import { CATEGORY_IDS } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
@@ -34,7 +35,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/85 backdrop-blur-xl backdrop-saturate-150">
+      <header className="sticky top-0 z-40 border-b border-ink-50/[0.06] bg-ink-950/85 backdrop-blur-xl backdrop-saturate-150">
         <div className="wrap flex h-[var(--header-h)] items-center gap-1">
           <IconButton label={t.nav.openMenu} onClick={() => setMenuOpen(true)} className="-ml-2.5 lg:hidden">
             <MenuIcon />
@@ -56,6 +57,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="-mr-2.5 flex items-center">
+            <ThemeToggle className="max-[359px]:hidden" />
             <IconButton label={t.nav.search} onClick={() => setSearchOpen(true)}>
               <SearchIcon />
             </IconButton>
@@ -63,7 +65,7 @@ export function SiteHeader() {
               href={user ? routes.account : routes.login()}
               aria-label={user ? `${t.nav.account} (${user.name})` : t.nav.login}
               title={user ? t.nav.account : t.nav.login}
-              className="relative inline-flex size-11 items-center justify-center rounded-full text-ink-100 transition-colors hover:bg-white/[0.08]"
+              className="relative inline-flex size-11 items-center justify-center rounded-full text-ink-100 transition-colors hover:bg-ink-50/[0.08]"
             >
               {user ? (
                 <span
@@ -83,7 +85,7 @@ export function SiteHeader() {
               onClick={openCart}
               aria-label={t.nav.cartWithCount(count)}
               title={t.nav.cart}
-              className="relative inline-flex size-11 items-center justify-center rounded-full text-ink-100 transition-colors hover:bg-white/[0.08] active:scale-95"
+              className="relative inline-flex size-11 items-center justify-center rounded-full text-ink-100 transition-colors hover:bg-ink-50/[0.08] active:scale-95"
             >
               <BagIcon />
               {ready && count > 0 && (

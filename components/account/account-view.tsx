@@ -51,7 +51,7 @@ function AccountContent({ user }: { user: User }) {
     <div className="wrap pt-8 sm:pt-12">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow text-accent">{t.account.title}</p>
+          <p className="eyebrow text-accent-ink">{t.account.title}</p>
           <h1 className="heading mt-2 text-[3rem] text-ink-50 sm:text-7xl">{t.account.hello(user.name.split(' ')[0])}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-ink-400">
             <CustomerTypeBadge type={user.customerType} />
@@ -73,7 +73,7 @@ function AccountContent({ user }: { user: User }) {
       </div>
 
       <div className="mt-6 flex items-start gap-3 rounded-xl border border-ink-800 bg-ink-900 p-4 text-[15px] text-ink-300">
-        <InfoIcon size={20} className="mt-0.5 shrink-0 text-accent" />
+        <InfoIcon size={20} className="mt-0.5 shrink-0 text-accent-ink" />
         <p>
           {t.account.typeInfo[user.customerType]} <span className="text-ink-500">{t.account.typeSetByClub}</span>
         </p>
@@ -126,7 +126,7 @@ function OrderCard({ order }: { order: Order }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 p-4 text-left transition-colors hover:bg-white/[0.02] sm:p-5"
+        className="flex w-full flex-wrap items-center gap-x-4 gap-y-3 p-4 text-left transition-colors hover:bg-ink-50/[0.02] sm:p-5"
       >
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-ink-50">{order.number}</p>

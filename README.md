@@ -11,6 +11,9 @@ look like and how easy it is to manage.
 
 **Shop (Dutch, nl-BE, mobile-first)**
 
+- Light and dark mode: follows the visitor's device setting by default; a moon/sun button in the header (shop and admin) and
+  a “Weergave: Automatisch / Licht / Donker” choice in the footer and menu override it (remembered per browser, no flash on load).
+  Photo sections (hero, category tiles, member block) stay dark in both modes.
 - Home with hero, category tiles, new arrivals, member-price block and a link to the club website (`FIGHT_ACADEMY_URL`).
 - Shop with category & size filters (bottom sheet on mobile), search, sorting (aanbevolen / nieuw / prijs) and empty states.
 - Product page: swipeable gallery, size/weight picker, stock indicator (“Nog 3 op voorraad”, “Uitverkocht”), quantity, size guide,
@@ -81,7 +84,8 @@ NEXT_PUBLIC_BASE_PATH=/fast-gear npm run preview   # http://localhost:4173/fast-
 
 | File | What |
 | --- | --- |
-| `config/site.ts` | Shop name, wordmark text, tagline, accent color, club info, pickup address, shipping cost, placeholder company details (KBO …), and `FIGHT_ACADEMY_URL` (default `https://www.fightacademydeinze.be`, override with `NEXT_PUBLIC_FIGHT_ACADEMY_URL`). |
+| `app/globals.css` | Color tokens for dark and light mode (`[data-theme]` blocks). The “ink” scale is mirrored in light mode, so components need no theme-specific classes. |
+| `config/site.ts` | Shop name, wordmark text, tagline, accent color, page background per theme, club info, pickup address, shipping cost, placeholder company details (KBO …), and `FIGHT_ACADEMY_URL` (default `https://www.fightacademydeinze.be`, override with `NEXT_PUBLIC_FIGHT_ACADEMY_URL`). |
 | `lib/i18n/nl.ts` | Every UI text. Add `fr.ts` / `en.ts` with the same shape (`Messages`) for more languages. |
 | `data/seed.ts` | The 20 demo products, demo accounts and demo orders loaded on the first visit (`SEED_VERSION`). |
 
@@ -109,13 +113,16 @@ next to a text wordmark from `config/site.ts`.
 - **Seed versioning**: bump `SEED_VERSION` in `data/seed.ts` when the demo data changes — browsers with older demo data then
   start fresh automatically.
 
-### Lighthouse (local production build, gzip)
+### Lighthouse (local production build, gzip, light and dark mode)
 
 | Page | Mobile (simulated) | Desktop |
 | --- | --- | --- |
-| Home | 89 performance · 100 a11y · 100 best practices | 98 · 100 · 100 |
-| Shop | 86 · 100 · 100 | 97 · 100 · 100 |
-| Product | 92 · 100 · 100 | 100 · 100 · 100 |
+| Home | 81–89 performance · 100 a11y · 100 best practices | 98 · 100 · 100 |
+| Shop | 82–86 · 100 · 100 | 97 · 100 · 100 |
+| Product | 91–92 · 100 · 100 | 100 · 100 · 100 |
+| Login | 91 · 100 · 100 | 98 · 100 · 100 |
+
+Mobile performance varies a few points between runs (Lighthouse simulates a slow phone).
 
 Mobile performance is held back mostly by the React/Next.js runtime that hydrates before the first paint on a throttled CPU;
 the real backend version can add server rendering (and smaller client bundles) to push this further.

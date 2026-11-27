@@ -103,7 +103,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           <div className="mt-8 rounded-xl border border-dashed border-ink-700 px-5 py-8 text-center">
             <p className="heading text-2xl text-ink-50">{t.search.noResultsTitle}</p>
             <p className="mx-auto mt-2 max-w-sm text-[15px] text-ink-400">{t.search.noResultsText(query.trim())}</p>
-            <Link href={routes.shop()} onClick={close} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent">
+            <Link href={routes.shop()} onClick={close} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-ink">
               {t.nav.allProducts} <ArrowRightIcon size={18} />
             </Link>
           </div>
@@ -118,7 +118,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                   <Link
                     href={routes.product(product.id)}
                     onClick={close}
-                    className="flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-white/[0.05]"
+                    className="flex items-center gap-4 rounded-xl p-2 transition-colors hover:bg-ink-50/[0.05]"
                   >
                     <ProductImage image={product.images[0]} className="size-16 shrink-0 rounded-lg bg-ink-800 object-cover" sizes="64px" />
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -133,7 +133,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
               <button
                 type="button"
                 onClick={() => goToShop(query.trim())}
-                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-accent-ink"
               >
                 {t.search.seeAll(results.length)} <ArrowRightIcon size={18} />
               </button>

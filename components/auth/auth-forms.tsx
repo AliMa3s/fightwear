@@ -149,7 +149,7 @@ export function LoginForm() {
       footer={
         <>
           {t.auth.noAccount}{' '}
-          <Link href={routes.register(target === routes.account ? undefined : target)} className="font-semibold text-accent hover:underline">
+          <Link href={routes.register(target === routes.account ? undefined : target)} className="font-semibold text-accent-ink hover:underline">
             {t.auth.toRegister}
           </Link>
         </>
@@ -258,7 +258,7 @@ export function RegisterForm() {
       footer={
         <>
           {t.auth.haveAccount}{' '}
-          <Link href={routes.login(target === routes.account ? undefined : target)} className="font-semibold text-accent hover:underline">
+          <Link href={routes.login(target === routes.account ? undefined : target)} className="font-semibold text-accent-ink hover:underline">
             {t.auth.toLogin}
           </Link>
         </>

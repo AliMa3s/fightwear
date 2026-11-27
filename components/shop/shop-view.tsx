@@ -270,7 +270,7 @@ function ShopBody({ searchParams }: { searchParams: ParamReader }) {
           <div className="sticky top-[calc(var(--header-h)+1.5rem)]">
             <FilterPanel {...filterPanelProps} />
             {activeFilterCount > 0 && (
-              <button type="button" onClick={clearAll} className="mt-6 min-h-11 text-[15px] font-semibold text-accent hover:underline">
+              <button type="button" onClick={clearAll} className="mt-6 min-h-11 text-[15px] font-semibold text-accent-ink hover:underline">
                 {t.shop.clearFilters}
               </button>
             )}
@@ -402,7 +402,7 @@ function FilterPanel({
                   onClick={() => onCategory(id)}
                   className={cn(
                     'flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-left text-[15px] transition-colors',
-                    active ? 'bg-ink-800 font-semibold text-ink-50' : 'text-ink-300 hover:bg-white/[0.04] hover:text-ink-50',
+                    active ? 'bg-ink-800 font-semibold text-ink-50' : 'text-ink-300 hover:bg-ink-50/[0.04] hover:text-ink-50',
                   )}
                 >
                   <span className="flex items-center gap-2.5">

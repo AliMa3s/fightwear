@@ -25,7 +25,7 @@ export default function ContactPage() {
       <ul className="grid gap-3 sm:grid-cols-2">
         {items.map(({ icon: Icon, label, value, href }) => (
           <li key={label} className="flex items-start gap-3 rounded-xl border border-ink-800 bg-ink-900 p-4">
-            <Icon size={22} className="mt-0.5 shrink-0 text-accent" />
+            <Icon size={22} className="mt-0.5 shrink-0 text-accent-ink" />
             <div className="min-w-0">
               <p className="text-sm text-ink-400">{label}</p>
               {href ? (

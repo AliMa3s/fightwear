@@ -153,7 +153,7 @@ function CheckoutForm({ user }: { user: User }) {
       <details className="group mt-6 rounded-2xl border border-ink-800 bg-ink-900 lg:hidden">
         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 text-[15px] font-semibold text-ink-50">
           <span className="flex items-center gap-2">
-            <BagIcon size={20} className="text-accent" />
+            <BagIcon size={20} className="text-accent-ink" />
             <span className="group-open:hidden">{t.checkout.showSummary}</span>
             <span className="hidden group-open:inline">{t.checkout.hideSummary}</span>
             <ChevronDownIcon size={18} className="text-ink-400 transition-transform group-open:rotate-180" />
@@ -376,7 +376,7 @@ function Summary({ lines, totals }: { lines: CartLine[]; totals: CartTotals }) {
               <p className="truncate text-[15px] font-medium text-ink-50">{line.product?.name}</p>
               {line.product?.variantKind !== 'geen' && <p className="text-sm text-ink-400">{line.variant?.label}</p>}
             </div>
-            <p className={cn('text-[15px] font-semibold tabular', line.price?.discounted ? 'text-accent' : 'text-ink-50')}>
+            <p className={cn('text-[15px] font-semibold tabular', line.price?.discounted ? 'text-accent-ink' : 'text-ink-50')}>
               {formatPrice(line.lineTotal)}
             </p>
           </li>
@@ -388,7 +388,7 @@ function Summary({ lines, totals }: { lines: CartLine[]; totals: CartTotals }) {
           <dd className="tabular text-ink-100">{formatPrice(totals.subtotal)}</dd>
         </div>
         {totals.savings > 0 && (
-          <div className="flex justify-between text-accent">
+          <div className="flex justify-between text-accent-ink">
             <dt>{t.cart.savingsLabel}</dt>
             <dd className="tabular">{formatPrice(totals.savings)}</dd>
           </div>

@@ -47,6 +47,8 @@ export function PaymentView() {
   const payment = loaded ? state.payment : null;
 
   return (
+    // The provider page has its own fixed light look; dark tokens keep "ink-950" near-black here.
+    <div data-theme="dark">
     <div className="flex min-h-dvh flex-col bg-[#efefec] text-ink-950 [color-scheme:light]">
       <header className="border-b border-black/[0.07] bg-white">
         <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-5">
@@ -161,6 +163,7 @@ export function PaymentView() {
           </p>
         </div>
       </main>
+    </div>
     </div>
   );
 }

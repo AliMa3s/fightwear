@@ -142,7 +142,7 @@ function OrderRow({ order, onChange, busy }: { order: Order; onChange: (order: O
         <StatusSelect order={order} onChange={onChange} disabled={busy} className="sm:order-1 sm:w-56" />
         <Link
           href={routes.admin.order(order.id)}
-          className="inline-flex min-h-12 items-center justify-center rounded-xl px-4 text-[15px] font-medium text-ink-300 transition-colors hover:bg-white/[0.04] hover:text-ink-50 sm:order-3 sm:ml-auto"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl px-4 text-[15px] font-medium text-ink-300 transition-colors hover:bg-ink-50/[0.04] hover:text-ink-50 sm:order-3 sm:ml-auto"
         >
           {t.admin.orders.details}
         </Link>

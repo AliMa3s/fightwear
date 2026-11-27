@@ -82,7 +82,7 @@ export function PhotoUploader({ images, onChange, onUploaded, altText }: PhotoUp
           dragOver ? 'border-accent bg-accent-soft' : 'border-ink-700 bg-ink-925',
         )}
       >
-        <span className="flex size-14 items-center justify-center rounded-full bg-ink-800 text-accent">
+        <span className="flex size-14 items-center justify-center rounded-full bg-ink-800 text-accent-ink">
           <UploadIcon size={26} />
         </span>
         <div>
@@ -93,7 +93,7 @@ export function PhotoUploader({ images, onChange, onUploaded, altText }: PhotoUp
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink-50 px-5 text-[15px] font-semibold text-ink-950 transition-colors hover:bg-white"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-ink-50 px-5 text-[15px] font-semibold text-ink-950 transition-colors hover:bg-ink-100"
           >
             <ImageIcon size={20} />
             {t.admin.form.choosePhoto}
@@ -223,7 +223,7 @@ function TileButton({
       disabled={disabled}
       className={cn(
         'flex size-11 items-center justify-center rounded-lg transition-colors disabled:opacity-30',
-        danger ? 'text-ink-300 hover:bg-danger/15 hover:text-danger' : 'text-ink-300 hover:bg-white/[0.06] hover:text-ink-50',
+        danger ? 'text-ink-300 hover:bg-danger/15 hover:text-danger' : 'text-ink-300 hover:bg-ink-50/[0.06] hover:text-ink-50',
       )}
     >
       {children}

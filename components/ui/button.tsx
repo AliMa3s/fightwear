@@ -22,9 +22,9 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-accent-fg hover:bg-accent-hover shadow-[0_10px_30px_-14px_var(--accent)]',
-  secondary: 'bg-ink-50 text-ink-950 hover:bg-white',
-  outline: 'border border-ink-600 bg-transparent text-ink-50 hover:border-ink-300 hover:bg-white/[0.04]',
-  ghost: 'bg-transparent text-ink-200 hover:bg-white/[0.06] hover:text-ink-50',
+  secondary: 'bg-ink-50 text-ink-950 hover:bg-ink-100',
+  outline: 'border border-ink-600 bg-transparent text-ink-50 hover:border-ink-300 hover:bg-ink-50/[0.04]',
+  ghost: 'bg-transparent text-ink-200 hover:bg-ink-50/[0.06] hover:text-ink-50',
   subtle: 'bg-ink-800 text-ink-50 hover:bg-ink-750',
   danger: 'border border-danger/40 bg-danger/10 text-danger hover:bg-danger/20',
   success: 'bg-success text-ink-950 hover:brightness-110',
@@ -159,7 +159,7 @@ export function IconButton({ label, variant = 'ghost', className, children, type
       title={label}
       className={cn(
         'relative inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] duration-200 active:scale-95 disabled:pointer-events-none disabled:opacity-40',
-        variant === 'ghost' && 'text-ink-100 hover:bg-white/[0.08]',
+        variant === 'ghost' && 'text-ink-100 hover:bg-ink-50/[0.08]',
         variant === 'subtle' && 'bg-ink-800 text-ink-100 hover:bg-ink-750',
         variant === 'outline' && 'border border-ink-600 text-ink-100 hover:border-ink-400',
         className,

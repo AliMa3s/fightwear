@@ -32,7 +32,7 @@ export function CartDrawer() {
         !isEmpty && ready ? (
           <div className="flex flex-col gap-3">
             {totals.savings > 0 && (
-              <p className="flex items-center justify-between text-sm font-medium text-accent">
+              <p className="flex items-center justify-between text-sm font-medium text-accent-ink">
                 <span>{t.cart.savings(formatPrice(totals.savings))}</span>
               </p>
             )}

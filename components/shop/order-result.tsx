@@ -89,7 +89,7 @@ export function OrderConfirmationView() {
         <div className="relative mx-auto flex size-20 animate-pop items-center justify-center rounded-full bg-accent text-accent-fg shadow-[0_0_60px_-10px_var(--accent)]">
           <CheckIcon size={40} strokeWidth={2.8} />
         </div>
-        <p className="eyebrow mt-6 text-accent">{t.order.confirmedEyebrow}</p>
+        <p className="eyebrow mt-6 text-accent-ink">{t.order.confirmedEyebrow}</p>
         <h1 className="heading mt-3 text-[3rem] text-ink-50 sm:text-7xl">{t.order.thanks(firstName)}</h1>
         <p className="mx-auto mt-4 max-w-md text-[17px] leading-relaxed text-ink-300">{t.order.confirmedText(order.number)}</p>
       </div>
@@ -101,7 +101,7 @@ export function OrderConfirmationView() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-ink-800 bg-ink-900 p-5 sm:p-6">
           <h2 className="flex items-center gap-2 font-display text-xl font-bold uppercase tracking-[0.03em] text-ink-50">
-            {isPickup ? <StoreIcon size={20} className="text-accent" /> : <TruckIcon size={20} className="text-accent" />}
+            {isPickup ? <StoreIcon size={20} className="text-accent-ink" /> : <TruckIcon size={20} className="text-accent-ink" />}
             {isPickup ? t.order.pickupTitle : t.order.shippingTitle}
           </h2>
           {isPickup ? (

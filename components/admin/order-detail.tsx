@@ -101,12 +101,12 @@ export function OrderDetail() {
           </div>
           {customer.childName && <p className="mt-1 text-[15px] text-ink-300">{customer.childName}</p>}
           <div className="mt-4 flex flex-col gap-1">
-            <a href={`mailto:${customer.email}`} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-ink-100 hover:text-accent">
+            <a href={`mailto:${customer.email}`} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-ink-100 hover:text-accent-ink">
               <MailIcon size={18} className="text-ink-400" />
               {customer.email}
             </a>
             {customer.phone && (
-              <a href={`tel:${customer.phone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-ink-100 hover:text-accent">
+              <a href={`tel:${customer.phone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center gap-2.5 text-[15px] text-ink-100 hover:text-accent-ink">
                 <PhoneIcon size={18} className="text-ink-400" />
                 {customer.phone}
               </a>
@@ -117,7 +117,7 @@ export function OrderDetail() {
         <AdminCard>
           <h2 className="text-lg font-semibold text-ink-50">{t.admin.orders.delivery}</h2>
           <p className="mt-3 flex items-center gap-2 text-[15px] font-semibold text-ink-50">
-            {delivery.method === 'afhalen' ? <StoreIcon size={18} className="text-accent" /> : <TruckIcon size={18} className="text-accent" />}
+            {delivery.method === 'afhalen' ? <StoreIcon size={18} className="text-accent-ink" /> : <TruckIcon size={18} className="text-accent-ink" />}
             {t.delivery[delivery.method]}
           </p>
           <p className="mt-2 flex items-start gap-2 text-[15px] text-ink-300">

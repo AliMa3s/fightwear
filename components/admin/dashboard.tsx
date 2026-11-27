@@ -84,7 +84,7 @@ export function Dashboard() {
         <AdminCard>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-semibold text-ink-50">{t.admin.dashboard.latestOrders}</h2>
-            <Link href={routes.admin.orders} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
+            <Link href={routes.admin.orders} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent-ink hover:underline">
               {t.admin.dashboard.allOrders} <ChevronRightIcon size={16} />
             </Link>
           </div>
@@ -127,7 +127,7 @@ export function Dashboard() {
                 <li key={`${product.id}:${variant.id}`}>
                   <Link
                     href={routes.admin.editProduct(product.id)}
-                    className="flex min-h-14 items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-white/[0.03]"
+                    className="flex min-h-14 items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-ink-50/[0.03]"
                   >
                     <ProductImage image={product.images[0]} sizes="40px" className="size-10 shrink-0 rounded-lg bg-ink-800 object-cover" />
                     <span className="min-w-0 flex-1">
@@ -224,7 +224,7 @@ function Stat({
       {value === null ? (
         <Skeleton className="mt-2 h-9 w-16" />
       ) : (
-        <p className={cn('mt-1 break-words text-[1.5rem] font-semibold leading-tight tracking-tight tabular min-[400px]:text-[1.75rem] sm:text-[2rem]', highlight ? 'text-accent' : warn ? 'text-warning' : 'text-ink-50')}>
+        <p className={cn('mt-1 break-words text-[1.5rem] font-semibold leading-tight tracking-tight tabular min-[400px]:text-[1.75rem] sm:text-[2rem]', highlight ? 'text-accent-ink' : warn ? 'text-warning' : 'text-ink-50')}>
           {value}
         </p>
       )}
@@ -251,7 +251,7 @@ function BigTile({ href, icon, title, text, count }: { href: string; icon: React
       href={href}
       className="group flex min-h-24 items-center gap-4 rounded-2xl border border-ink-800 bg-ink-900 p-5 transition-[border-color,background-color] hover:border-ink-600 hover:bg-ink-850"
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent [&_svg]:size-6">{icon}</span>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-ink [&_svg]:size-6">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="flex items-baseline gap-2">
           <span className="text-lg font-semibold text-ink-50">{title}</span>

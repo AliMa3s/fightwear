@@ -28,7 +28,7 @@ export function OrderLines({ order, className }: { order: Order; className?: str
                 {line.priceLabel && <PriceLabel label={line.priceLabel} />}
               </div>
             </div>
-            <p className={cn('font-semibold tabular', line.priceLabel ? 'text-accent' : 'text-ink-50')}>
+            <p className={cn('font-semibold tabular', line.priceLabel ? 'text-accent-ink' : 'text-ink-50')}>
               {formatPrice(line.unitPrice * line.quantity)}
             </p>
           </li>

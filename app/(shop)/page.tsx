@@ -13,8 +13,8 @@ const USP_ICONS = [StoreIcon, TagIcon, CardIcon, ReturnIcon];
 export default function HomePage() {
   return (
     <>
-      {/* ——— Hero ——— */}
-      <section className="relative isolate overflow-hidden">
+      {/* ——— Hero (always dark: text sits on a photo) ——— */}
+      <section data-theme="dark" className="relative isolate overflow-hidden bg-ink-950 text-ink-100">
         <picture>
           <source media="(min-width: 768px)" srcSet={asset('/images/hero/hero-main-wide.webp')} width={1920} height={1080} />
           <img
@@ -29,15 +29,15 @@ export default function HomePage() {
         </picture>
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ink-950)_8%,rgb(11_11_12/0.86)_42%,rgb(11_11_12/0.35)_74%,rgb(11_11_12/0.5))] md:bg-[linear-gradient(100deg,var(--color-ink-950)_10%,rgb(11_11_12/0.78)_42%,rgb(11_11_12/0.1)_78%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--ink-950)_8%,rgb(11_11_12/0.86)_42%,rgb(11_11_12/0.35)_74%,rgb(11_11_12/0.5))] md:bg-[linear-gradient(100deg,var(--ink-950)_10%,rgb(11_11_12/0.78)_42%,rgb(11_11_12/0.1)_78%)]"
         />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink-950 to-transparent" />
 
         <div className="wrap flex min-h-[80svh] flex-col justify-end pb-12 pt-36 md:min-h-[min(46rem,calc(100svh-var(--header-h)-2rem))] md:justify-center md:py-24">
-          <p className="eyebrow animate-fade-up text-accent">{t.home.eyebrow}</p>
+          <p className="eyebrow animate-fade-up text-accent-ink">{t.home.eyebrow}</p>
           <h1 className="heading mt-4 animate-fade-up text-[clamp(3.75rem,17vw,9.5rem)] leading-[0.84] text-ink-50 [animation-delay:60ms]">
             <span className="block">{t.home.heroTitleLines[0]}</span>
-            <span className="block font-[family-name:var(--font-display-italic)] italic text-accent">{t.home.heroTitleLines[1]}</span>
+            <span className="block font-[family-name:var(--font-display-italic)] italic text-accent-ink">{t.home.heroTitleLines[1]}</span>
           </h1>
           <p className="mt-6 max-w-[30rem] animate-fade-up text-[17px] leading-relaxed text-ink-200 [animation-delay:120ms] sm:text-lg">
             {t.home.heroText}
@@ -66,7 +66,7 @@ export default function HomePage() {
             const Icon = USP_ICONS[index];
             return (
               <li key={usp.title} className="flex items-start gap-3 bg-ink-925 px-4 py-5 sm:px-6 lg:items-center lg:py-6">
-                <Icon size={24} className="mt-0.5 shrink-0 text-accent lg:mt-0" />
+                <Icon size={24} className="mt-0.5 shrink-0 text-accent-ink lg:mt-0" />
                 <div className="min-w-0">
                   <p className="font-display text-[17px] font-bold uppercase leading-tight tracking-[0.04em] text-ink-50">{usp.title}</p>
                   <p className="mt-0.5 text-[13px] leading-snug text-ink-400 sm:text-sm">{usp.text}</p>
@@ -80,12 +80,12 @@ export default function HomePage() {
       {/* ——— Categories ——— */}
       <section className="wrap pt-16 sm:pt-20">
         <h2 className="heading mb-6 text-4xl text-ink-50 sm:mb-8 sm:text-5xl">{t.home.categoriesTitle}</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <ul data-theme="dark" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {CATEGORY_IDS.map((category) => (
             <li key={category}>
               <Link
                 href={routes.shop({ categorie: category })}
-                className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-ink-900 ring-1 ring-inset ring-white/[0.05]"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-ink-900 ring-1 ring-inset ring-ink-50/[0.05]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -107,7 +107,7 @@ export default function HomePage() {
                   </p>
                   <p className="mt-1 flex items-center gap-1 text-[13px] font-medium text-ink-300 sm:hidden">
                     {t.home.seeAll}
-                    <ArrowRightIcon size={14} className="text-accent" />
+                    <ArrowRightIcon size={14} className="text-accent-ink" />
                   </p>
                   <p className="mt-1 hidden text-sm text-ink-300 sm:block">{t.categories[category].blurb}</p>
                 </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
             />
           </div>
           <div className="px-6 pb-8 sm:px-10 md:py-12 lg:px-14">
-            <p className="eyebrow text-accent">{t.home.clubEyebrow}</p>
+            <p className="eyebrow text-accent-ink">{t.home.clubEyebrow}</p>
             <h2 className="heading mt-3 text-4xl text-ink-50 sm:text-5xl">{t.home.clubTitle}</h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-300 sm:text-base">{t.home.clubText}</p>
             <div className="mt-7 flex flex-col items-start gap-2">

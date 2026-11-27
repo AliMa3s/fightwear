@@ -21,7 +21,7 @@ export function EmptyState({ icon, title, text, action, className, compact }: Em
     <div className={cn('flex flex-col items-center text-center', compact ? 'py-10' : 'py-16 sm:py-20', className)}>
       <div className="relative mb-6">
         <div aria-hidden="true" className="absolute inset-0 -z-10 scale-150 rounded-full bg-accent/10 blur-2xl" />
-        <div className="flex size-20 items-center justify-center rounded-full border border-ink-700 bg-ink-900 text-accent [&_svg]:size-9">
+        <div className="flex size-20 items-center justify-center rounded-full border border-ink-700 bg-ink-900 text-accent-ink [&_svg]:size-9">
           {icon}
         </div>
       </div>
@@ -50,7 +50,7 @@ export function ProductBadge({ badge, className }: { badge: Badge; className?: s
 const STATUS_STYLES: Record<OrderStatus, string> = {
   betaald: 'bg-info/12 text-info ring-info/30',
   klaar: 'bg-warning/12 text-warning ring-warning/30',
-  verzonden: 'bg-accent/12 text-accent ring-accent/30',
+  verzonden: 'bg-accent/12 text-accent-ink ring-accent/30',
   afgehaald: 'bg-success/12 text-success ring-success/30',
   geannuleerd: 'bg-ink-700/60 text-ink-300 ring-ink-600',
 };
@@ -72,7 +72,7 @@ export function StatusPill({ status, className }: { status: OrderStatus; classNa
 
 const TYPE_STYLES: Record<CustomerType, string> = {
   klant: 'bg-ink-800 text-ink-200 ring-ink-600',
-  abonnee: 'bg-accent/12 text-accent ring-accent/35',
+  abonnee: 'bg-accent/12 text-accent-ink ring-accent/35',
   personeel: 'bg-info/12 text-info ring-info/30',
 };
 
@@ -96,7 +96,7 @@ export function MethodBadge({ method, className }: { method: PaymentMethod; clas
     <span
       className={cn(
         'inline-flex h-7 items-center rounded-md border px-2.5 text-[12px] font-bold uppercase tracking-[0.08em]',
-        method === 'bancontact' ? 'border-[#4f8fd6]/50 text-[#8fbcf0]' : 'border-[#e8d44d]/45 text-[#efe08a]',
+        method === 'bancontact' ? 'border-bancontact/45 text-bancontact' : 'border-wero/45 text-wero',
         className,
       )}
     >
@@ -121,7 +121,7 @@ export function SectionHeading({
   return (
     <div className={cn('mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
       <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-2 text-accent">{eyebrow}</p>}
+        {eyebrow && <p className="eyebrow mb-2 text-accent-ink">{eyebrow}</p>}
         <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{title}</h2>
         {text && <p className="mt-3 max-w-xl text-[15px] text-ink-400">{text}</p>}
       </div>

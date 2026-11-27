@@ -97,7 +97,7 @@ export function ProductImage({ image, variant = 'thumb', sizes, priority = false
       height={1000}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
-      decoding="async"
+      decoding={priority ? 'sync' : 'async'}
       onError={() => setFailed(image.src)}
       className={className}
     />

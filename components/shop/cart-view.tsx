@@ -34,7 +34,7 @@ export function CartView() {
     return (
       <div className="wrap pt-8 sm:pt-12" aria-hidden="true">
         <Skeleton className="h-14 w-72" />
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_24rem]">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_24rem]">
           <div className="flex flex-col gap-6">
             {[0, 1].map((i) => (
               <div key={i} className="flex gap-5">
@@ -73,7 +73,7 @@ export function CartView() {
         <p className="pb-1 text-[15px] text-ink-400">{t.common.items(totals.count)}</p>
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <div>
           <ul className="divide-y divide-ink-800 border-y border-ink-800">
             {lines.map((line) => (

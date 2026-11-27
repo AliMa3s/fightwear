@@ -67,7 +67,8 @@ You can also just register a new account and make it a member in **Beheer → Kl
 
 The site is a static export (`output: 'export'`). The workflow sets `NEXT_PUBLIC_BASE_PATH` from GitHub Pages (`/<repo>` for
 `https://<user>.github.io/<repo>/`, empty for a custom domain), and `basePath` / `assetPrefix` / all image paths follow it.
-To test that locally:
+`npm run build` also runs `scripts/postbuild.mjs`, which writes the route-segment prefetch files under the dotted names the
+Next.js client requests (Next 16 exports them as nested folders, which a plain static host can't map). To test locally:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/fast-gear npm run build
@@ -82,7 +83,7 @@ NEXT_PUBLIC_BASE_PATH=/fast-gear npm run preview   # http://localhost:4173/fast-
 | --- | --- |
 | `config/site.ts` | Shop name, wordmark text, tagline, accent color, club info, pickup address, shipping cost, placeholder company details (KBO …), and `FIGHT_ACADEMY_URL` (default `https://www.fightacademydeinze.be`, override with `NEXT_PUBLIC_FIGHT_ACADEMY_URL`). |
 | `lib/i18n/nl.ts` | Every UI text. Add `fr.ts` / `en.ts` with the same shape (`Messages`) for more languages. |
-| `data/seed.ts` | The 20 demo products, demo accounts and demo orders loaded on the first visit. |
+| `data/seed.ts` | The 20 demo products, demo accounts and demo orders loaded on the first visit (`SEED_VERSION`). |
 
 The logo is an original mark (a forward-leaning “F” with an accent speed spark, `components/logo.tsx`, favicon `app/icon.svg`)
 next to a text wordmark from `config/site.ts`.
@@ -102,6 +103,22 @@ next to a text wordmark from `config/site.ts`.
   `PaymentProvider` interface. The fake provider is used now; a Mollie provider can implement the same interface.
 - **Pricing** (`lib/pricing.ts`): one function decides the price from the product and the customer type.
 - All money is stored in euro cents incl. 21% VAT and formatted as `€ 24,95`.
+- **URLs**: seed products get pre-rendered pages (`/product/pro-sparring-bokshandschoenen/`); products added in the admin use
+  `/product/?id=…` (a static host can't create new pages). Home, shop and product pages are pre-rendered with the seed catalog
+  so the first paint shows real content; the data stored in the browser takes over right after loading.
+- **Seed versioning**: bump `SEED_VERSION` in `data/seed.ts` when the demo data changes — browsers with older demo data then
+  start fresh automatically.
+
+### Lighthouse (local production build, gzip)
+
+| Page | Mobile (simulated) | Desktop |
+| --- | --- | --- |
+| Home | 89 performance · 100 a11y · 100 best practices | 98 · 100 · 100 |
+| Shop | 86 · 100 · 100 | 97 · 100 · 100 |
+| Product | 92 · 100 · 100 | 100 · 100 · 100 |
+
+Mobile performance is held back mostly by the React/Next.js runtime that hydrates before the first paint on a throttled CPU;
+the real backend version can add server rendering (and smaller client bundles) to push this further.
 
 ## Demo limitations
 
@@ -115,8 +132,19 @@ next to a text wordmark from `config/site.ts`.
 
 ## Images
 
-Product, hero and category photos are free-license images (see `public/images/CREDITS.md` for source, photographer and license
-of each file), converted to WebP, resized (products: 1000 px + 480 px squares) and lazy loaded.
+Product, hero and category photos are free-license images from Unsplash (see `public/images/CREDITS.md` for source,
+photographer, license and any retouching of each file), converted to WebP, resized (products: 1000 px + 480 px squares, hero
+1920×1080 / 900×1200, categories 800×1000) and lazy loaded. A few small brand marks were retouched out — worth a quick look by a
+designer before going live.
+
+**Still to replace** (own on-brand placeholders, no suitable free photo found):
+
+- `public/images/products/shin-guards-1(.webp, -sm.webp)` — Scheenbeschermers Pro
+- `public/images/products/mouthguard-1(.webp, -sm.webp)` — Gebitsbeschermer
+
+Some photos are stand-ins that don't exactly match the product (e.g. the “Velocity” gloves are light grey, the trainingsshort is
+a casual sports short, the two Muay Thai shorts are two crops of one photo). Real product photography of the club collection is
+the best next step.
 
 ## Next steps
 

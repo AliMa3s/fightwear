@@ -1,3 +1,4 @@
+import { SEED_PRODUCT_IDS } from '@/data/seed';
 import type { CategoryId } from './types';
 
 /** All internal URLs in one place (with trailing slashes for static hosting). */
@@ -10,7 +11,9 @@ export const routes = {
     const query = search.toString();
     return `/shop/${query ? `?${query}` : ''}`;
   },
-  product: (id: string) => `/product/?id=${encodeURIComponent(id)}`,
+  /** Seed products have pre-rendered pages; products added in the admin use the query page. */
+  product: (id: string) =>
+    SEED_PRODUCT_IDS.has(id) ? `/product/${encodeURIComponent(id)}/` : `/product/?id=${encodeURIComponent(id)}`,
   cart: '/winkelmandje/',
   checkout: '/afrekenen/',
   payment: (paymentId: string) => `/betalen/?id=${encodeURIComponent(paymentId)}`,

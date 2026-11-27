@@ -2,6 +2,7 @@
  * Product repository (demo implementation on localStorage).
  * Swap this file for a Supabase implementation with the same async signatures.
  */
+import { SEED_PRODUCT_IDS } from '@/data/seed';
 import type { Product, ProductInput } from '@/lib/types';
 import { randomId, slugify } from '@/lib/utils';
 import { notify } from './events';
@@ -33,7 +34,8 @@ export async function getProduct(id: string, options: { includeHidden?: boolean 
 
 function uniqueId(name: string, existing: Product[]): string {
   const base = slugify(name) || 'product';
-  if (!existing.some((p) => p.id === base)) return base;
+  // Seed ids are reserved for their pre-rendered pages, even after a seed product is deleted.
+  if (!existing.some((p) => p.id === base) && !SEED_PRODUCT_IDS.has(base)) return base;
   return `${base}-${randomId('', 4)}`;
 }
 

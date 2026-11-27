@@ -23,13 +23,13 @@ export default function HomePage() {
             width={900}
             height={1200}
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="absolute inset-0 -z-20 size-full object-cover object-[60%_center]"
           />
         </picture>
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ink-950)_6%,rgb(11_11_12/0.82)_38%,rgb(11_11_12/0.2)_72%,rgb(11_11_12/0.35))] md:bg-[linear-gradient(100deg,var(--color-ink-950)_10%,rgb(11_11_12/0.78)_42%,rgb(11_11_12/0.1)_78%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ink-950)_8%,rgb(11_11_12/0.86)_42%,rgb(11_11_12/0.35)_74%,rgb(11_11_12/0.5))] md:bg-[linear-gradient(100deg,var(--color-ink-950)_10%,rgb(11_11_12/0.78)_42%,rgb(11_11_12/0.1)_78%)]"
         />
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-ink-950 to-transparent" />
 
@@ -98,14 +98,18 @@ export default function HomePage() {
                   className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
                 />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 sm:p-5">
-                  <div className="min-w-0">
-                    <p className="heading text-[1.65rem] text-ink-50 sm:text-4xl">{t.categories[category].label}</p>
-                    <p className="mt-1 hidden text-sm text-ink-300 sm:block">{t.categories[category].blurb}</p>
-                  </div>
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-50 text-ink-950 transition-[background-color,transform] duration-300 group-hover:translate-x-0.5 group-hover:bg-accent group-hover:text-accent-fg">
-                    <ArrowRightIcon size={18} />
-                  </span>
+                <span className="absolute right-4 top-4 hidden size-10 items-center justify-center rounded-full bg-ink-50 text-ink-950 transition-[background-color,transform] duration-300 group-hover:translate-x-0.5 group-hover:bg-accent group-hover:text-accent-fg sm:flex">
+                  <ArrowRightIcon size={18} />
+                </span>
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+                  <p className="heading text-[clamp(1.2rem,5.6vw,1.65rem)] text-ink-50 sm:text-4xl lg:text-[1.85rem] xl:text-4xl">
+                    {t.categories[category].label}
+                  </p>
+                  <p className="mt-1 flex items-center gap-1 text-[13px] font-medium text-ink-300 sm:hidden">
+                    {t.home.seeAll}
+                    <ArrowRightIcon size={14} className="text-accent" />
+                  </p>
+                  <p className="mt-1 hidden text-sm text-ink-300 sm:block">{t.categories[category].blurb}</p>
                 </div>
               </Link>
             </li>

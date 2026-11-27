@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { ShopView, ShopViewSkeleton } from '@/components/shop/shop-view';
+import { ShopView, ShopViewFallback } from '@/components/shop/shop-view';
 
 export const metadata: Metadata = {
   title: 'Shop',
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<ShopViewSkeleton />}>
+    <Suspense fallback={<ShopViewFallback />}>
       <ShopView />
     </Suspense>
   );

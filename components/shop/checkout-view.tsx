@@ -165,10 +165,10 @@ function CheckoutForm({ user }: { user: User }) {
         </div>
       </details>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-14">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-14">
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-10">
           <Step number={1} title={t.checkout.contact} hint={t.checkout.contactHint}>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <TextField
                 id="checkout-name"
                 label={t.checkout.name}
@@ -271,7 +271,7 @@ function CheckoutForm({ user }: { user: User }) {
           </Step>
 
           <Step number={3} title={t.checkout.payment} hint={t.checkout.paymentHint}>
-            <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t.checkout.payment}>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t.checkout.payment}>
               {(['bancontact', 'wero'] as PaymentMethod[]).map((m) => (
                 <RadioCard
                   key={m}
@@ -412,7 +412,7 @@ function CheckoutSkeleton() {
     <div className="wrap pt-6 sm:pt-10" aria-hidden="true">
       <Skeleton className="h-4 w-28" />
       <Skeleton className="mt-4 h-14 w-64" />
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_25rem]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_25rem]">
         <div className="flex flex-col gap-4">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-12 w-full" />

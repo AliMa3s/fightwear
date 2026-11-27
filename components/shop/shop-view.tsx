@@ -9,6 +9,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/field';
 import { CloseIcon, SearchIcon, SlidersIcon, SortIcon } from '@/components/ui/icons';
 import { EmptyState, Skeleton } from '@/components/ui/misc';
+import { seedCatalog } from '@/data/seed';
 import { CATEGORY_IDS, isCategoryId, sizeRank, totalStock } from '@/lib/catalog';
 import { useDocumentTitle } from '@/lib/hooks/use-document-title';
 import { useProducts } from '@/lib/hooks/use-data';
@@ -48,8 +49,27 @@ function updateParams(patch: Record<string, string | null>) {
   window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
 }
 
+interface ParamReader {
+  get(name: string): string | null;
+}
+
+const NO_PARAMS: ParamReader = { get: () => null };
+
+/** The shop with filters from the URL (client-side). */
 export function ShopView() {
   const searchParams = useSearchParams();
+  return <ShopBody searchParams={searchParams} />;
+}
+
+/**
+ * Same page without URL filters: used as the static pre-render (Suspense fallback),
+ * so the first paint already shows the catalog instead of a spinner.
+ */
+export function ShopViewFallback() {
+  return <ShopBody searchParams={NO_PARAMS} />;
+}
+
+function ShopBody({ searchParams }: { searchParams: ParamReader }) {
   const categoryParam = searchParams.get('categorie');
   const category: CategoryId | null = isCategoryId(categoryParam) ? categoryParam : null;
   const sizeParam = searchParams.get('maat') ?? '';
@@ -67,7 +87,7 @@ export function ShopView() {
     return () => window.removeEventListener(SHOP_SEARCH_EVENT, onSearch);
   }, []);
 
-  const { products, loading } = useProducts();
+  const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
   const customerType = user?.customerType ?? null;
 
@@ -245,7 +265,7 @@ export function ShopView() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-10 lg:mt-6 lg:grid-cols-[15rem_1fr] lg:gap-8">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:mt-6 lg:grid-cols-[15rem_1fr] lg:gap-8">
         <aside className="hidden lg:block" aria-label={t.shop.filters}>
           <div className="sticky top-[calc(var(--header-h)+1.5rem)]">
             <FilterPanel {...filterPanelProps} />
@@ -258,6 +278,7 @@ export function ShopView() {
         </aside>
 
         <div className="min-w-0">
+          <h2 className="sr-only">{t.nav.allProducts}</h2>
           {(selectedSizes.length > 0 || inStockOnly) && (
             <div className="mb-5 flex flex-wrap gap-2">
               {selectedSizes.map((size) => (
@@ -388,7 +409,7 @@ function FilterPanel({
                     <span className={cn('h-4 w-1 -skew-x-12 rounded-sm transition-colors', active ? 'bg-accent' : 'bg-transparent')} />
                     {id ? t.categories[id].label : t.shop.allCategories}
                   </span>
-                  <span className="text-sm text-ink-500 tabular">{id ? (categoryCounts.get(id) ?? 0) : total}</span>
+                  <span className="text-sm text-ink-400 tabular">{id ? (categoryCounts.get(id) ?? 0) : total}</span>
                 </button>
               </li>
             );

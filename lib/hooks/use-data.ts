@@ -69,22 +69,36 @@ export function useResource<T>(identity: string | null, version: number | string
   };
 }
 
-export function useProducts(options: { includeHidden?: boolean } = {}) {
+/**
+ * Products from the store. With a `placeholder` (the seed catalog) pages can render
+ * real content during the static pre-render; the stored data replaces it once loaded.
+ */
+export function useProducts(options: { includeHidden?: boolean; placeholder?: Product[] } = {}) {
   const includeHidden = options.includeHidden ?? false;
   const version = useDataVersion('products');
   const { data, loading } = useResource<Product[]>(`products:${includeHidden}`, version, () =>
     getProducts({ includeHidden }),
   );
-  return { products: data ?? [], loading };
+  return {
+    products: data ?? options.placeholder ?? [],
+    loading: loading && !options.placeholder,
+  };
 }
 
-export function useProduct(id: string | null, options: { includeHidden?: boolean } = {}) {
+export function useProduct(
+  id: string | null,
+  options: { includeHidden?: boolean; placeholder?: Product | null } = {},
+) {
   const includeHidden = options.includeHidden ?? false;
   const version = useDataVersion('products');
   const { data, loading } = useResource<Product | null>(id === null ? null : `product:${id}:${includeHidden}`, version, () =>
     id ? getProduct(id, { includeHidden }) : Promise.resolve(null),
   );
-  return { product: data ?? null, loading };
+  const placeholder = options.placeholder ?? null;
+  return {
+    product: data !== undefined ? data : placeholder,
+    loading: loading && !placeholder,
+  };
 }
 
 export function useOrders(status: OrderStatus | null = null) {

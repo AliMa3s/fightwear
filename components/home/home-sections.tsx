@@ -7,6 +7,7 @@ import { ProductCard, ProductCardSkeleton, ProductGrid } from '@/components/shop
 import { ButtonLink } from '@/components/ui/button';
 import { ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/misc';
+import { seedCatalog } from '@/data/seed';
 import { formatPrice } from '@/lib/format';
 import { useProducts } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
@@ -26,7 +27,7 @@ function SeeAll({ href }: { href: string }) {
 }
 
 export function NewArrivals() {
-  const { products, loading } = useProducts();
+  const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
   const items = useMemo(
     () =>
@@ -54,7 +55,7 @@ export function NewArrivals() {
                   <ProductCard
                     product={product}
                     customerType={user?.customerType ?? null}
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 68vw"
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 60vw"
                   />
                 </li>
               ))}
@@ -65,7 +66,7 @@ export function NewArrivals() {
 }
 
 export function FeaturedProducts() {
-  const { products, loading } = useProducts();
+  const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
   const items = useMemo(() => products.filter((p) => p.badge !== 'nieuw').slice(0, 4), [products]);
 
@@ -83,13 +84,13 @@ export function FeaturedProducts() {
 
 export function MemberBlock() {
   const { user, ready } = useAuth();
-  const { products } = useProducts();
+  const { products } = useProducts({ placeholder: seedCatalog() });
   const sample = products.find((p) => p.id === 'club-hoodie' && p.discount) ?? products.find((p) => p.discount);
   const isMember = !!user && user.customerType !== 'klant';
 
   return (
     <section className="wrap pt-16 sm:pt-24">
-      <div className="relative isolate grid overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
+      <div className="relative isolate grid grid-cols-1 overflow-hidden rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
         <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-white/15 blur-3xl" />
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
           <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>

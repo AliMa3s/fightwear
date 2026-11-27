@@ -20,7 +20,8 @@ import type {
   ShippingAddress,
 } from '@/lib/types';
 
-export const SEED_VERSION = 1;
+/** Bump when the seed data changes: browsers with older demo data start fresh. */
+export const SEED_VERSION = 2;
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -42,8 +43,8 @@ const PRODUCTS: SeedProduct[] = [
     description:
       'Onze stevigste sparringhandschoen. Een meerlaagse schuimkern vangt de klappen op — voor jou én je sparringpartner — en de lange klittenbandsluiting geeft je pols extra steun.\n\nDe ademende voering blijft koel tijdens lange trainingen. Ideaal voor kickboksen, boksen en Muay Thai.',
     images: [
-      photo('gloves-black-1', 'Zwarte bokshandschoenen'),
-      photo('gloves-black-2', 'Zwarte bokshandschoenen in gebruik tijdens de training'),
+      photo('gloves-black-1', 'Zwarte leren bokshandschoenen op een ringvloer'),
+      photo('gloves-black-2', 'Bokser traint met zwarte bokshandschoenen in een donkere gym'),
     ],
     price: 6995,
     discount: { memberPrice: 5995, staffPrice: 5495 },
@@ -64,8 +65,8 @@ const PRODUCTS: SeedProduct[] = [
     name: 'Velocity Muay Thai Handschoenen',
     category: 'handschoenen',
     description:
-      'Thaise stijl met een compacte vuist en een flexibele handpalm, zodat clinchen en catchen vlot gaan. Synthetisch leer met extra vulling op de knokkels.\n\nEen handschoen die meegaat van je eerste les tot je eerste wedstrijd.',
-    images: [photo('gloves-white-1', 'Lichte Muay Thai handschoenen')],
+      'Thaise stijl met een compacte vuist en een flexibele handpalm, zodat clinchen en catchen vlot gaan. Synthetisch leer in lichtgrijs, met extra vulling op de knokkels.\n\nEen handschoen die meegaat van je eerste les tot je eerste wedstrijd.',
+    images: [photo('gloves-white-1', 'Lichtgrijze Muay Thai handschoenen')],
     price: 7995,
     discount: { memberPrice: 7195, staffPrice: 6495 },
     variantKind: 'gewicht',
@@ -87,8 +88,8 @@ const PRODUCTS: SeedProduct[] = [
     description:
       'Allround trainingshandschoen voor wie twee of drie keer per week traint. Duurzaam synthetisch leer, een voorgevormde vuist en een brede sluiting die je ook alleen snel dichtmaakt.\n\nPerfect voor zakwerk, pads en lichte sparring.',
     images: [
-      photo('gloves-red-1', 'Rode bokshandschoenen'),
-      photo('gloves-red-2', 'Rode bokshandschoenen van dichtbij'),
+      photo('gloves-red-1', 'Rode bokshandschoenen op het gras'),
+      photo('gloves-red-2', 'Rode bokshandschoen raakt een handpad'),
     ],
     price: 4995,
     discount: { memberPrice: 4495, staffPrice: 3995 },
@@ -109,8 +110,8 @@ const PRODUCTS: SeedProduct[] = [
     name: 'Junior Bokshandschoenen',
     category: 'handschoenen',
     description:
-      'Lichte handschoenen voor jonge vechters van 5 tot 14 jaar. Extra zachte vulling, een korte manchet die kinderen zelf kunnen sluiten en een binnenkant die makkelijk droogt.',
-    images: [photo('gloves-kids-1', 'Kleine bokshandschoenen voor kinderen')],
+      'Lichte handschoenen in roze en wit voor jonge vechters van 5 tot 14 jaar. Extra zachte vulling, een korte manchet die kinderen zelf kunnen sluiten en een binnenkant die makkelijk droogt.',
+    images: [photo('gloves-kids-1', 'Roze bokshandschoenen voor kinderen')],
     price: 2995,
     discount: { memberPrice: 2595, staffPrice: 2395 },
     variantKind: 'gewicht',
@@ -133,8 +134,8 @@ const PRODUCTS: SeedProduct[] = [
     description:
       'Het officiële clubshirt van Fight Academy Deinze. Zacht, stevig katoen met een rechte pasvorm die mooi blijft, ook na veel wasbeurten.\n\nVoor op training, op wedstrijddagen of gewoon in het weekend.',
     images: [
-      photo('tee-black-1', 'Zwart T-shirt'),
-      photo('tee-black-2', 'Sporter in een zwart T-shirt'),
+      photo('tee-black-1', 'Twee effen zwarte T-shirts aan een hanger'),
+      photo('tee-black-2', 'Man in een effen zwart T-shirt'),
     ],
     price: 2495,
     discount: { memberPrice: 1995, staffPrice: 1495 },
@@ -164,8 +165,8 @@ const PRODUCTS: SeedProduct[] = [
     description:
       'Warme hoodie met een geborstelde binnenkant, een ruime kangoeroezak en een dubbel gevoerde kap.\n\nHét stuk om in op te warmen of om na de training warm naar huis te gaan.',
     images: [
-      photo('hoodie-black-1', 'Zwarte hoodie'),
-      photo('hoodie-black-2', 'Sporter in een donkere hoodie'),
+      photo('hoodie-black-1', 'Effen zwarte hoodie op een paspop'),
+      photo('hoodie-black-2', 'Persoon in een zwarte hoodie met kap'),
     ],
     price: 5495,
     discount: { memberPrice: 4795, staffPrice: 4295 },
@@ -192,8 +193,8 @@ const PRODUCTS: SeedProduct[] = [
     name: 'Performance Training Tee',
     category: 'kleding',
     description:
-      'Licht, sneldrogend en ademend: dit shirt voert zweet af tijdens de zwaarste rondes. Platte naden, zodat niets schuurt onder je bescherming of tijdens het clinchen.',
-    images: [photo('tee-performance-1', 'Grijs sportshirt')],
+      'Licht, sneldrogend en ademend wit shirt dat zweet afvoert tijdens de zwaarste rondes. Platte naden, zodat niets schuurt onder je bescherming of tijdens het clinchen.',
+    images: [photo('tee-performance-1', 'Wit sportshirt aan een hanger')],
     price: 2995,
     discount: null,
     variantKind: 'maat',
@@ -216,7 +217,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'kleding',
     description:
       'Hoodie met een volledige rits en zakken waarin je sleutels veilig zitten. Getailleerde pasvorm in een soepele katoenmix die niet uitlubbert.',
-    images: [photo('hoodie-zip-grey-1', 'Grijze hoodie met rits')],
+    images: [photo('hoodie-zip-grey-1', 'Model in een grijze hoodie met rits')],
     price: 5995,
     discount: null,
     variantKind: 'maat',
@@ -234,12 +235,12 @@ const PRODUCTS: SeedProduct[] = [
     ageDays: 9,
   },
   {
-    id: 'kickboks-short',
-    name: 'Kickboks Short',
+    id: 'trainingsshort',
+    name: 'Trainingsshort',
     category: 'kleding',
     description:
-      'Korte fightshort met zijsplitten voor maximale beenvrijheid bij trappen en knieën. Brede elastische tailleband en lichte, sneldrogende stof.',
-    images: [photo('shorts-kickbox-1', 'Zwarte fightshort')],
+      'Zachte, lichte short met een brede elastische tailleband en steekzakken. Ideaal voor de warming-up, conditietraining of gewoon na de les.',
+    images: [photo('shorts-kickbox-1', 'Zwarte trainingsshort')],
     price: 3495,
     discount: { memberPrice: 2995, staffPrice: 2695 },
     variantKind: 'maat',
@@ -265,7 +266,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'kleding',
     description:
       'Ruim gesneden shirt in zwaar katoen (240 g/m²) met verlaagde schouders. Voor en na de training — of gewoon omdat het goed zit.',
-    images: [photo('tee-oversized-1', 'Oversized T-shirt')],
+    images: [photo('tee-oversized-1', 'Model in een wit oversized T-shirt')],
     price: 3295,
     discount: null,
     variantKind: 'maat',
@@ -288,7 +289,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'kleding',
     description:
       'Traditionele Thaise short in glanzend satijn met een brede tailleband. Extra kort gesneden, zodat je vrij kan trappen en knieën.',
-    images: [photo('shorts-muaythai-red-1', 'Muay Thai short')],
+    images: [photo('shorts-muaythai-red-1', 'Rode Muay Thai-short met gouden Thaise letters')],
     price: 3995,
     discount: null,
     variantKind: 'maat',
@@ -313,7 +314,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'kleding',
     description:
       'Stevig katoenen shirt voor de kidslessen. Wasbaar op 40 °C en gemaakt om lang mee te gaan — ook na heel veel trainingen.',
-    images: [photo('tee-kids-1', 'T-shirt voor kinderen')],
+    images: [photo('tee-kids-1', 'Wit kindershirt')],
     price: 1795,
     discount: { memberPrice: 1495, staffPrice: 1295 },
     variantKind: 'maat',
@@ -334,8 +335,8 @@ const PRODUCTS: SeedProduct[] = [
     name: 'Muay Thai Short Classic',
     category: 'kleding',
     description:
-      'De klassieker in donker satijn. Lichtgewicht, sterk gestikt en gemaakt voor duizenden trappen.',
-    images: [photo('shorts-muaythai-black-1', 'Donkere Muay Thai short')],
+      'De klassieker in zwart satijn met gouden Thaise letters. Lichtgewicht, sterk gestikt en gemaakt voor duizenden trappen.',
+    images: [photo('shorts-muaythai-black-1', 'Zwarte Muay Thai-short met gouden Thaise letters')],
     price: 3495,
     discount: null,
     variantKind: 'maat',
@@ -359,7 +360,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'bescherming',
     description:
       'Scheen- en wreefbeschermers met een dikke schuimlaag en een anatomische vorm die niet verschuift. Twee brede klittenbanden en een elastische voetlus houden alles op zijn plaats.',
-    images: [photo('shin-guards-1', 'Scheenbeschermers')],
+    images: [photo('shin-guards-1', 'Scheenbeschermers (voorlopige afbeelding)')],
     price: 6495,
     discount: { memberPrice: 5795, staffPrice: 5295 },
     variantKind: 'maat',
@@ -375,12 +376,12 @@ const PRODUCTS: SeedProduct[] = [
     ageDays: 110,
   },
   {
-    id: 'hoofdbeschermer-sparring',
-    name: 'Hoofdbeschermer Sparring',
+    id: 'hoofdbeschermer-vizier',
+    name: 'Hoofdbeschermer met Vizier',
     category: 'bescherming',
     description:
-      'Open hoofdbeschermer die voorhoofd, wangen en kin beschermt zonder je zicht te beperken. Verstelbaar aan de achterkant en met een zachte binnenvoering.',
-    images: [photo('headgear-1', 'Hoofdbeschermer voor sparring')],
+      'Hoofdbeschermer met een doorzichtig vizier dat neus en tanden extra beschermt — ideaal voor jongeren en beginners die leren sparren. Verstelbaar aan de achterkant en met een zachte binnenvoering.',
+    images: [photo('headgear-1', 'Donkerblauwe hoofdbeschermer met transparant vizier')],
     price: 5995,
     discount: { memberPrice: 5395, staffPrice: 4995 },
     variantKind: 'maat',
@@ -400,7 +401,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'bescherming',
     description:
       'Kookbare gebitsbeschermer die je thuis zelf op maat vormt. Inclusief bewaardoosje. Verplicht bij sparring — ook voor de kids.',
-    images: [photo('mouthguard-1', 'Gebitsbeschermer')],
+    images: [photo('mouthguard-1', 'Gebitsbeschermer (voorlopige afbeelding)')],
     price: 1295,
     discount: null,
     variantKind: 'maat',
@@ -421,10 +422,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'accessoires',
     description:
       'Semi-elastische bandages met duimlus en klittenband. Ze beschermen je polsen en knokkels onder je handschoenen.\n\n2,5 m voor kids, 3,5 m voor jongeren en 4,5 m voor volwassenen.',
-    images: [
-      photo('handwraps-1', 'Opgerolde bandages'),
-      photo('handwraps-2', 'Handen die worden ingetaped met bandages'),
-    ],
+    images: [photo('handwraps-2', 'Handen worden ingewikkeld met rode bandages')],
     price: 995,
     discount: { memberPrice: 795, staffPrice: 695 },
     variantKind: 'maat',
@@ -444,7 +442,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'accessoires',
     description:
       'Ruime sporttas met een apart schoenenvak en een geventileerd vak voor natte handschoenen. Waterafstotend en met een gewatteerde schouderband.',
-    images: [photo('bag-1', 'Zwarte sporttas')],
+    images: [photo('bag-1', 'Zwarte sporttas op een marmeren tafel')],
     price: 4495,
     discount: null,
     variantKind: 'geen',
@@ -460,7 +458,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'accessoires',
     description:
       'Dubbelwandige roestvrijstalen fles die je water urenlang koud houdt. Lekvrije dop — past in elke sporttas.',
-    images: [photo('bottle-1', 'Sportdrinkfles')],
+    images: [photo('bottle-1', 'Matzwarte drinkfles op een rots bij het water')],
     price: 1495,
     discount: null,
     variantKind: 'geen',
@@ -476,7 +474,7 @@ const PRODUCTS: SeedProduct[] = [
     category: 'accessoires',
     description:
       'Snel springtouw met kogellagers en een verstelbare kabel. Ideaal voor je warming-up en om aan je conditie te werken.',
-    images: [photo('jumprope-1', 'Springtouw')],
+    images: [photo('jumprope-1', 'Oranje springtouw op een donkere achtergrond')],
     price: 1295,
     discount: null,
     variantKind: 'geen',
@@ -616,7 +614,7 @@ const ORDERS: SeedOrder[] = [
     delivery: 'afhalen',
     paymentMethod: 'bancontact',
     lines: [
-      ['kickboks-short', '152', 1],
+      ['trainingsshort', '152', 1],
       ['gebitsbeschermer', 'Junior', 1],
     ],
   },
@@ -699,6 +697,28 @@ export function createSeed(nowDate: Date) {
   }));
   const orders = ORDERS.map((order) => buildOrder(order, products, users, now));
   return { products, users, orders, orderCounter: 1006 };
+}
+
+/** Ids of the seed products (these get pre-rendered product pages). */
+export const SEED_PRODUCT_IDS: ReadonlySet<string> = new Set(PRODUCTS.map((p) => p.id));
+
+let catalogCache: Product[] | null = null;
+
+/**
+ * Visible seed products, used to pre-render pages at build time so they show content
+ * before the browser data is read. The live data replaces it right after loading.
+ */
+export function seedCatalog(): Product[] {
+  if (!catalogCache) {
+    catalogCache = createSeed(new Date(Date.UTC(2026, 0, 1)))
+      .products.filter((p) => p.visible)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+  }
+  return catalogCache;
+}
+
+export function seedProduct(id: string): Product | null {
+  return seedCatalog().find((p) => p.id === id) ?? null;
 }
 
 /** Shown on the login page so the club owner can try member prices quickly. */

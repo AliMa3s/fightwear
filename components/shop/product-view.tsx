@@ -13,6 +13,7 @@ import { ChevronDownIcon, ReturnIcon, RulerIcon, SearchIcon, StoreIcon, TagIcon 
 import { EmptyState, Skeleton } from '@/components/ui/misc';
 import { QuantityStepper } from '@/components/ui/quantity';
 import { siteConfig } from '@/config/site';
+import { seedCatalog } from '@/data/seed';
 import { totalStock } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { useDocumentTitle } from '@/lib/hooks/use-document-title';
@@ -26,9 +27,18 @@ import { Gallery } from './gallery';
 import { ProductCard, ProductGrid } from './product-card';
 import { SizeGuideDialog } from './size-guide';
 
-export function ProductView() {
+/** /product/?id=… — used for products added in the admin (no pre-rendered page). */
+export function ProductQueryView() {
   const id = useSearchParams().get('id');
-  const { product, loading } = useProduct(id);
+  return <ProductView id={id} />;
+}
+
+/**
+ * Product page. `initialProduct` (seed data) lets the static build render the full page;
+ * the product stored in this browser takes over as soon as it is loaded.
+ */
+export function ProductView({ id, initialProduct = null }: { id: string | null; initialProduct?: Product | null }) {
+  const { product, loading } = useProduct(id, { placeholder: initialProduct });
   useDocumentTitle(product?.name);
 
   if (loading) return <ProductSkeleton />;
@@ -68,7 +78,7 @@ function ProductDetail({ product }: { product: Product }) {
   const { user } = useAuth();
   const { add, items, openCart } = useCart();
   const toast = useToast();
-  const { products } = useProducts();
+  const { products } = useProducts({ placeholder: seedCatalog() });
 
   const hasVariants = product.variantKind !== 'geen';
   const [selectedId, setSelectedId] = useState<string | null>(() => (product.variants.length === 1 ? product.variants[0].id : null));
@@ -157,7 +167,7 @@ function ProductDetail({ product }: { product: Product }) {
           </ol>
         </nav>
 
-        <div className="mt-4 grid gap-8 sm:mt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="mt-4 grid grid-cols-1 gap-8 sm:mt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
           <Gallery images={product.images} badge={product.badge} name={product.name} />
 
           <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
@@ -355,7 +365,7 @@ export function ProductSkeleton() {
   return (
     <div className="wrap pt-4 sm:pt-8" aria-hidden="true">
       <Skeleton className="h-4 w-48" />
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
         <Skeleton className="-mx-4 aspect-square rounded-none sm:mx-0 sm:rounded-2xl" />
         <div>
           <Skeleton className="h-3 w-24" />

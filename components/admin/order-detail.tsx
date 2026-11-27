@@ -92,7 +92,7 @@ export function OrderDetail() {
         </div>
       </AdminCard>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         <AdminCard>
           <h2 className="text-lg font-semibold text-ink-50">{t.admin.orders.customer}</h2>
           <div className="mt-3 flex flex-wrap items-center gap-2">

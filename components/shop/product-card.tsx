@@ -61,7 +61,7 @@ export function ProductCard({ product, customerType, priority, sizes, className,
         </div>
         <div className="mt-3 flex flex-col gap-1.5 px-0.5">
           <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-ink-400">{t.categories[product.category].label}</p>
-          <h3 className="line-clamp-2 text-[15px] font-medium leading-snug text-ink-50 transition-colors group-hover:text-white sm:text-base">
+          <h3 className="line-clamp-2 hyphens-auto break-words text-[15px] font-medium leading-snug text-ink-50 transition-colors group-hover:text-white sm:text-base">
             {product.name}
           </h3>
           <Price info={price} size="sm" className="mt-0.5" />

@@ -31,7 +31,7 @@ export function AccountView() {
       <div className="wrap pt-10" aria-hidden="true">
         <Skeleton className="h-14 w-72" />
         <Skeleton className="mt-4 h-6 w-40" />
-        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_24rem]">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_24rem]">
           <Skeleton className="h-72 rounded-2xl" />
           <Skeleton className="h-96 rounded-2xl" />
         </div>
@@ -79,7 +79,7 @@ function AccountContent({ user }: { user: User }) {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <section aria-labelledby="orders-title">
           <h2 id="orders-title" className="heading text-4xl text-ink-50">
             {t.account.orders}

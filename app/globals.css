@@ -10,8 +10,8 @@
   --color-ink-750: #25252b;
   --color-ink-700: #2e2e35;
   --color-ink-600: #3d3d46;
-  --color-ink-500: #5d5d69;
-  --color-ink-400: #8c8c98;
+  --color-ink-500: #84848f;
+  --color-ink-400: #9a9aa6;
   --color-ink-300: #b4b4be;
   --color-ink-200: #d4d4da;
   --color-ink-100: #ececef;
@@ -186,6 +186,9 @@
   line-height: 0.92;
   letter-spacing: 0.004em;
   text-wrap: balance;
+  /* Long Dutch compounds ("trainingshandschoenen") must never overflow. */
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 @utility eyebrow {

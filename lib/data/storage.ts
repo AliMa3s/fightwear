@@ -4,6 +4,7 @@
  */
 import { createSeed, SEED_VERSION } from '@/data/seed';
 import { setStorageKeyResolver, type DataTopic } from './events';
+import { clearPhotos } from './photos';
 
 const PREFIX = 'fastgear:v1:';
 
@@ -88,10 +89,20 @@ export function clearAllKeys(): void {
   keys.forEach((key) => window.localStorage.removeItem(key));
 }
 
-/** Load the seed data on the very first visit (or after a reset). */
+/**
+ * Load the seed data on the very first visit (or after a reset). When a new release
+ * ships different seed data (SEED_VERSION), the demo starts fresh in this browser.
+ */
 export function ensureSeeded(): void {
   if (!hasStorage()) return;
-  if (window.localStorage.getItem(PREFIX + KEYS.seeded) !== null) return;
+  const marker = readJSON<{ version?: number } | null>(KEYS.seeded, null);
+  if (marker?.version === SEED_VERSION) return;
+  if (marker) {
+    const adminSession = readJSON<unknown>(KEYS.adminSession, null);
+    clearAllKeys();
+    if (adminSession) writeJSON(KEYS.adminSession, adminSession);
+    void clearPhotos();
+  }
   const seed = createSeed(new Date());
   writeJSON(KEYS.products, seed.products);
   writeJSON(KEYS.users, seed.users);

@@ -11,7 +11,7 @@ export function SiteFooter() {
   const { company } = siteConfig;
   return (
     <footer className="mt-24 border-t border-ink-800 bg-ink-925">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
+      <div className="wrap grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12 lg:py-16">
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 font-display text-xl font-bold uppercase tracking-[0.04em] text-ink-200">{siteConfig.tagline}</p>
@@ -59,7 +59,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-ink-800">
-        <div className="wrap flex flex-col gap-3 py-6 text-[13px] leading-relaxed text-ink-500 md:flex-row md:items-center md:justify-between">
+        <div className="wrap flex flex-col gap-3 py-6 text-[13px] leading-relaxed text-ink-400 md:flex-row md:items-center md:justify-between">
           <p>
             {t.footer.companyLine(company.legalName, company.address)} · {t.footer.kbo(company.kbo)} · {t.footer.vat(company.vat)}
             <span className="ml-2 rounded bg-warning/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-warning">TODO</span>

@@ -40,7 +40,7 @@ export function SiteHeader() {
             <MenuIcon />
           </IconButton>
 
-          <Link href={routes.home} className="mr-auto flex min-h-11 items-center rounded-md lg:mr-8" aria-label={`${t.nav.home} — FAST Gear`}>
+          <Link href={routes.home} className="mr-auto flex min-h-11 items-center rounded-md lg:mr-8">
             <Logo />
           </Link>
 

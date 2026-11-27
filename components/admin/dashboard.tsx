@@ -74,13 +74,13 @@ export function Dashboard() {
         <Stat label={t.admin.dashboard.revenue} hint={t.admin.dashboard.revenueHint} value={loading ? null : formatPrice(revenueThisMonth(orders))} />
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <BigTile href={routes.admin.products} icon={<TagIcon />} title={t.admin.dashboard.tiles.products.title} text={t.admin.dashboard.tiles.products.text} count={products.length} />
         <BigTile href={routes.admin.orders} icon={<PackageIcon />} title={t.admin.dashboard.tiles.orders.title} text={t.admin.dashboard.tiles.orders.text} count={orders.length} />
         <BigTile href={routes.admin.customers} icon={<UsersIcon />} title={t.admin.dashboard.tiles.customers.title} text={t.admin.dashboard.tiles.customers.text} count={users.length} />
       </div>
 
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <AdminCard>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-lg font-semibold text-ink-50">{t.admin.dashboard.latestOrders}</h2>
@@ -224,7 +224,7 @@ function Stat({
       {value === null ? (
         <Skeleton className="mt-2 h-9 w-16" />
       ) : (
-        <p className={cn('mt-1 text-[2rem] font-semibold leading-tight tracking-tight tabular', highlight ? 'text-accent' : warn ? 'text-warning' : 'text-ink-50')}>
+        <p className={cn('mt-1 break-words text-[1.5rem] font-semibold leading-tight tracking-tight tabular min-[400px]:text-[1.75rem] sm:text-[2rem]', highlight ? 'text-accent' : warn ? 'text-warning' : 'text-ink-50')}>
           {value}
         </p>
       )}

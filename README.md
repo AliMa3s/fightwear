@@ -14,19 +14,22 @@ look like and how easy it is to manage.
 - Light mode by default for every visitor; a moon/sun button in the header (shop and admin) and a “Weergave: Licht / Donker”
   choice in the footer and menu switch to dark (remembered per browser, no flash on load).
   Photo sections (hero, category tiles, member block) stay dark in both modes.
-- Motion (all CSS, no JavaScript):
-  - The FAST GEAR logo drives in on load; every few seconds its orange spark flicks and a glint runs through “GEAR”
-    (the spark also zips on hover).
-  - Hero: the headline lines slide up from a mask and “STA STERK.” lands with a punch; slanted orange speed streaks,
-    rising embers, a rotating club badge, a light sweep over the main button and a scroll cue; slow photo zoom, breathing
-    glow and film grain. On desktop the layers shift with the mouse (`components/home/hero-pointer.tsx`, the only
-    JavaScript involved); while scrolling the hero drifts away with a parallax.
-  - Two slanted text bands move across the home page (and get an extra push while you scroll past).
-  - While scrolling: the header turns solid with a thin orange progress line, titles slide in with a growing accent line,
-    cards arrive one after the other, photos settle into place or drift (parallax). Uses CSS scroll-driven animations.
+- Motion (CSS first; animations live under “MOTION” in `app/globals.css`):
+  - The FAST GEAR logo drives in on page load; on hover the orange spark zips and the mark leans forward.
+  - Hero slider (`components/home/hero-slider.tsx`): three posters that change every 6.5 s. The new photo wipes in from
+    the right, the headline rises from a mask and its second line lands with a punch. The progress bars are buttons;
+    there is a pause button, swipe works on touch screens, and hovering a button or keyboard focus pauses it.
+    Around it: rising embers, a rotating club badge, a light sweep over the main button, slow photo zoom, film grain and,
+    on desktop, a small mouse depth effect (`hero-pointer.tsx`).
+  - “Nieuw binnen” is an endless row that glides slowly to the left (`lib/hooks/use-auto-rail.ts`); it pauses on hover,
+    swipe, keyboard focus and the arrow buttons.
+  - Every section has its own entrance while scrolling down: titles rise from a mask with a growing accent line, USP
+    icons pop, category tiles wipe up one by one, the member block opens up, popular products tilt in, the club photo
+    opens like a curtain. The header turns solid with a thin orange progress line. Uses CSS scroll-driven animations.
   - Visitors whose device asks for less motion (Windows with “Animation effects” off, iOS/Android “Reduce motion”) get a
-    calm version: content still fades in, but nothing moves or loops.
-- Home with hero, category tiles, new arrivals, member-price block and a link to the club website (`FIGHT_ACADEMY_URL`).
+    calm version: content still fades in, but nothing moves or loops and the posters only change on request.
+- Home with hero slider, category tiles, new arrivals row, member-price block, popular products and a link to the club
+  website (`FIGHT_ACADEMY_URL`).
 - Shop with category & size filters (bottom sheet on mobile), search, sorting (aanbevolen / nieuw / prijs) and empty states.
 - Product page: swipeable gallery, size/weight picker, stock indicator (“Nog 3 op voorraad”, “Uitverkocht”), quantity, size guide,
   sticky “In winkelmandje” button on mobile, related products.

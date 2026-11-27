@@ -45,7 +45,6 @@ export const nl = {
     switchToDark: 'Donkere weergave',
   },
 
-  marquee: ['FAST Gear', 'Kickboksen', 'Boksen', 'Muay Thai', 'Train hard', 'Sta sterk'],
 
   nav: {
     shop: 'Shop',
@@ -121,14 +120,43 @@ export const nl = {
   },
 
   home: {
-    eyebrow: 'Officiële clubshop · Fight Academy Deinze',
-    heroTitleLines: ['Train hard.', 'Sta sterk.'],
-    heroText:
-      'Handschoenen, kledij en bescherming voor kickboksen, boksen en Muay Thai. Gratis afhalen in de club of thuis geleverd.',
-    heroCta: 'Shop nu',
-    heroCtaSecondary: 'Bekijk handschoenen',
+    // Hero slider: one entry per poster (photos and links live in components/home/hero-slider.tsx).
+    slides: [
+      {
+        label: 'Train hard',
+        eyebrow: 'Officiële clubshop · Fight Academy Deinze',
+        title: ['Train hard.', 'Sta sterk.'],
+        text: 'Handschoenen, kledij en bescherming voor kickboksen, boksen en Muay Thai. Gratis afhalen in de club of thuis geleverd.',
+        cta: 'Shop nu',
+        ctaSecondary: 'Bekijk handschoenen',
+      },
+      {
+        label: 'Handschoenen',
+        eyebrow: 'Handschoenen & bescherming',
+        title: ['Klaar voor', 'de ring.'],
+        text: 'Bokshandschoenen van 6 tot 16 oz, scheenbeschermers en bitjes. Voor sparring, zakwerk en wedstrijden.',
+        cta: 'Bekijk handschoenen',
+        ctaSecondary: 'Bescherming',
+      },
+      {
+        label: 'Clubkledij',
+        eyebrow: 'Clubkledij',
+        title: ['Draag', 'de club.'],
+        text: 'Hoodies, shirts en fightshorts van Fight Academy Deinze. Leden betalen automatisch minder.',
+        cta: 'Bekijk kleding',
+        ctaSecondary: 'Ledenprijzen',
+      },
+    ],
+    slider: {
+      label: 'Uitgelicht',
+      slide: (n: number, total: number) => `${n} van ${total}`,
+      goTo: (n: number, total: number, label: string) => `Toon ${n} van ${total}: ${label}`,
+      pause: 'Slideshow pauzeren',
+      play: 'Slideshow afspelen',
+    },
     heroBadge: 'Officiële clubshop • Fight Academy Deinze • ',
-    scrollCue: 'Scroll',
+    railPrev: 'Vorige producten',
+    railNext: 'Volgende producten',
     usps: [
       { title: 'Gratis afhalen', text: 'Haal je bestelling op in de club' },
       { title: 'Ledenprijzen', text: 'Abonnees betalen automatisch minder' },

@@ -22,8 +22,8 @@ export function LogoMark({ className }: { className?: string }) {
 
 /**
  * Text-based wordmark; name and colors come from config/site.ts.
- * `animated` (header): the logo drives in on load, the spark flicks now and then
- * and GEAR glints. All CSS, see "Logo" in globals.css.
+ * `animated` (header): the logo drives in on page load and the spark zips on hover.
+ * All CSS, see "Logo" in globals.css.
  */
 export function Logo({
   className,
@@ -50,7 +50,7 @@ export function Logo({
           )}
         >
           <span className="logo-word text-ink-50">{siteConfig.logoText.primary}</span>
-          <span className="logo-word logo-sheen ml-[0.16em] text-accent">{siteConfig.logoText.secondary}</span>
+          <span className="logo-word ml-[0.16em] text-accent">{siteConfig.logoText.secondary}</span>
         </span>
       )}
       <span className="sr-only">{siteConfig.name}</span>

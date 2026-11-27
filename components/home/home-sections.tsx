@@ -1,18 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo } from 'react';
+import { useMemo, useRef, type ReactNode } from 'react';
 import { useAuth } from '@/components/providers/auth-provider';
 import { ProductCard, ProductCardSkeleton, ProductGrid } from '@/components/shop/product-card';
 import { ButtonLink } from '@/components/ui/button';
-import { ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/misc';
 import { seedCatalog } from '@/data/seed';
 import { formatPrice } from '@/lib/format';
+import { holdRail, useAutoRail } from '@/lib/hooks/use-auto-rail';
 import { useProducts } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
-import { asset, cn } from '@/lib/utils';
+import { asset } from '@/lib/utils';
 
 function SeeAll({ href }: { href: string }) {
   return (
@@ -26,9 +27,29 @@ function SeeAll({ href }: { href: string }) {
   );
 }
 
+function RailButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      title={label}
+      className="hidden size-10 items-center justify-center rounded-full border border-ink-700 text-ink-100 transition-colors hover:border-ink-500 hover:bg-ink-50/[0.06] sm:inline-flex"
+    >
+      {children}
+    </button>
+  );
+}
+
+const RAIL_ITEM = 'w-[64vw] shrink-0 sm:w-[36vw] lg:w-[23vw] xl:w-[18.5rem]';
+/** The row shows its products three times in a row, so the endless glide never runs out. */
+const RAIL_COPIES = [0, 1, 2];
+
+/** "Nieuw binnen": an endless row that glides slowly to the left (pauses on hover, swipe or arrows). */
 export function NewArrivals() {
   const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
+  const railRef = useRef<HTMLUListElement>(null);
   const items = useMemo(
     () =>
       [...products]
@@ -36,35 +57,68 @@ export function NewArrivals() {
         .slice(0, 8),
     [products],
   );
+  useAutoRail(railRef, items.length, !loading);
+
+  const nudge = (direction: 1 | -1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    holdRail(rail);
+    const item = rail.firstElementChild as HTMLElement | null;
+    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+    rail.scrollBy({ left: direction * (item ? item.offsetWidth + gap : rail.clientWidth * 0.8), behavior: 'smooth' });
+  };
 
   return (
     <section className="pt-16 sm:pt-24">
       <div className="wrap">
-        <SectionHeading title={t.home.newTitle} text={t.home.newText} action={<SeeAll href={routes.shop()} />} />
+        <SectionHeading
+          title={t.home.newTitle}
+          text={t.home.newText}
+          action={
+            <div className="flex items-center gap-1.5">
+              <RailButton label={t.home.railPrev} onClick={() => nudge(-1)}>
+                <ArrowLeftIcon size={18} />
+              </RailButton>
+              <RailButton label={t.home.railNext} onClick={() => nudge(1)}>
+                <ArrowRightIcon size={18} />
+              </RailButton>
+              <span className="sm:ml-2">
+                <SeeAll href={routes.shop()} />
+              </span>
+            </div>
+          }
+        />
       </div>
-      <div className="wrap">
-        <ul className="reveal no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:gap-5 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
-          {loading
-            ? [0, 1, 2, 3].map((i) => (
-                <li key={i} className={cn('w-[68%] shrink-0 snap-start sm:w-[40%] lg:w-auto', i >= 4 && 'lg:hidden')}>
-                  <ProductCardSkeleton />
-                </li>
-              ))
-            : items.map((product, index) => (
-                <li key={product.id} className={cn('w-[68%] shrink-0 snap-start sm:w-[40%] lg:w-auto', index >= 4 && 'lg:hidden')}>
+      {/* The first card lines up with the page content; the row runs to the screen edges and fades out there. */}
+      <ul
+        ref={railRef}
+        className="reveal-right no-scrollbar flex gap-3 overflow-x-auto px-4 pb-2 [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%_-_1rem),transparent)] sm:gap-5 sm:px-6 lg:px-[max(1.5rem,calc((100vw_-_82rem)/2_+_1.5rem))] lg:[mask-image:linear-gradient(to_right,transparent,black_4rem,black_calc(100%_-_4rem),transparent)]"
+      >
+        {loading
+          ? [0, 1, 2, 3].map((i) => (
+              <li key={i} className={RAIL_ITEM}>
+                <ProductCardSkeleton />
+              </li>
+            ))
+          : RAIL_COPIES.flatMap((copy) =>
+              items.map((product) => (
+                // Only the first copy is read out and reachable with Tab; the others are visual repeats.
+                <li key={`${copy}-${product.id}`} aria-hidden={copy > 0 ? true : undefined} className={RAIL_ITEM}>
                   <ProductCard
                     product={product}
                     customerType={user?.customerType ?? null}
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 40vw, 60vw"
+                    sizes="(min-width: 1280px) 296px, (min-width: 1024px) 23vw, (min-width: 640px) 36vw, 64vw"
+                    linkTabIndex={copy > 0 ? -1 : undefined}
                   />
                 </li>
-              ))}
-        </ul>
-      </div>
+              )),
+            )}
+      </ul>
     </section>
   );
 }
 
+/** "Populair in de club": a grid whose cards tilt up into place while scrolling. */
 export function FeaturedProducts() {
   const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
@@ -73,7 +127,7 @@ export function FeaturedProducts() {
   return (
     <section className="wrap pt-16 sm:pt-24">
       <SectionHeading title={t.home.featuredTitle} action={<SeeAll href={routes.shop()} />} />
-      <ProductGrid>
+      <ProductGrid reveal="tilt">
         {loading
           ? [0, 1, 2, 3].map((i) => <ProductCardSkeleton key={i} />)
           : items.map((product) => <ProductCard key={product.id} product={product} customerType={user?.customerType ?? null} />)}
@@ -82,6 +136,7 @@ export function FeaturedProducts() {
   );
 }
 
+/** Member prices: the orange block opens up from the middle while scrolling (reveal-expand). */
 export function MemberBlock() {
   const { user, ready } = useAuth();
   const { products } = useProducts({ placeholder: seedCatalog() });
@@ -89,9 +144,12 @@ export function MemberBlock() {
   const isMember = !!user && user.customerType !== 'klant';
 
   return (
-    <section className="reveal wrap pt-16 sm:pt-24">
+    <section id="ledenprijzen" className="wrap pt-16 sm:pt-24">
       {/* overflow-clip (not hidden) keeps the page as the scroll timeline for the photo drift. */}
-      <div data-theme="dark" className="shine relative isolate grid grid-cols-1 overflow-clip rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]">
+      <div
+        data-theme="dark"
+        className="reveal-expand shine relative isolate grid grid-cols-1 overflow-clip rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]"
+      >
         <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-ink-50/15 blur-3xl" />
         <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
           <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>
@@ -123,13 +181,13 @@ export function MemberBlock() {
         <div className="relative min-h-[20rem] overflow-clip md:min-h-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset('/images/hero/hero-promo.webp')}
+            src={asset('/images/products/hoodie-black-1.webp')}
             alt=""
-            width={1600}
-            height={900}
+            width={1000}
+            height={1000}
             loading="lazy"
             decoding="async"
-            className="drift-img absolute inset-0 size-full object-cover"
+            className="drift-img absolute inset-0 size-full object-cover object-[50%_30%]"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-accent md:via-transparent" />
           {sample?.discount && (

@@ -125,12 +125,16 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn('mb-6 flex items-end justify-between gap-4 sm:mb-8', className)}>
-      {/* Title slides in from the left, the accent line grows, the action comes in from the right. */}
-      <div className="reveal-left min-w-0">
-        {eyebrow && <p className="eyebrow mb-2 text-accent-ink">{eyebrow}</p>}
-        <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{title}</h2>
+      {/* The title rises from behind a mask, the accent line grows, the rest fades in. */}
+      <div className="min-w-0">
+        {eyebrow && <p className="reveal eyebrow mb-2 text-accent-ink">{eyebrow}</p>}
+        <h2 className="heading text-4xl text-ink-50 sm:text-5xl">
+          <span className="mask-line">
+            <span className="mask-inner">{title}</span>
+          </span>
+        </h2>
         <AccentLine className="mt-3" />
-        {text && <p className="mt-3 max-w-xl text-[15px] text-ink-400">{text}</p>}
+        {text && <p className="reveal mt-3 max-w-xl text-[15px] text-ink-400">{text}</p>}
       </div>
       {action && <div className="reveal-right shrink-0">{action}</div>}
     </div>

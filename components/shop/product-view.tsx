@@ -10,7 +10,7 @@ import { useCart } from '@/components/providers/cart-provider';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 import { ChevronDownIcon, ReturnIcon, RulerIcon, SearchIcon, StoreIcon, TagIcon } from '@/components/ui/icons';
-import { AccentLine, EmptyState, Skeleton } from '@/components/ui/misc';
+import { EmptyState, SectionHeading, Skeleton } from '@/components/ui/misc';
 import { QuantityStepper } from '@/components/ui/quantity';
 import { siteConfig } from '@/config/site';
 import { seedCatalog } from '@/data/seed';
@@ -300,10 +300,7 @@ function ProductDetail({ product }: { product: Product }) {
 
         {related.length > 0 && (
           <section className="mt-20 sm:mt-28">
-            <div className="reveal-left mb-6 sm:mb-8">
-              <h2 className="heading text-4xl text-ink-50 sm:text-5xl">{t.product.related}</h2>
-              <AccentLine className="mt-3" />
-            </div>
+            <SectionHeading title={t.product.related} />
             <ProductGrid>
               {related.map((p) => (
                 <ProductCard key={p.id} product={p} customerType={user?.customerType ?? null} />

@@ -16,9 +16,11 @@ interface ProductCardProps {
   sizes?: string;
   className?: string;
   onNavigate?: () => void;
+  /** -1 for decorative copies (e.g. the repeated cards of an endless row): not reachable with Tab. */
+  linkTabIndex?: number;
 }
 
-export function ProductCard({ product, customerType, priority, sizes, className, onNavigate }: ProductCardProps) {
+export function ProductCard({ product, customerType, priority, sizes, className, onNavigate, linkTabIndex }: ProductCardProps) {
   const price = getPrice(product, customerType);
   const stock = totalStock(product);
   const soldOut = stock === 0;
@@ -30,6 +32,7 @@ export function ProductCard({ product, customerType, priority, sizes, className,
       <Link
         href={routes.product(product.id)}
         onClick={onNavigate}
+        tabIndex={linkTabIndex}
         className="block rounded-xl focus-visible:outline-offset-4"
       >
         <div className="relative aspect-square overflow-hidden rounded-xl bg-ink-900 ring-1 ring-inset ring-ink-50/[0.04]">
@@ -87,17 +90,21 @@ export function ProductGrid({
   children,
   className,
   withSidebar = false,
+  reveal = 'fade',
 }: {
   children: React.ReactNode;
   className?: string;
   /** Next to the filter sidebar: 3 columns on laptops, 4 on wide screens. */
   withSidebar?: boolean;
+  /** How the cards arrive while scrolling: fade up (default) or tilt up in 3D. */
+  reveal?: 'fade' | 'tilt';
 }) {
   return (
-    // stagger: cards fade up one after the other as they scroll into view.
+    // stagger: cards arrive one after the other as they scroll into view.
     <div
       className={cn(
         'stagger grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:gap-x-6',
+        reveal === 'tilt' && 'stagger-tilt',
         withSidebar ? 'xl:grid-cols-4' : 'lg:grid-cols-4',
         className,
       )}

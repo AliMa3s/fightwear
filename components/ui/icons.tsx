@@ -82,6 +82,16 @@ export const ArrowLeftIcon = (p: IconProps) => (
     <path d="M19.5 12h-15M10.5 6l-6 6 6 6" />
   </Svg>
 );
+export const PauseIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8.5 5.5v13M15.5 5.5v13" />
+  </Svg>
+);
+export const PlayIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M7.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.4-6.4a.8.8 0 0 0 0-1.4L8.7 4.9a.8.8 0 0 0-1.2.7z" />
+  </Svg>
+);
 export const ExternalIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M7 17 17 7M8.5 7H17v8.5" />

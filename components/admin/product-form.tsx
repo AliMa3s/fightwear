@@ -350,6 +350,7 @@ export function ProductForm({ product }: { product: Product | null }) {
                             type="button"
                             role="checkbox"
                             aria-checked={state.checked}
+                            aria-label={label}
                             onClick={() => setSize(label, { checked: !state.checked, stock: state.stock || (state.checked ? state.stock : '0') })}
                             className="flex min-h-11 flex-1 items-center gap-3 rounded-lg px-2 text-left"
                           >

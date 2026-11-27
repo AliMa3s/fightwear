@@ -35,7 +35,7 @@ export function OrderProgress({ order }: { order: Order }) {
             )}
             <span
               className={cn(
-                'relative flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold',
+                'relative z-10 flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold',
                 done ? 'border-accent bg-accent text-accent-fg' : 'border-ink-600 bg-ink-900 text-ink-400',
               )}
             >

@@ -119,8 +119,8 @@ function AdminLogin({ onLoggedIn }: { onLoggedIn: () => void }) {
 
 function AdminDemoBar() {
   return (
-    <div className="border-b border-white/[0.06] bg-ink-900 px-4 py-1.5 text-center text-[12.5px] text-ink-300">
-      <InfoIcon size={14} className="mr-1.5 inline-block -translate-y-px text-accent" />
+    <div className="border-b border-white/[0.06] bg-ink-900 px-3 py-1.5 text-center text-[11.5px] tracking-[-0.005em] text-ink-300 sm:text-[12.5px]">
+      <InfoIcon size={13} className="mr-1.5 inline-block -translate-y-px text-accent" />
       {t.demo.banner}
     </div>
   );
@@ -148,10 +148,11 @@ function AdminFrame({ children }: { children: ReactNode }) {
               href={routes.home}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-11 items-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-white/[0.05] hover:text-ink-50 sm:inline-flex"
+              aria-label={t.admin.viewShop}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-3 text-[15px] font-medium text-ink-300 transition-colors hover:bg-white/[0.05] hover:text-ink-50"
             >
-              {t.admin.viewShop}
-              <ExternalIcon size={16} />
+              <span className="hidden sm:inline">{t.admin.viewShop}</span>
+              <ExternalIcon size={18} />
             </Link>
             <button
               type="button"

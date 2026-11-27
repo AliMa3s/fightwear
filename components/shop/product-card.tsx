@@ -83,9 +83,24 @@ export function ProductCardSkeleton({ className }: { className?: string }) {
   );
 }
 
-export function ProductGrid({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ProductGrid({
+  children,
+  className,
+  withSidebar = false,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  /** Next to the filter sidebar: 3 columns on laptops, 4 on wide screens. */
+  withSidebar?: boolean;
+}) {
   return (
-    <div className={cn('grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 lg:gap-x-6', className)}>
+    <div
+      className={cn(
+        'grid grid-cols-2 gap-x-3 gap-y-9 sm:grid-cols-3 sm:gap-x-5 lg:gap-x-6',
+        withSidebar ? 'xl:grid-cols-4' : 'lg:grid-cols-4',
+        className,
+      )}
+    >
       {children}
     </div>
   );

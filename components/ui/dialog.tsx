@@ -25,6 +25,8 @@ interface DialogProps {
   headerAside?: ReactNode;
   /** Hide the built-in close button (render your own). */
   hideClose?: boolean;
+  /** "display": condensed uppercase (shop). "plain": calm sentence case (admin). */
+  titleStyle?: 'display' | 'plain';
 }
 
 /**
@@ -45,6 +47,7 @@ export function Dialog({
   bodyClassName,
   headerAside,
   hideClose,
+  titleStyle = 'display',
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -100,7 +103,13 @@ export function Dialog({
           )}
         >
           <div className={cn('min-w-0 flex-1', hideTitle && 'sr-only')}>
-            <h2 id={titleId} className="heading text-2xl text-ink-50">
+            <h2
+              id={titleId}
+              className={cn(
+                'text-ink-50',
+                titleStyle === 'display' ? 'heading text-2xl' : 'text-xl font-semibold tracking-tight',
+              )}
+            >
               {title}
             </h2>
             {description && (
@@ -151,7 +160,7 @@ export function ConfirmDialog({
   busy,
 }: ConfirmDialogProps) {
   return (
-    <Dialog open={open} onClose={onClose} title={title} width="28rem" bodyClassName="py-5">
+    <Dialog open={open} onClose={onClose} title={title} width="28rem" bodyClassName="py-5" titleStyle="plain">
       <p className="text-[15px] leading-relaxed text-ink-300">{text}</p>
       <div className="mt-6 flex flex-col-reverse gap-3 pb-1 sm:flex-row sm:justify-end">
         <button

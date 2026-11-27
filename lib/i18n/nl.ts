@@ -272,6 +272,7 @@ export const nl = {
     deliveryHint: 'Afhalen in de club is gratis',
     total: 'Totaal',
     savings: (amount: string) => `Je bespaart ${amount} met je ledenvoordeel`,
+    savingsLabel: 'Ledenvoordeel',
     checkout: 'Afrekenen',
     loginToCheckout: 'Log in om af te rekenen',
     loginHint: 'Je hebt een account nodig om te bestellen. Zo zie je ook meteen je ledenprijs.',

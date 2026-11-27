@@ -257,7 +257,7 @@ function ProductDetail({ product }: { product: Product }) {
                 onChange={setQuantity}
                 max={Math.max(1, available)}
                 label={t.product.quantity}
-                className={cn(soldOut && 'pointer-events-none opacity-40')}
+                className={cn('shrink-0', soldOut && 'pointer-events-none opacity-40')}
               />
               <Button size="lg" block onClick={handleAdd} disabled={soldOut || maxReached} loading={adding}>
                 {buttonLabel}

@@ -270,7 +270,7 @@ export function ShopView() {
           )}
 
           {loading ? (
-            <ProductGrid className="lg:grid-cols-3">
+            <ProductGrid withSidebar>
               {Array.from({ length: 6 }, (_, i) => (
                 <ProductCardSkeleton key={i} />
               ))}
@@ -287,7 +287,7 @@ export function ShopView() {
               }
             />
           ) : (
-            <ProductGrid className="lg:grid-cols-3">
+            <ProductGrid withSidebar>
               {results.map((product, index) => (
                 <ProductCard
                   key={product.id}
@@ -462,7 +462,7 @@ export function ShopViewSkeleton() {
       <Skeleton className="h-4 w-32" />
       <Skeleton className="mt-5 h-14 w-64" />
       <Skeleton className="mt-8 h-11 w-full" />
-      <ProductGrid className="mt-8 lg:ml-[17rem] lg:grid-cols-3">
+      <ProductGrid withSidebar className="mt-8 lg:ml-[17rem]">
         {Array.from({ length: 6 }, (_, i) => (
           <ProductCardSkeleton key={i} />
         ))}

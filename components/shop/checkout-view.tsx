@@ -389,7 +389,7 @@ function Summary({ lines, totals }: { lines: CartLine[]; totals: CartTotals }) {
         </div>
         {totals.savings > 0 && (
           <div className="flex justify-between text-accent">
-            <dt>{t.prices.youSave('')}</dt>
+            <dt>{t.cart.savingsLabel}</dt>
             <dd className="tabular">{formatPrice(totals.savings)}</dd>
           </div>
         )}

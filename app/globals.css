@@ -106,6 +106,17 @@
   --accent: #ff4d1a;
   --accent-fg: #0b0b0c;
   --header-h: 3.5rem;
+  --badge-h: 0px;
+}
+
+/*
+ * Netlify's free plan adds a "Powered by Netlify" badge in the bottom-right corner of every page
+ * (iframe #nl-badge-frame, about 64px tall; it cannot be hidden on that plan). Where it is
+ * present, bottom bars and the footer get extra room so it never covers a link or button.
+ * On other hosting this stays 0.
+ */
+:root:has(#nl-badge-frame) {
+  --badge-h: 4.25rem;
 }
 
 /* Light theme (the default): warm off-white page, white surfaces, near-black text. */

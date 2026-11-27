@@ -313,7 +313,8 @@ function ProductDetail({ product }: { product: Product }) {
       {/* Sticky add-to-cart (mobile) */}
       <div
         className={cn(
-          'fixed inset-x-0 bottom-0 z-30 border-t border-ink-800 bg-ink-950/92 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl transition-transform duration-300 ease-[var(--ease-out-expo)] lg:hidden',
+          // Extra bottom room (--badge-h) keeps the button above the hosting badge, see globals.css.
+          'fixed inset-x-0 bottom-0 z-30 border-t border-ink-800 bg-ink-950/92 px-4 pb-[calc(max(0.75rem,env(safe-area-inset-bottom))+var(--badge-h,0px))] pt-3 backdrop-blur-xl transition-transform duration-300 ease-[var(--ease-out-expo)] lg:hidden',
           mainButtonVisible ? 'translate-y-full' : 'translate-y-0',
         )}
         aria-hidden={mainButtonVisible}

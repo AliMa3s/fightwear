@@ -197,13 +197,13 @@ function AdminFrame({ children }: { children: ReactNode }) {
             );
           })}
         </nav>
-        <main className="min-w-0 flex-1 pb-32 pt-6 sm:pt-8 lg:pb-16">{children}</main>
+        <main className="min-w-0 flex-1 pb-[calc(8rem+var(--badge-h,0px))] pt-6 sm:pt-8 lg:pb-[calc(4rem+var(--badge-h,0px))]">{children}</main>
       </div>
 
-      {/* Mobile bottom navigation */}
+      {/* Mobile bottom navigation (extra bottom room for the hosting badge, see --badge-h in globals.css) */}
       <nav
         aria-label={t.admin.title}
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-800 bg-ink-950/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-800 bg-ink-950/95 pb-[calc(env(safe-area-inset-bottom)+var(--badge-h,0px))] backdrop-blur-xl lg:hidden"
       >
         <ul className="grid grid-cols-4">
           {NAV.map(({ href, label, icon: Icon, exact }) => {

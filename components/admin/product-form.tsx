@@ -443,7 +443,8 @@ export function ProductForm({ product }: { product: Product | null }) {
         )}
       </div>
 
-      <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 mt-6 lg:bottom-4">
+      {/* Sits above the mobile admin navigation and the hosting badge (--badge-h, see globals.css). */}
+      <div className="sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom)+var(--badge-h,0px))] z-30 mt-6 lg:bottom-[calc(1rem+var(--badge-h,0px))]">
         <div className="flex items-center gap-3 rounded-2xl border border-ink-700 bg-ink-850/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-xl">
           <p className="hidden flex-1 pl-2 text-sm text-ink-400 sm:block">{dirty ? t.admin.form.unsaved : ''}</p>
           <Button type="button" variant="ghost" font="body" shape="soft" size="lg" onClick={leave} className="shrink-0">

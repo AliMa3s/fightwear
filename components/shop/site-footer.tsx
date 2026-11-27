@@ -62,7 +62,8 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-ink-800">
-        <div className="wrap flex flex-col gap-3 py-6 text-[13px] leading-relaxed text-ink-400 md:flex-row md:items-center md:justify-between">
+        {/* Extra bottom room (--badge-h) for the hosting badge, see globals.css. */}
+        <div className="wrap flex flex-col gap-3 pb-[calc(1.5rem+var(--badge-h,0px))] pt-6 text-[13px] leading-relaxed text-ink-400 md:flex-row md:items-center md:justify-between">
           <p>
             {t.footer.companyLine(company.legalName, company.address)} · {t.footer.kbo(company.kbo)} · {t.footer.vat(company.vat)}
             <span className="ml-2 rounded bg-warning/10 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-warning">TODO</span>

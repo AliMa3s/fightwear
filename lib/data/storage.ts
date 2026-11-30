@@ -2,10 +2,12 @@
  * localStorage helpers for the demo. Everything lives under one prefix so
  * "Demo resetten" can wipe it in one go. Only used inside lib/data and lib/payments.
  */
+import { siteConfig } from '@/config/site';
 import { createSeed, SEED_VERSION } from '@/data/seed';
 import { setStorageKeyResolver, type DataTopic } from './events';
 import { clearPhotos } from './photos';
 
+/** Internal name, never shown. Renaming it would make every browser lose its demo data. */
 const PREFIX = 'fastgear:v1:';
 
 export const KEYS = {
@@ -90,13 +92,41 @@ export function clearAllKeys(): void {
 }
 
 /**
+ * The shop used to be called FAST Gear. Demo data already stored in this browser keeps its accounts,
+ * orders, cart and edits: only the old name, and the hoodie named after it, are replaced.
+ */
+function renameStoredBrand(): boolean {
+  const read = (key: Key) => window.localStorage.getItem(PREFIX + key);
+  const renames: Array<[from: string, to: string]> = [
+    ['FAST Gear', siteConfig.name],
+    ['FAST Zip Hoodie', 'FIGHT Zip Hoodie'],
+  ];
+  // Someone may already have added a product with the new id in the admin: then the old id stays.
+  if (!read(KEYS.products)?.includes('"id":"fight-zip-hoodie"')) renames.push(['fast-zip-hoodie', 'fight-zip-hoodie']);
+  try {
+    for (const key of [KEYS.cart, KEYS.orders, KEYS.payments, KEYS.products]) {
+      const raw = read(key);
+      if (raw === null) continue;
+      const renamed = renames.reduce((text, [from, to]) => text.replaceAll(from, to), raw);
+      if (renamed !== raw) window.localStorage.setItem(PREFIX + key, renamed);
+    }
+    return true;
+  } catch {
+    return false; // Storage full: try again on the next visit.
+  }
+}
+
+/**
  * Load the seed data on the very first visit (or after a reset). When a new release
  * ships different seed data (SEED_VERSION), the demo starts fresh in this browser.
  */
 export function ensureSeeded(): void {
   if (!hasStorage()) return;
-  const marker = readJSON<{ version?: number } | null>(KEYS.seeded, null);
-  if (marker?.version === SEED_VERSION) return;
+  const marker = readJSON<{ version?: number; renamed?: boolean } | null>(KEYS.seeded, null);
+  if (marker?.version === SEED_VERSION) {
+    if (!marker.renamed && renameStoredBrand()) writeJSON(KEYS.seeded, { ...marker, renamed: true });
+    return;
+  }
   if (marker) {
     const adminSession = readJSON<unknown>(KEYS.adminSession, null);
     clearAllKeys();
@@ -108,5 +138,5 @@ export function ensureSeeded(): void {
   writeJSON(KEYS.users, seed.users);
   writeJSON(KEYS.orders, seed.orders);
   writeJSON(KEYS.orderCounter, seed.orderCounter);
-  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString() });
+  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString(), renamed: true });
 }

@@ -6,7 +6,7 @@ export const LOGO_F_PATH = 'M3.5 35 11 5h24.5l-1.75 7H16.25l-1.125 4.5H28.5L26.8
 export const LOGO_SPARK_PATH = 'M31 16.5h5.5l-1.625 6.5H29.375z';
 
 /**
- * Original FAST Gear mark: a forward-leaning "F" whose middle bar breaks
+ * Original FIGHT Gear mark: a forward-leaning "F" whose middle bar breaks
  * into an accent-colored speed spark — motion and punch.
  */
 export function LogoMark({ className }: { className?: string }) {

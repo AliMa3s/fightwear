@@ -9,6 +9,7 @@ import { TextField } from '@/components/ui/field';
 import { ThemeToggle } from '@/components/ui/theme-switch';
 import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, PackageIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
 import { useToast } from '@/components/ui/toast';
+import { siteConfig } from '@/config/site';
 import { adminLogin, adminLogout, isAdminLoggedIn } from '@/lib/data/admin';
 import { useDataVersion } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
@@ -142,7 +143,7 @@ function AdminFrame({ children }: { children: ReactNode }) {
           <Link href={routes.admin.home} className="flex min-h-11 items-center gap-2.5">
             <Logo compact markClassName="size-8" />
             <span className="whitespace-nowrap text-[17px] font-semibold text-ink-50">
-              <span className="hidden min-[400px]:inline">FAST Gear </span>
+              <span className="hidden min-[400px]:inline">{siteConfig.name} </span>
               <span className="font-normal text-ink-400">
                 <span className="hidden min-[400px]:inline">· </span>
                 {t.admin.brand}

@@ -43,7 +43,8 @@ export function SiteHeader() {
           </IconButton>
 
           <Link href={routes.home} className="logo-link mr-auto flex min-h-11 items-center rounded-md lg:mr-8">
-            <Logo animated />
+            {/* Slightly smaller name on the narrowest phones, so it fits next to the buttons. */}
+            <Logo animated textClassName="max-[379px]:text-[1.3rem]" />
           </Link>
 
           <nav aria-label="Hoofdmenu" className="mr-auto hidden items-center gap-1 lg:flex">

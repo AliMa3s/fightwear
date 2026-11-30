@@ -3,9 +3,10 @@
  */
 import type { CartItem } from '@/lib/types';
 import { notify } from './events';
-import { KEYS, readJSON, removeKey, writeJSON } from './storage';
+import { ensureSeeded, KEYS, readJSON, removeKey, writeJSON } from './storage';
 
 export async function getCart(): Promise<CartItem[]> {
+  ensureSeeded();
   const items = readJSON<CartItem[]>(KEYS.cart, []);
   return Array.isArray(items) ? items.filter((item) => item && item.quantity > 0) : [];
 }

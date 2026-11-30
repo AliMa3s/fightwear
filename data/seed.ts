@@ -212,8 +212,8 @@ const PRODUCTS: SeedProduct[] = [
     ageDays: 4,
   },
   {
-    id: 'fast-zip-hoodie',
-    name: 'FAST Zip Hoodie',
+    id: 'fight-zip-hoodie',
+    name: 'FIGHT Zip Hoodie',
     category: 'kleding',
     description:
       'Hoodie met een volledige rits en zakken waarin je sleutels veilig zitten. Getailleerde pasvorm in een soepele katoenmix die niet uitlubbert.',

@@ -3,6 +3,7 @@
  * To add French or English later: copy this file to fr.ts / en.ts with the same shape
  * (type `Messages`) and switch the export in lib/i18n/index.ts.
  */
+import { siteConfig } from '@/config/site';
 
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
@@ -105,8 +106,7 @@ export const nl = {
     shop: 'Shop',
     help: 'Hulp & info',
     club: 'De club',
-    clubText:
-      'FAST Gear is de clubshop van Fight Academy Deinze. Lessen, uurrooster en lidmaatschap vind je op de website van de club.',
+    clubText: `${siteConfig.name} is de clubshop van ${siteConfig.club.name}. Lessen, uurrooster en lidmaatschap vind je op de website van de club.`,
     terms: 'Algemene voorwaarden',
     privacy: 'Privacybeleid',
     contact: 'Contact',

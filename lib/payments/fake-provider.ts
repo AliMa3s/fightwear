@@ -5,13 +5,15 @@
 import { clearCart } from '@/lib/data/cart';
 import { notify } from '@/lib/data/events';
 import { createOrder, getOrderByPaymentId } from '@/lib/data/orders';
-import { KEYS, readJSON, writeJSON } from '@/lib/data/storage';
+import { siteConfig } from '@/config/site';
+import { ensureSeeded, KEYS, readJSON, writeJSON } from '@/lib/data/storage';
 import { routes } from '@/lib/routes';
 import type { OrderDraft } from '@/lib/types';
 import { randomId, wait } from '@/lib/utils';
 import type { FinalPaymentStatus, PaymentProvider, PaymentRecord, PaymentResult } from './types';
 
 function readPayments(): PaymentRecord[] {
+  ensureSeeded();
   return readJSON<PaymentRecord[]>(KEYS.payments, []);
 }
 
@@ -41,7 +43,7 @@ export const fakeProvider: PaymentProvider = {
       status: 'open',
       amount: order.total,
       method: order.paymentMethod,
-      description: `FAST Gear bestelling — ${order.customer.name}`,
+      description: `${siteConfig.name} bestelling — ${order.customer.name}`,
       draft: order,
       orderId: null,
       createdAt: now,

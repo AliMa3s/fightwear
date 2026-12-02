@@ -9,7 +9,7 @@ import { useAuth } from '@/components/providers/auth-provider';
 import { useCart } from '@/components/providers/cart-provider';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
-import { ChevronDownIcon, ReturnIcon, RulerIcon, SearchIcon, StoreIcon, TagIcon } from '@/components/ui/icons';
+import { ChevronDownIcon, ReturnIcon, RulerIcon, SearchIcon, StoreIcon } from '@/components/ui/icons';
 import { EmptyState, SectionHeading, Skeleton } from '@/components/ui/misc';
 import { QuantityStepper } from '@/components/ui/quantity';
 import { siteConfig } from '@/config/site';
@@ -99,7 +99,6 @@ function ProductDetail({ product }: { product: Product }) {
   const maxReached = !!variant && variant.stock > 0 && available === 0;
   const qty = Math.max(1, Math.min(quantity, Math.max(1, available)));
   const kindLabel = product.variantKind === 'gewicht' ? t.product.weight : t.product.size;
-  const showMemberTeaser = !!product.discount && (!user || user.customerType === 'klant');
   const hasSizeGuide = hasVariants && product.category !== 'accessoires';
 
   const related = useMemo(
@@ -181,19 +180,6 @@ function ProductDetail({ product }: { product: Product }) {
               <span className="pb-1 text-sm text-ink-400">{t.common.inclVat}</span>
             </div>
 
-            {showMemberTeaser && (
-              <p className="mt-4 flex items-start gap-2.5 rounded-xl border border-accent-line bg-accent-soft px-4 py-3 text-sm text-ink-200">
-                <TagIcon size={18} className="mt-0.5 shrink-0 text-accent-ink" />
-                <span>
-                  {t.prices.memberTeaser}{' '}
-                  {!user && (
-                    <Link href={routes.login(routes.product(product.id))} className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-                      {t.auth.toLogin}
-                    </Link>
-                  )}
-                </span>
-              </p>
-            )}
 
             {hasVariants && (
               <div ref={pickerRef} className="mt-8 scroll-mt-32">
@@ -286,7 +272,7 @@ function ProductDetail({ product }: { product: Product }) {
               </Accordion>
               <Accordion title={t.product.deliveryTitle} icon={<StoreIcon size={18} />}>
                 {t.product.deliveryText(
-                  siteConfig.club.pickupAddress,
+                  siteConfig.pickup.address,
                   formatPrice(siteConfig.shipping.flatRate),
                   siteConfig.shipping.deliveryTime,
                 )}

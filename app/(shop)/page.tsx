@@ -1,23 +1,20 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
-import { FeaturedProducts, MemberBlock, NewArrivals } from '@/components/home/home-sections';
+import { FeaturedProducts, NewArrivals } from '@/components/home/home-sections';
 import { HeroSlider } from '@/components/home/hero-slider';
-import { ButtonLink } from '@/components/ui/button';
-import { ArrowRightIcon, CardIcon, ExternalIcon, ReturnIcon, StoreIcon, TagIcon } from '@/components/ui/icons';
+import { ArrowRightIcon, CardIcon, ReturnIcon, StoreIcon, TruckIcon } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/misc';
-import { FIGHT_ACADEMY_URL } from '@/config/site';
 import { CATEGORY_IDS, CATEGORY_IMAGES } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { asset } from '@/lib/utils';
 
-const USP_ICONS = [StoreIcon, TagIcon, CardIcon, ReturnIcon];
+const USP_ICONS = [StoreIcon, TruckIcon, CardIcon, ReturnIcon];
 
 /*
  * Every section has its own scroll effect, so scrolling down stays interesting:
  * hero posters wipe in, USP icons pop, category tiles wipe up, "Nieuw binnen" glides
- * sideways, the member block opens up, popular products tilt in, the club photo opens
- * like a curtain. All defined in app/globals.css (MOTION).
+ * sideways, popular products tilt in. All defined in app/globals.css (MOTION).
  */
 export default function HomePage() {
   return (
@@ -91,41 +88,8 @@ export default function HomePage() {
 
       <NewArrivals />
 
-      <MemberBlock />
-
       <FeaturedProducts />
 
-      {/* ——— Club: the photo opens like a curtain, the text slides in from the right ——— */}
-      <section className="wrap pt-20 sm:pt-28">
-        {/* overflow-clip (not hidden) keeps the page as the scroll timeline for the photo drift. */}
-        <div className="grid items-center gap-8 overflow-clip rounded-2xl border border-ink-800 bg-ink-900 md:grid-cols-2 md:gap-0">
-          <div className="reveal-curtain relative aspect-[4/3] overflow-clip md:aspect-auto md:h-full md:min-h-[26rem]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset('/images/club/club-training.webp')}
-              alt="Training bij Fight Academy"
-              width={1200}
-              height={900}
-              loading="lazy"
-              decoding="async"
-              className="drift-img absolute inset-0 size-full object-cover"
-            />
-          </div>
-          <div className="reveal-right px-6 pb-8 sm:px-10 md:py-12 lg:px-14">
-            <p className="eyebrow text-accent-ink">{t.home.clubEyebrow}</p>
-            <h2 className="heading mt-3 text-4xl text-ink-50 sm:text-5xl">{t.home.clubTitle}</h2>
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-300 sm:text-base">{t.home.clubText}</p>
-            <div className="mt-7 flex flex-col items-start gap-2">
-              <ButtonLink href={FIGHT_ACADEMY_URL} external variant="secondary">
-                {t.home.clubCta}
-                <ExternalIcon size={18} />
-                <span className="sr-only">{t.common.externalLink}</span>
-              </ButtonLink>
-              <p className="text-sm text-ink-500">{t.home.clubNote}</p>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

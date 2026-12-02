@@ -217,7 +217,7 @@ function CheckoutForm({ user }: { user: User }) {
                 onChange={() => setDelivery('afhalen')}
                 icon={<StoreIcon />}
                 title={t.checkout.pickup}
-                description={siteConfig.club.pickupAddress}
+                description={siteConfig.pickup.address}
                 aside={<span className="text-success">{t.checkout.free}</span>}
               />
               <RadioCard
@@ -232,7 +232,7 @@ function CheckoutForm({ user }: { user: User }) {
               />
             </div>
             {delivery === 'afhalen' ? (
-              <p className="mt-4 text-sm leading-relaxed text-ink-400">{t.checkout.pickupInfo(siteConfig.club.pickupHours)}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-400">{t.checkout.pickupInfo(siteConfig.pickup.hours)}</p>
             ) : (
               <div className="mt-5 grid animate-fade-in gap-4 rounded-xl border border-ink-800 bg-ink-925 p-4 sm:grid-cols-[1fr_8rem_1fr] sm:p-5">
                 <TextField

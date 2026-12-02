@@ -25,6 +25,8 @@ export const SEED_VERSION = 2;
 
 /** The hoodie carries the shop's name (renamed together with the shop, see lib/data/storage.ts). */
 export const BRAND_HOODIE_NAME = `${siteConfig.name} Zip Hoodie`;
+export const BRAND_TEE_NAME = `${siteConfig.name} T-shirt`;
+export const BRAND_PULLOVER_NAME = `${siteConfig.name} Hoodie`;
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -131,11 +133,11 @@ const PRODUCTS: SeedProduct[] = [
 
   // ——— Kleding ———
   {
-    id: 'club-t-shirt-fight-academy',
-    name: 'Club T-shirt Fight Academy',
+    id: 'fightwear-t-shirt',
+    name: BRAND_TEE_NAME,
     category: 'kleding',
     description:
-      'Het officiële clubshirt van Fight Academy Deinze. Zacht, stevig katoen met een rechte pasvorm die mooi blijft, ook na veel wasbeurten.\n\nVoor op training, op wedstrijddagen of gewoon in het weekend.',
+      'Ons eigen shirt. Zacht, stevig katoen met een rechte pasvorm die mooi blijft, ook na veel wasbeurten.\n\nVoor op training, op wedstrijddagen of gewoon in het weekend.',
     images: [
       photo('tee-black-1', 'Twee effen zwarte T-shirts aan een hanger'),
       photo('tee-black-2', 'Man in een effen zwart T-shirt'),
@@ -162,8 +164,8 @@ const PRODUCTS: SeedProduct[] = [
     ageDays: 150,
   },
   {
-    id: 'club-hoodie',
-    name: 'Club Hoodie',
+    id: 'fightwear-hoodie',
+    name: BRAND_PULLOVER_NAME,
     category: 'kleding',
     description:
       'Warme hoodie met een geborstelde binnenkant, een ruime kangoeroezak en een dubbel gevoerde kap.\n\nHét stuk om in op te warmen of om na de training warm naar huis te gaan.',
@@ -576,7 +578,7 @@ const ORDERS: SeedOrder[] = [
     delivery: 'afhalen',
     paymentMethod: 'bancontact',
     lines: [
-      ['club-t-shirt-fight-academy', 'M', 1],
+      ['fightwear-t-shirt', 'M', 1],
       ['bandages', '4,5 m', 2],
     ],
     steps: [
@@ -631,7 +633,7 @@ const ORDERS: SeedOrder[] = [
     paymentMethod: 'wero',
     lines: [
       ['pro-sparring-bokshandschoenen', '14 oz', 1],
-      ['club-hoodie', 'L', 1],
+      ['fightwear-hoodie', 'L', 1],
     ],
   },
 ];
@@ -724,10 +726,6 @@ export function seedProduct(id: string): Product | null {
   return seedCatalog().find((p) => p.id === id) ?? null;
 }
 
-/** Shown on the login page so the club owner can try member prices quickly. */
-export const DEMO_ACCOUNTS = [
-  { email: 'lid@demo.be', type: 'abonnee' as CustomerType },
-  { email: 'personeel@demo.be', type: 'personeel' as CustomerType },
-  { email: 'klant@demo.be', type: 'klant' as CustomerType },
-];
+/** Shown on the login page so the shop owner can try an account quickly. */
+export const DEMO_ACCOUNTS = [{ email: 'klant@demo.be', type: 'klant' as CustomerType }];
 export const DEMO_PASSWORD = 'demo1234';

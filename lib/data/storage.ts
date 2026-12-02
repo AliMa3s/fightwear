@@ -3,7 +3,7 @@
  * "Demo resetten" can wipe it in one go. Only used inside lib/data and lib/payments.
  */
 import { siteConfig } from '@/config/site';
-import { BRAND_HOODIE_NAME, createSeed, SEED_VERSION } from '@/data/seed';
+import { BRAND_HOODIE_NAME, BRAND_PULLOVER_NAME, BRAND_TEE_NAME, createSeed, SEED_VERSION } from '@/data/seed';
 import { setStorageKeyResolver, type DataTopic } from './events';
 import { clearPhotos } from './photos';
 
@@ -92,9 +92,11 @@ export function clearAllKeys(): void {
 }
 
 /**
- * The shop was called FAST Gear and then FIGHT Gear. Demo data already stored in a browser keeps its
- * accounts, orders, cart and edits: only an old name, and the hoodie named after it, get the current one.
+ * The shop was called FAST Gear and then FIGHT Gear, and two products used to carry the club name. Demo data
+ * already stored in a browser keeps its accounts, orders, cart and edits: only old names and ids get the current ones.
  */
+const CONTENT_REV = 2;
+
 function renameStoredBrand(): boolean {
   const read = (key: Key) => window.localStorage.getItem(PREFIX + key);
   const renames: Array<[from: string, to: string]> = [
@@ -102,9 +104,15 @@ function renameStoredBrand(): boolean {
     ['FIGHT Zip Hoodie', BRAND_HOODIE_NAME],
     ['FAST Gear', siteConfig.name],
     ['FIGHT Gear', siteConfig.name],
+    ['Club T-shirt Fight Academy', BRAND_TEE_NAME],
+    ['Het officiële clubshirt van Fight Academy Deinze.', 'Ons eigen shirt.'],
+    ['Club Hoodie', BRAND_PULLOVER_NAME],
   ];
   // Someone may already have added a product with the new id in the admin: then the old id stays.
-  if (!read(KEYS.products)?.includes('"id":"fight-zip-hoodie"')) renames.push(['fast-zip-hoodie', 'fight-zip-hoodie']);
+  const products = read(KEYS.products) ?? '';
+  for (const [from, to] of [['fast-zip-hoodie', 'fight-zip-hoodie'], ['club-t-shirt-fight-academy', 'fightwear-t-shirt'], ['club-hoodie', 'fightwear-hoodie']]) {
+    if (!products.includes(`"id":"${to}"`)) renames.push([`"${from}"`, `"${to}"`], [`/${from}/`, `/${to}/`]);
+  }
   try {
     for (const key of [KEYS.cart, KEYS.orders, KEYS.payments, KEYS.products]) {
       const raw = read(key);
@@ -124,9 +132,10 @@ function renameStoredBrand(): boolean {
  */
 export function ensureSeeded(): void {
   if (!hasStorage()) return;
-  const marker = readJSON<{ version?: number; brand?: string } | null>(KEYS.seeded, null);
+  const marker = readJSON<{ version?: number; brand?: string; rev?: number } | null>(KEYS.seeded, null);
   if (marker?.version === SEED_VERSION) {
-    if (marker.brand !== siteConfig.name && renameStoredBrand()) writeJSON(KEYS.seeded, { ...marker, brand: siteConfig.name });
+    if ((marker.brand !== siteConfig.name || marker.rev !== CONTENT_REV) && renameStoredBrand())
+      writeJSON(KEYS.seeded, { ...marker, brand: siteConfig.name, rev: CONTENT_REV });
     return;
   }
   if (marker) {
@@ -140,5 +149,5 @@ export function ensureSeeded(): void {
   writeJSON(KEYS.users, seed.users);
   writeJSON(KEYS.orders, seed.orders);
   writeJSON(KEYS.orderCounter, seed.orderCounter);
-  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString(), brand: siteConfig.name });
+  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString(), brand: siteConfig.name, rev: CONTENT_REV });
 }

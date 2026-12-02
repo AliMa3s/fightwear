@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { useAuth } from '@/components/providers/auth-provider';
 import { Dialog } from '@/components/ui/dialog';
-import { ArrowRightIcon, ChevronRightIcon, ExternalIcon, UserIcon } from '@/components/ui/icons';
+import { ArrowRightIcon, ChevronRightIcon, UserIcon } from '@/components/ui/icons';
 import { ThemeSwitcher } from '@/components/ui/theme-switch';
-import { FIGHT_ACADEMY_URL } from '@/config/site';
 import { CATEGORY_IDS, CATEGORY_IMAGES } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
@@ -71,16 +70,6 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           <UserIcon size={20} className="text-ink-400" />
           {user ? t.nav.account : `${t.nav.login} / ${t.auth.registerTitle.toLowerCase()}`}
         </Link>
-        <a
-          href={FIGHT_ACADEMY_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-12 items-center gap-3 px-5 text-[15px] font-medium text-ink-100 hover:bg-ink-50/[0.04]"
-        >
-          <ExternalIcon size={20} className="text-ink-400" />
-          {t.nav.clubWebsite}
-          <span className="sr-only">{t.common.externalLink}</span>
-        </a>
 
         <div className="mt-5 px-5">
           <p className="eyebrow mb-2 text-ink-400">{t.theme.label}</p>

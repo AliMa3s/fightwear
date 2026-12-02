@@ -50,8 +50,6 @@ export const nl = {
   nav: {
     shop: 'Shop',
     allProducts: 'Alle producten',
-    club: 'De club',
-    clubWebsite: 'Website Fight Academy',
     menu: 'Menu',
     openMenu: 'Menu openen',
     closeMenu: 'Menu sluiten',
@@ -80,7 +78,7 @@ export const nl = {
     staffPrice: 'Personeelsprijs',
     normalPrice: 'Normale prijs',
     youSave: (amount: string) => `Je bespaart ${amount}`,
-    memberTeaser: 'Lid van de club? Log in en je ziet automatisch je ledenprijs.',
+    memberTeaser: 'Lid? Log in en je ziet automatisch je ledenprijs.',
   },
 
   customerTypes: {
@@ -105,8 +103,8 @@ export const nl = {
   footer: {
     shop: 'Shop',
     help: 'Hulp & info',
-    club: 'De club',
-    clubText: `${siteConfig.name} is de clubshop van ${siteConfig.club.name}. Lessen, uurrooster en lidmaatschap vind je op de website van de club.`,
+    aboutText: 'Gear voor boksen, kickboksen, Muay Thai, BJJ en MMA. Gratis afhalen of thuis geleverd.',
+    pickup: 'Afhaalpunt',
     terms: 'Algemene voorwaarden',
     privacy: 'Privacybeleid',
     contact: 'Contact',
@@ -121,12 +119,12 @@ export const nl = {
 
   home: {
     // Hero slider: one entry per poster (photos and links live in components/home/hero-slider.tsx).
+    // `eyebrow` and `ctaSecondary` are optional: leave one out and that poster shows no small top line / second button.
     slides: [
       {
         label: 'Train hard',
-        eyebrow: 'Officiële clubshop · Fight Academy Deinze',
         title: ['Train hard.', 'Sta sterk.'],
-        text: 'Handschoenen, kledij en bescherming voor kickboksen, boksen en Muay Thai. Gratis afhalen in de club of thuis geleverd.',
+        text: 'Handschoenen, kledij en bescherming voor boksen, kickboksen, Muay Thai, BJJ en MMA. Gratis afhalen of thuis geleverd.',
         cta: 'Shop nu',
         ctaSecondary: 'Bekijk handschoenen',
       },
@@ -139,12 +137,11 @@ export const nl = {
         ctaSecondary: 'Bescherming',
       },
       {
-        label: 'Clubkledij',
-        eyebrow: 'Clubkledij',
-        title: ['Draag', 'de club.'],
-        text: 'Hoodies, shirts en fightshorts van Fight Academy Deinze. Leden betalen automatisch minder.',
+        label: 'Vechtkledij',
+        eyebrow: 'Vechtkledij',
+        title: ['Draag', 'je sport.'],
+        text: 'Hoodies, shirts en fightshorts.',
         cta: 'Bekijk kleding',
-        ctaSecondary: 'Ledenprijzen',
       },
     ],
     slider: {
@@ -154,33 +151,20 @@ export const nl = {
       pause: 'Slideshow pauzeren',
       play: 'Slideshow afspelen',
     },
-    heroBadge: 'Officiële clubshop • Fight Academy Deinze • ',
+    heroBadge: `${siteConfig.name} webshop • ${siteConfig.name} webshop • `,
     railPrev: 'Vorige producten',
     railNext: 'Volgende producten',
     usps: [
-      { title: 'Gratis afhalen', text: 'Haal je bestelling op in de club' },
-      { title: 'Ledenprijzen', text: 'Abonnees betalen automatisch minder' },
+      { title: 'Gratis afhalen', text: 'Haal je bestelling zelf op' },
+      { title: 'Thuis geleverd', text: `In ${siteConfig.shipping.deliveryTime} met ${siteConfig.shipping.carrier}` },
       { title: 'Bancontact & Wero', text: 'Snel en veilig betalen' },
-      { title: '14 dagen bedenktijd', text: 'Ruilen kan in de club' },
+      { title: '14 dagen bedenktijd', text: 'Ruilen of terugsturen' },
     ],
     categoriesTitle: 'Shop per categorie',
     newTitle: 'Nieuw binnen',
     newText: 'Vers uit de doos — de nieuwste gear voor de nieuwe seizoenen.',
-    featuredTitle: 'Populair in de club',
+    featuredTitle: 'Bestsellers',
     seeAll: 'Bekijk alles',
-    memberTitle: 'Lid? Jij betaalt minder.',
-    memberText:
-      'Abonnees en personeel van Fight Academy krijgen automatisch korting. Maak een account aan — de club zet je lidmaatschap aan en je ziet meteen je eigen prijs.',
-    memberPoints: ['Automatisch je eigen prijs', 'Geen kortingscodes nodig', 'Ingesteld door de club'],
-    memberCta: 'Account aanmaken',
-    memberCtaLoggedIn: 'Naar de shop',
-    memberStatus: (type: string) => `Je bent ingelogd als ${type.toLowerCase()} — je prijzen worden automatisch aangepast.`,
-    clubEyebrow: 'De club',
-    clubTitle: 'Fight Academy Deinze',
-    clubText:
-      'Kickboksen, boksen en Muay Thai voor kinderen, jongeren en volwassenen — van eerste les tot ringklaar. Fight Academy is onderdeel van Fast Fitness.',
-    clubCta: 'Lessen & uurrooster',
-    clubNote: 'Je gaat naar de website van de club',
   },
 
   shop: {
@@ -236,10 +220,10 @@ export const nl = {
     description: 'Beschrijving',
     deliveryTitle: 'Afhalen & levering',
     deliveryText: (pickup: string, shipping: string, time: string) =>
-      `Gratis afhalen in de club (${pickup}). Liever thuis? Verzending kost ${shipping} en duurt ${time}.`,
+      `Gratis afhalen aan ons afhaalpunt (${pickup}). Liever thuis? Verzending kost ${shipping} en duurt ${time}.`,
     returnsTitle: 'Ruilen & retour',
     returnsText:
-      'Verkeerde maat? Je hebt 14 dagen bedenktijd. Ongedragen artikels ruil je eenvoudig in de club of stuur je terug.',
+      'Verkeerde maat? Je hebt 14 dagen bedenktijd. Ongedragen artikels ruil je eenvoudig aan ons afhaalpunt of stuur je terug.',
     related: 'Misschien ook iets voor jou',
     addedToast: 'Toegevoegd aan winkelmandje',
     viewCart: 'Bekijk',
@@ -250,7 +234,7 @@ export const nl = {
 
   sizeGuide: {
     title: 'Maattabel',
-    intro: 'Twijfel je? Kom gerust passen in de club — of vraag het aan je trainer.',
+    intro: 'Twijfel je? Kom gerust passen aan ons afhaalpunt — of vraag het aan je trainer.',
     clothingAdults: 'Volwassenen',
     clothingKids: 'Kinderen',
     headers: {
@@ -309,13 +293,13 @@ export const nl = {
     undo: 'Ongedaan maken',
     subtotal: 'Subtotaal',
     delivery: 'Levering',
-    deliveryHint: 'Afhalen in de club is gratis',
+    deliveryHint: 'Afhalen is gratis',
     total: 'Totaal',
     savings: (amount: string) => `Je bespaart ${amount} met je ledenvoordeel`,
     savingsLabel: 'Ledenvoordeel',
     checkout: 'Afrekenen',
     loginToCheckout: 'Log in om af te rekenen',
-    loginHint: 'Je hebt een account nodig om te bestellen. Zo zie je ook meteen je ledenprijs.',
+    loginHint: 'Je hebt een account nodig om te bestellen.',
     viewCart: 'Bekijk winkelmandje',
     continueShopping: 'Verder winkelen',
     securePayment: 'Veilig betalen',
@@ -336,7 +320,7 @@ export const nl = {
     childName: 'Naam van het kind / groep',
     childNameHint: 'Handig als de bestelling voor een kind of een groep is.',
     delivery: 'Levering',
-    pickup: 'Afhalen in de club',
+    pickup: 'Zelf afhalen',
     pickupText: (address: string) => `Gratis · ${address}`,
     pickupInfo: (hours: string) => `We laten je weten wanneer je bestelling klaarligt. Afhalen: ${hours.toLowerCase()}.`,
     shipping: 'Verzending',
@@ -381,7 +365,7 @@ export const nl = {
   },
 
   delivery: {
-    afhalen: 'Afhalen in de club',
+    afhalen: 'Zelf afhalen',
     verzending: 'Verzending',
   },
 
@@ -412,9 +396,9 @@ export const nl = {
     date: 'Datum',
     total: 'Totaal',
     payment: 'Betaald met',
-    pickupTitle: 'Afhalen in de club',
+    pickupTitle: 'Zelf afhalen',
     pickupText: (address: string) =>
-      `We zetten je bestelling klaar in de club (${address}). Je ziet de status in je account zodra ze klaarligt.`,
+      `We zetten je bestelling klaar aan ons afhaalpunt (${address}). Je ziet de status in je account zodra ze klaarligt.`,
     shippingTitle: 'Verzending',
     shippingText: (time: string) => `We verzenden je bestelling binnen ${time} naar:`,
     emailNote: 'In de echte shop krijg je ook een bevestiging per e-mail.',
@@ -449,9 +433,9 @@ export const nl = {
 
   auth: {
     loginTitle: 'Inloggen',
-    loginText: 'Welkom terug! Log in om te bestellen en je ledenprijs te zien.',
+    loginText: 'Welkom terug! Log in om te bestellen.',
     registerTitle: 'Account aanmaken',
-    registerText: 'Bestel sneller, volg je bestellingen en krijg als lid automatisch je ledenprijs.',
+    registerText: 'Bestel sneller en volg je bestellingen.',
     continueWithGoogle: 'Doorgaan met Google',
     continueWithMicrosoft: 'Doorgaan met Microsoft',
     socialSoon: 'Binnenkort beschikbaar',
@@ -475,7 +459,7 @@ export const nl = {
     welcomeBack: (name: string) => `Welkom terug, ${name}!`,
     loggedOut: 'Je bent uitgelogd.',
     demoTitle: 'Demo-accounts',
-    demoText: 'Probeer een account met ledenprijs of personeelsprijs:',
+    demoText: 'Probeer het demo-account:',
     demoPassword: 'wachtwoord',
     useDemo: 'Gebruik',
     errors: {
@@ -494,11 +478,11 @@ export const nl = {
     hello: (name: string) => `Hallo, ${name}`,
     typeLabel: 'Klanttype',
     typeInfo: {
-      klant: 'Ben je lid van Fight Academy? Vraag in de club om je account als lid te laten instellen, dan zie je automatisch je ledenprijs.',
+      klant: 'Ben je lid? Vraag ons om je account als lid in te stellen, dan zie je automatisch je ledenprijs.',
       abonnee: 'Je bent geregistreerd als lid — je ziet automatisch ledenprijzen in de shop.',
       personeel: 'Je bent geregistreerd als personeel — je ziet automatisch personeelsprijzen in de shop.',
     },
-    typeSetByClub: 'Je klanttype wordt ingesteld door de club.',
+    typeSetByShop: 'Je klanttype stellen wij in.',
     orders: 'Mijn bestellingen',
     ordersEmptyTitle: 'Nog geen bestellingen',
     ordersEmptyText: 'Je bestellingen verschijnen hier zodra je iets besteld hebt.',
@@ -627,7 +611,7 @@ export const nl = {
       photoError: 'Deze foto kon niet gelezen worden. Probeer een JPG of PNG.',
       basics: 'Basisgegevens',
       name: 'Naam van het product',
-      namePlaceholder: 'Bv. Club T-shirt zwart',
+      namePlaceholder: 'Bv. T-shirt zwart',
       category: 'Categorie',
       description: 'Beschrijving',
       descriptionPlaceholder: 'Wat maakt dit product goed? Materiaal, pasvorm, voor wie…',

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Waarom?">
         <p>
-          Om je bestelling te verwerken en te leveren, om je de juiste ledenprijs te tonen en om aan onze wettelijke (boekhoudkundige)
+          Om je bestelling te verwerken en te leveren en om aan onze wettelijke (boekhoudkundige)
           verplichtingen te voldoen. We sturen geen reclame zonder je toestemming.
         </p>
       </LegalSection>

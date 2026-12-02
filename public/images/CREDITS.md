@@ -49,8 +49,3 @@ Alle bestanden zijn bijgesneden, verkleind en als WebP opgeslagen (kwaliteit ~78
 | `hero-main-wide.webp` (1920×1080), `hero-main-tall.webp` (900×1200) | Vrouw slaat op een zwarte bokszak in een donkere ruimte, warm zijlicht (bokszak links, sporter rechts) | Pete Alexopoulos | https://unsplash.com/photos/a-woman-is-punching-a-punching-bag-in-a-dark-room-la3cBBjHImk | [Unsplash License](https://unsplash.com/license) | Vaag label op de bokszak verder verdonkerd |
 | `hero-promo.webp` (1600×900) | Vrouw met rode bokshandschoenen slaat op een geel-zwart pad dat de trainer vasthoudt | Roman Aguila | https://unsplash.com/photos/a-woman-in-a-black-top-and-red-boxing-gloves-nfZKyKlGujs | [Unsplash License](https://unsplash.com/license) | Uitsnede zonder de tekst op de tailleband |
 
-## Club (`club/`)
-
-| Bestand | Beschrijving | Fotograaf | Bron | Licentie | Bewerking |
-|---|---|---|---|---|---|
-| `club-training.webp` (1200×900) | Twee vrouwen doen padwerk in een lichte gym (handpads en blauwe handschoenen) | Lucy Dunne | https://unsplash.com/photos/man-in-red-t-shirt-wearing-blue-boxing-gloves-tGKai07ex6U | [Unsplash License](https://unsplash.com/license) | Logo's op de handpads en de handschoenmanchet weggeretoucheerd |

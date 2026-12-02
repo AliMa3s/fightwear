@@ -876,7 +876,7 @@
   animation: hero-glow 9s ease-in-out infinite alternate;
 }
 
-/* Club badge: spins in, then keeps turning slowly. */
+/* Hero badge: spins in, then keeps turning slowly. */
 @keyframes badge-in {
   from {
     opacity: 0;

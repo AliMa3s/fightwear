@@ -8,7 +8,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — clubshop van ${siteConfig.club.name}`,
+    default: `${siteConfig.name} — webshop voor vechtsport`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,

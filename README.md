@@ -1,7 +1,7 @@
 # Fightwear — webshop prototype
 
-A clickable, fully working **front-end prototype** of the webshop for **Fight Academy Deinze** (part of Fast Fitness): gloves,
-clothing, protection and accessories for kickboxing, boxing and Muay Thai. It exists to show the club owner what the shop could
+A clickable, fully working **front-end prototype** of the **Fightwear** webshop: gloves,
+clothing, protection and accessories for boxing, kickboxing, Muay Thai, BJJ and MMA. It exists to show the owner what the shop could
 look like and how easy it is to manage.
 
 > **Demo only.** There is no backend, no database and no real payment. Everything is stored in the visitor's own browser, so every
@@ -19,17 +19,16 @@ look like and how easy it is to manage.
   - Hero slider (`components/home/hero-slider.tsx`): three posters that change every 6.5 s. The new photo wipes in from
     the right, the headline rises from a mask and its second line lands with a punch. The progress bars are buttons;
     there is a pause button, swipe works on touch screens, and hovering a button or keyboard focus pauses it.
-    Around it: rising embers, a rotating club badge, a light sweep over the main button, slow photo zoom, film grain and,
+    Around it: rising embers, a rotating badge, a light sweep over the main button, slow photo zoom, film grain and,
     on desktop, a small mouse depth effect (`hero-pointer.tsx`).
   - “Nieuw binnen” is an endless row that glides slowly to the left (`lib/hooks/use-auto-rail.ts`); it pauses on hover,
     swipe, keyboard focus and the arrow buttons.
   - Every section has its own entrance while scrolling down: titles rise from a mask with a growing accent line, USP
-    icons pop, category tiles wipe up one by one, the member block opens up, popular products tilt in, the club photo
+    icons pop, category tiles wipe up one by one, the member block opens up, popular products tilt in, the
     opens like a curtain. The header turns solid with a thin orange progress line. Uses CSS scroll-driven animations.
   - Visitors whose device asks for less motion (Windows with “Animation effects” off, iOS/Android “Reduce motion”) get a
     calm version: content still fades in, but nothing moves or loops and the posters only change on request.
-- Home with hero slider, category tiles, new arrivals row, member-price block, popular products and a link to the club
-  website (`FIGHT_ACADEMY_URL`).
+- Home with hero slider, category tiles, new arrivals row, member-price block, popular products.
 - Shop with category & size filters (bottom sheet on mobile), search, sorting (aanbevolen / nieuw / prijs) and empty states.
 - Product page: swipeable gallery, size/weight picker, stock indicator (“Nog 3 op voorraad”, “Uitverkocht”), quantity, size guide,
   sticky “In winkelmandje” button on mobile, related products.
@@ -38,7 +37,7 @@ look like and how easy it is to manage.
   “naam van het kind / groep”, order history with status. Google / Microsoft buttons show “Binnenkort beschikbaar”.
 - Customer types `klant`, `abonnee`, `personeel` — set only by the admin. Members and staff automatically see their own price
   (normal price struck through + “Ledenprijs” / “Personeelsprijs”). No discount codes.
-- Checkout (login required): pickup in the club (free, default) or shipping (€ 6,95), Bancontact or Wero, terms checkbox.
+- Checkout (login required): pickup (free, default) or shipping (€ 6,95), Bancontact or Wero, terms checkbox.
 - Fake payment page with **Betaling geslaagd / mislukt / Annuleren**. Success saves the order, lowers the stock and empties the
   cart; failure/cancel keeps the cart.
 - Order confirmation, failure page, legal placeholder pages (terms with the 14-day withdrawal right, privacy, contact) marked TODO.
@@ -109,7 +108,7 @@ security headers). Import the repository in Netlify and it deploys at the domain
 | File | What |
 | --- | --- |
 | `app/globals.css` | Color tokens for dark and light mode (`[data-theme]` blocks). The “ink” scale is mirrored in light mode, so components need no theme-specific classes. |
-| `config/site.ts` | Shop name, wordmark text, tagline, accent color, page background per theme, club info, pickup address, shipping cost, placeholder company details (KBO …), and `FIGHT_ACADEMY_URL` (default `https://www.fightacademydeinze.be`, override with `NEXT_PUBLIC_FIGHT_ACADEMY_URL`). |
+| `config/site.ts` | Shop name, wordmark text, tagline, accent color, page background per theme, pickup address and hours, shipping cost, placeholder company details (KBO …). |
 | `lib/i18n/nl.ts` | Every UI text. Add `fr.ts` / `en.ts` with the same shape (`Messages`) for more languages. |
 | `data/seed.ts` | The 20 demo products, demo accounts and demo orders loaded on the first visit (`SEED_VERSION`). |
 
@@ -174,7 +173,7 @@ designer before going live.
 - `public/images/products/mouthguard-1(.webp, -sm.webp)` — Gebitsbeschermer
 
 Some photos are stand-ins that don't exactly match the product (e.g. the “Velocity” gloves are light grey, the trainingsshort is
-a casual sports short, the two Muay Thai shorts are two crops of one photo). Real product photography of the club collection is
+a casual sports short, the two Muay Thai shorts are two crops of one photo). Real product photography of the collection is
 the best next step.
 
 ## Next steps
@@ -190,4 +189,4 @@ the best next step.
 5. **Real legal texts** (terms, privacy, cookie notice) and real company details in `config/site.ts`.
 6. **Own domain** (e.g. `fightwear.be`): register it and add it under **Settings → Pages → Custom domain**; analytics without
    cookies if wanted.
-7. Replace demo photos with real product photography of the club collection.
+7. Replace demo photos with real product photography of the collection.

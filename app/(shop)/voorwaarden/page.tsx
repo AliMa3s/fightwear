@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: 'Algemene voorwaarden' };
 
 // TODO: definitieve voorwaarden laten opstellen of nakijken (bv. door een jurist of Unizo).
 export default function TermsPage() {
-  const { company, shipping, club } = siteConfig;
+  const { company, shipping, pickup } = siteConfig;
   return (
     <LegalPage title="Algemene voorwaarden">
       <LegalSection title="1. Wie zijn we?">
         <p>
-          {siteConfig.name} is de webshop van {club.name}, uitgebaat door <strong>{company.legalName}</strong>, {company.address}.
+          {siteConfig.name} is een webshop van <strong>{company.legalName}</strong>, {company.address}.
           KBO-nummer {company.kbo}, btw {company.vat}. Contact: <a href={`mailto:${company.email}`}>{company.email}</a> of{' '}
           {company.phone}.
         </p>
@@ -26,8 +26,7 @@ export default function TermsPage() {
 
       <LegalSection title="3. Prijzen">
         <p>
-          Alle prijzen zijn in euro en inclusief 21% btw. Leden (abonnees) en personeel van de club zien automatisch hun eigen prijs
-          zodra ze ingelogd zijn. Het klanttype wordt ingesteld door de club.
+          Alle prijzen zijn in euro en inclusief 21% btw.
         </p>
       </LegalSection>
 
@@ -40,7 +39,7 @@ export default function TermsPage() {
 
       <LegalSection title="5. Afhalen en levering">
         <ul>
-          <li>Afhalen in de club ({club.pickupAddress}) is gratis. We laten je weten wanneer je bestelling klaarligt.</li>
+          <li>Afhalen aan ons afhaalpunt ({pickup.address}) is gratis. We laten je weten wanneer je bestelling klaarligt.</li>
           <li>
             Verzending binnen België kost {formatPrice(shipping.flatRate)} en duurt meestal {shipping.deliveryTime}.
           </li>
@@ -53,7 +52,7 @@ export default function TermsPage() {
           opgave van reden te herroepen. Laat ons dit binnen die termijn ondubbelzinnig weten, bijvoorbeeld per e-mail.
         </p>
         <p>
-          Breng het artikel daarna binnen 14 dagen terug naar de club of stuur het terug. De kosten voor het terugsturen zijn voor
+          Breng het artikel daarna binnen 14 dagen terug naar ons afhaalpunt of stuur het terug. De kosten voor het terugsturen zijn voor
           jou. We betalen het volledige bedrag, inclusief eventuele standaard verzendkosten, terug binnen 14 dagen na je melding —
           zodra we het artikel terug hebben.
         </p>

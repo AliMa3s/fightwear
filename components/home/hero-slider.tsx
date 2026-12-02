@@ -35,11 +35,10 @@ const SLIDES = [
     image: '/images/products/hoodie-black-2.webp',
     width: 1000,
     height: 1000,
-    alt: 'Iemand in een zwarte clubhoodie',
+    alt: 'Iemand in een zwarte hoodie',
     imageClass:
       'inset-y-0 right-0 h-full w-full object-cover object-[50%_28%] md:w-[min(62%,50rem)] md:[mask-image:linear-gradient(to_right,transparent,black_38%)]',
     href: routes.shop({ categorie: 'kleding' }),
-    hrefSecondary: '#ledenprijzen',
   },
 ];
 const COUNT = SLIDES.length;
@@ -169,8 +168,8 @@ export function HeroSlider() {
               data-state={stateOf(index)}
               className="hero-content wrap col-start-1 row-start-1 flex min-h-[80svh] flex-col justify-end pb-24 pt-36 md:min-h-[min(46rem,calc(100svh-var(--header-h)-2rem))] md:justify-center md:py-28"
             >
-              <p className="hero-eyebrow eyebrow text-accent-ink">{copy.eyebrow}</p>
-              <Heading className="heading mt-4 text-[clamp(3.75rem,17vw,9.5rem)] leading-[0.84] text-ink-50">
+              {copy.eyebrow && <p className="hero-eyebrow eyebrow mb-4 text-accent-ink">{copy.eyebrow}</p>}
+              <Heading className="heading text-[clamp(3.75rem,17vw,9.5rem)] leading-[0.84] text-ink-50">
                 <span className="hero-line">
                   <span className="hero-line-inner">{copy.title[0]}</span>
                 </span>
@@ -187,16 +186,18 @@ export function HeroSlider() {
                   {copy.cta}
                   <ArrowRightIcon size={20} />
                 </ButtonLink>
-                <ButtonLink href={slide.hrefSecondary} size="lg" variant="outline" className="border-ink-500 bg-ink-950/30 backdrop-blur-sm">
-                  {copy.ctaSecondary}
-                </ButtonLink>
+                {copy.ctaSecondary && slide.hrefSecondary && (
+                  <ButtonLink href={slide.hrefSecondary} size="lg" variant="outline" className="border-ink-500 bg-ink-950/30 backdrop-blur-sm">
+                    {copy.ctaSecondary}
+                  </ButtonLink>
+                )}
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Rotating club badge (tablet and up). */}
+      {/* Rotating badge (tablet and up). */}
       <div
         aria-hidden="true"
         className="hero-badge depth-front absolute bottom-12 right-8 hidden size-36 md:block lg:bottom-16 lg:right-14 lg:size-44"
@@ -205,9 +206,9 @@ export function HeroSlider() {
           <defs>
             <path id="hero-badge-path" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0" />
           </defs>
-          {/* Size and spacing make the text run exactly once around the circle. */}
-          <text className="fill-ink-50 font-display text-[15px] font-bold uppercase tracking-[3.14px]">
-            <textPath href="#hero-badge-path">{t.home.heroBadge}</textPath>
+          {/* textLength spreads the text exactly once around the circle (2π × 62). */}
+          <text className="fill-ink-50 font-display text-[15px] font-bold uppercase">
+            <textPath href="#hero-badge-path" textLength={389} lengthAdjust="spacing">{t.home.heroBadge}</textPath>
           </text>
         </svg>
         <span className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-ink-950/80 ring-1 ring-ink-50/15 backdrop-blur-sm lg:size-20">

@@ -2,7 +2,7 @@
   "name": "fightwear",
   "version": "0.1.0",
   "private": true,
-  "description": "Klikbaar front-end prototype van de Fightwear webshop voor Fight Academy Deinze.",
+  "description": "Klikbaar front-end prototype van de Fightwear webshop.",
   "engines": {
     "node": ">=20.9"
   },

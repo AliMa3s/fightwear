@@ -3,17 +3,13 @@
  * Change the name, wordmark, tagline or accent color here — the whole site follows.
  */
 
-/** Link to the club website for schedules, classes and memberships. */
-export const FIGHT_ACADEMY_URL =
-  process.env.NEXT_PUBLIC_FIGHT_ACADEMY_URL || 'https://www.fightacademydeinze.be';
-
 export const siteConfig = {
   name: 'Fightwear',
   /** Text-based wordmark: rendered as one word, "FIGHT" + "WEAR" (accent color), in the display font. */
   logoText: { primary: 'FIGHT', secondary: 'WEAR' },
   tagline: 'Klaar voor de ring.',
   description:
-    'De clubshop van Fight Academy Deinze: handschoenen, kledij, bescherming en accessoires voor kickboksen, boksen en Muay Thai.',
+    'Webshop voor vechtsport: handschoenen, kledij, bescherming en accessoires voor boksen, kickboksen, Muay Thai, BJJ en MMA.',
 
   /** One strong accent color on a near-black base. */
   accentColor: '#FF4D1A',
@@ -28,13 +24,11 @@ export const siteConfig = {
   /** Prices are entered and shown including VAT. */
   vatRate: 0.21,
 
-  club: {
-    name: 'Fight Academy Deinze',
-    parent: 'Fast Fitness',
-    url: FIGHT_ACADEMY_URL,
-    // TODO: definitief afhaaladres en openingsuren van de club invullen.
-    pickupAddress: 'Voorbeeldstraat 1, 9800 Deinze',
-    pickupHours: 'Tijdens de lesuren aan de balie',
+  /** Free pickup point. */
+  pickup: {
+    // TODO: definitief afhaaladres en openingsuren invullen.
+    address: 'Voorbeeldstraat 1, 9800 Deinze',
+    hours: 'Tijdens de openingsuren',
   },
 
   shipping: {

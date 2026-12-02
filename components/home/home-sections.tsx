@@ -4,16 +4,13 @@ import Link from 'next/link';
 import { useMemo, useRef, type ReactNode } from 'react';
 import { useAuth } from '@/components/providers/auth-provider';
 import { ProductCard, ProductCardSkeleton, ProductGrid } from '@/components/shop/product-card';
-import { ButtonLink } from '@/components/ui/button';
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from '@/components/ui/icons';
+import { ArrowLeftIcon, ArrowRightIcon } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/misc';
 import { seedCatalog } from '@/data/seed';
-import { formatPrice } from '@/lib/format';
 import { holdRail, useAutoRail } from '@/lib/hooks/use-auto-rail';
 import { useProducts } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
-import { asset } from '@/lib/utils';
 
 function SeeAll({ href }: { href: string }) {
   return (
@@ -118,7 +115,7 @@ export function NewArrivals() {
   );
 }
 
-/** "Populair in de club": a grid whose cards tilt up into place while scrolling. */
+/** "Bestsellers": a grid whose cards tilt up into place while scrolling. */
 export function FeaturedProducts() {
   const { products, loading } = useProducts({ placeholder: seedCatalog() });
   const { user } = useAuth();
@@ -136,74 +133,3 @@ export function FeaturedProducts() {
   );
 }
 
-/** Member prices: the orange block opens up from the middle while scrolling (reveal-expand). */
-export function MemberBlock() {
-  const { user, ready } = useAuth();
-  const { products } = useProducts({ placeholder: seedCatalog() });
-  const sample = products.find((p) => p.id === 'club-hoodie' && p.discount) ?? products.find((p) => p.discount);
-  const isMember = !!user && user.customerType !== 'klant';
-
-  return (
-    <section id="ledenprijzen" className="wrap pt-16 sm:pt-24">
-      {/* overflow-clip (not hidden) keeps the page as the scroll timeline for the photo drift. */}
-      <div
-        data-theme="dark"
-        className="reveal-expand shine relative isolate grid grid-cols-1 overflow-clip rounded-2xl bg-accent text-accent-fg md:grid-cols-[1.1fr_1fr]"
-      >
-        <div aria-hidden="true" className="absolute -left-24 -top-24 -z-10 size-72 rounded-full bg-ink-50/15 blur-3xl" />
-        <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-          <h2 className="heading text-[clamp(2.75rem,9vw,4.75rem)] leading-[0.86]">{t.home.memberTitle}</h2>
-          <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-accent-fg/80 sm:text-[17px]">
-            {isMember ? t.home.memberStatus(t.customerTypes[user.customerType]) : t.home.memberText}
-          </p>
-          <ul className="mt-5 flex flex-col gap-2 text-[15px] font-semibold">
-            {t.home.memberPoints.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <CheckIcon size={18} strokeWidth={2.6} />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            {ready && (user ? (
-              <ButtonLink href={routes.shop()} variant="dark" size="lg">
-                {t.home.memberCtaLoggedIn}
-                <ArrowRightIcon size={20} />
-              </ButtonLink>
-            ) : (
-              <ButtonLink href={routes.register()} variant="dark" size="lg">
-                {t.home.memberCta}
-                <ArrowRightIcon size={20} />
-              </ButtonLink>
-            ))}
-          </div>
-        </div>
-        <div className="relative min-h-[20rem] overflow-clip md:min-h-full">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={asset('/images/products/hoodie-black-1.webp')}
-            alt=""
-            width={1000}
-            height={1000}
-            loading="lazy"
-            decoding="async"
-            className="drift-img absolute inset-0 size-full object-cover object-[50%_30%]"
-          />
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent md:bg-gradient-to-r md:from-accent md:via-transparent" />
-          {sample?.discount && (
-            <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-ink-50/10 bg-ink-950/85 p-4 text-ink-100 shadow-2xl backdrop-blur-md sm:left-auto sm:w-72">
-              <p className="text-sm text-ink-400">{sample.name}</p>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-display text-3xl font-bold text-accent-ink tabular">{formatPrice(sample.discount.memberPrice)}</span>
-                <span className="text-ink-400 line-through tabular">{formatPrice(sample.price)}</span>
-              </div>
-              <span className="mt-2 inline-flex h-6 items-center rounded-full bg-accent-soft px-2.5 text-[12px] font-semibold text-accent-ink ring-1 ring-inset ring-accent-line">
-                {t.prices.memberPrice}
-              </span>
-            </div>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}

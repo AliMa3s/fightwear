@@ -105,7 +105,7 @@ export function OrderConfirmationView() {
             {isPickup ? t.order.pickupTitle : t.order.shippingTitle}
           </h2>
           {isPickup ? (
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-300">{t.order.pickupText(siteConfig.club.pickupAddress)}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-300">{t.order.pickupText(siteConfig.pickup.address)}</p>
           ) : (
             <>
               <p className="mt-3 text-[15px] text-ink-300">{t.order.shippingText(siteConfig.shipping.deliveryTime)}</p>

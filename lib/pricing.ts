@@ -12,7 +12,10 @@ export interface PriceInfo {
 /**
  * Discounts depend only on the customer type set by the admin — no codes.
  * Staff always get at least the member price.
+ * Switched off for now (MEMBER_PRICES): everyone pays the normal price.
  */
+const MEMBER_PRICES = false;
+
 export function getPrice(
   product: Pick<Product, 'price' | 'discount'>,
   customerType: CustomerType | null | undefined,
@@ -20,7 +23,7 @@ export function getPrice(
   const normalPrice = product.price;
   const base: PriceInfo = { price: normalPrice, normalPrice, label: null, discounted: false };
   const discount = product.discount;
-  if (!discount || !customerType || customerType === 'klant') return base;
+  if (!MEMBER_PRICES || !discount || !customerType || customerType === 'klant') return base;
 
   if (customerType === 'abonnee') {
     return discount.memberPrice < normalPrice

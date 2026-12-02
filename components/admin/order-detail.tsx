@@ -129,7 +129,7 @@ export function OrderDetail() {
                 {delivery.address.postalCode} {delivery.address.city}
               </span>
             ) : (
-              <span>{siteConfig.club.pickupAddress}</span>
+              <span>{siteConfig.pickup.address}</span>
             )}
           </p>
           <div className="mt-4 border-t border-ink-800 pt-4">

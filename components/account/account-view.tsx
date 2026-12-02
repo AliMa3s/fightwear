@@ -7,7 +7,7 @@ import { OrderProgress } from '@/components/shop/order-result';
 import { OrderLines } from '@/components/shop/order-summary';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
-import { ChevronDownIcon, InfoIcon, LogoutIcon, PackageIcon, StoreIcon, TruckIcon } from '@/components/ui/icons';
+import { ChevronDownIcon, LogoutIcon, PackageIcon, StoreIcon, TruckIcon } from '@/components/ui/icons';
 import { CustomerTypeBadge, EmptyState, Skeleton, StatusPill } from '@/components/ui/misc';
 import { useToast } from '@/components/ui/toast';
 import { AuthError } from '@/lib/data/users';
@@ -72,12 +72,6 @@ function AccountContent({ user }: { user: User }) {
         </Button>
       </div>
 
-      <div className="mt-6 flex items-start gap-3 rounded-xl border border-ink-800 bg-ink-900 p-4 text-[15px] text-ink-300">
-        <InfoIcon size={20} className="mt-0.5 shrink-0 text-accent-ink" />
-        <p>
-          {t.account.typeInfo[user.customerType]} <span className="text-ink-500">{t.account.typeSetByClub}</span>
-        </p>
-      </div>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
         <section aria-labelledby="orders-title">

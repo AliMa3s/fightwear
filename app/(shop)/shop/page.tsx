@@ -4,7 +4,7 @@ import { ShopView, ShopViewFallback } from '@/components/shop/shop-view';
 
 export const metadata: Metadata = {
   title: 'Shop',
-  description: 'Bokshandschoenen, clubkledij, bescherming en accessoires voor kickboksen, boksen en Muay Thai.',
+  description: 'Bokshandschoenen, vechtkledij, bescherming en accessoires voor boksen, kickboksen, Muay Thai, BJJ en MMA.',
 };
 
 export default function ShopPage() {

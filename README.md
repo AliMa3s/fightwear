@@ -77,21 +77,22 @@ Node.js 20.9 or newer.
 
 You can also just register a new account and make it a member in **Beheer → Klanten**.
 
-## Deploy (Netlify)
+## Deploy (GitHub Pages)
 
-The code stays in a **private** GitHub repository; Netlify builds and hosts the site.
+Live: **https://alima3s.github.io/fightwear/**
 
-1. In Netlify: **Add new project → Import an existing project → GitHub** and pick this repository.
-2. Netlify reads `netlify.toml` (build `npm run build`, publish `out`, Node 22) — just click **Deploy**.
-3. Every push to `main` deploys automatically; pull requests get their own preview link.
-   `.github/workflows/ci.yml` runs lint, typecheck and build on every push as an extra check.
+1. `.github/workflows/pages.yml` builds the static export and publishes it on every push to `main`
+   (repository **Settings → Pages → Source: GitHub Actions**). It can also be started by hand under **Actions**.
+2. GitHub Pages serves the site from a sub-path (`/fightwear/`). The workflow gets it from `actions/configure-pages` and sets
+   `NEXT_PUBLIC_BASE_PATH`; `basePath` / `assetPrefix` / all image paths follow it. With a custom domain the sub-path is empty,
+   and the next deploy picks that up by itself.
+3. `.github/workflows/ci.yml` runs lint, typecheck and build on every push and pull request.
 
 The site is a static export (`output: 'export'`) — no server code. `npm run build` also runs `scripts/postbuild.mjs`, which writes
 the route-segment prefetch files under the dotted names the Next.js client requests (Next 16 exports them as nested folders,
 which a plain static host can't map).
 
-**Other hosts / a sub-path:** the build also works under a sub-path (e.g. GitHub Pages at `https://<user>.github.io/<repo>/`):
-set `NEXT_PUBLIC_BASE_PATH=/<repo>` at build time and `basePath` / `assetPrefix` / all image paths follow it. To test locally:
+To test the sub-path locally:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/fightwear npm run build
@@ -99,6 +100,9 @@ NEXT_PUBLIC_BASE_PATH=/fightwear npm run preview   # http://localhost:4173/fight
 ```
 
 (PowerShell: `$env:NEXT_PUBLIC_BASE_PATH="/fightwear"; npm run build`)
+
+**Netlify instead:** `netlify.toml` holds the Netlify settings (build `npm run build`, publish `out`, Node 22, cache and
+security headers). Import the repository in Netlify and it deploys at the domain root, without a sub-path.
 
 ## Configuration
 
@@ -184,5 +188,6 @@ the best next step.
    functions (e.g. **Netlify** or Vercel) instead of GitHub Pages — implement `PaymentProvider` in `lib/payments/`.
 4. **Order e-mails** (confirmation, ready for pickup, shipped) via e.g. Resend or Postmark.
 5. **Real legal texts** (terms, privacy, cookie notice) and real company details in `config/site.ts`.
-6. **Own domain** (e.g. `shop.fightacademydeinze.be`) and analytics without cookies if wanted.
+6. **Own domain** (e.g. `fightwear.be`): register it and add it under **Settings → Pages → Custom domain**; analytics without
+   cookies if wanted.
 7. Replace demo photos with real product photography of the club collection.

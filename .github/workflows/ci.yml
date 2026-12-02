@@ -1,6 +1,6 @@
 name: CI
 
-# Netlify deploys the site; this only checks every push and pull request.
+# pages.yml publishes the site; this only checks every push and pull request.
 on:
   push:
     branches: [main]

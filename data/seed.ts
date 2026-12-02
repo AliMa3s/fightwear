@@ -23,6 +23,9 @@ import type {
 /** Bump when the seed data changes: browsers with older demo data start fresh. */
 export const SEED_VERSION = 2;
 
+/** The hoodie carries the shop's name (renamed together with the shop, see lib/data/storage.ts). */
+export const BRAND_HOODIE_NAME = `${siteConfig.name} Zip Hoodie`;
+
 const DAY = 24 * 60 * 60 * 1000;
 
 const sizes = (entries: Array<[label: string, stock: number]>): ProductVariant[] =>
@@ -213,7 +216,7 @@ const PRODUCTS: SeedProduct[] = [
   },
   {
     id: 'fight-zip-hoodie',
-    name: 'FIGHT Zip Hoodie',
+    name: BRAND_HOODIE_NAME,
     category: 'kleding',
     description:
       'Hoodie met een volledige rits en zakken waarin je sleutels veilig zitten. Getailleerde pasvorm in een soepele katoenmix die niet uitlubbert.',

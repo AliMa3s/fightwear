@@ -3,7 +3,7 @@ import type { NextConfig } from 'next';
 /**
  * GitHub Pages serves the site from https://<user>.github.io/<repo>/,
  * so the build needs a base path. The deploy workflow sets
- * NEXT_PUBLIC_BASE_PATH (e.g. "/fight-gear"); locally it is empty.
+ * NEXT_PUBLIC_BASE_PATH (e.g. "/fightwear"); locally it is empty.
  */
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/+$/, '');
 

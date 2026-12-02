@@ -3,7 +3,7 @@
  * "Demo resetten" can wipe it in one go. Only used inside lib/data and lib/payments.
  */
 import { siteConfig } from '@/config/site';
-import { createSeed, SEED_VERSION } from '@/data/seed';
+import { BRAND_HOODIE_NAME, createSeed, SEED_VERSION } from '@/data/seed';
 import { setStorageKeyResolver, type DataTopic } from './events';
 import { clearPhotos } from './photos';
 
@@ -92,14 +92,16 @@ export function clearAllKeys(): void {
 }
 
 /**
- * The shop used to be called FAST Gear. Demo data already stored in this browser keeps its accounts,
- * orders, cart and edits: only the old name, and the hoodie named after it, are replaced.
+ * The shop was called FAST Gear and then FIGHT Gear. Demo data already stored in a browser keeps its
+ * accounts, orders, cart and edits: only an old name, and the hoodie named after it, get the current one.
  */
 function renameStoredBrand(): boolean {
   const read = (key: Key) => window.localStorage.getItem(PREFIX + key);
   const renames: Array<[from: string, to: string]> = [
+    ['FAST Zip Hoodie', BRAND_HOODIE_NAME],
+    ['FIGHT Zip Hoodie', BRAND_HOODIE_NAME],
     ['FAST Gear', siteConfig.name],
-    ['FAST Zip Hoodie', 'FIGHT Zip Hoodie'],
+    ['FIGHT Gear', siteConfig.name],
   ];
   // Someone may already have added a product with the new id in the admin: then the old id stays.
   if (!read(KEYS.products)?.includes('"id":"fight-zip-hoodie"')) renames.push(['fast-zip-hoodie', 'fight-zip-hoodie']);
@@ -122,9 +124,9 @@ function renameStoredBrand(): boolean {
  */
 export function ensureSeeded(): void {
   if (!hasStorage()) return;
-  const marker = readJSON<{ version?: number; renamed?: boolean } | null>(KEYS.seeded, null);
+  const marker = readJSON<{ version?: number; brand?: string } | null>(KEYS.seeded, null);
   if (marker?.version === SEED_VERSION) {
-    if (!marker.renamed && renameStoredBrand()) writeJSON(KEYS.seeded, { ...marker, renamed: true });
+    if (marker.brand !== siteConfig.name && renameStoredBrand()) writeJSON(KEYS.seeded, { ...marker, brand: siteConfig.name });
     return;
   }
   if (marker) {
@@ -138,5 +140,5 @@ export function ensureSeeded(): void {
   writeJSON(KEYS.users, seed.users);
   writeJSON(KEYS.orders, seed.orders);
   writeJSON(KEYS.orderCounter, seed.orderCounter);
-  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString(), renamed: true });
+  writeJSON(KEYS.seeded, { version: SEED_VERSION, at: new Date().toISOString(), brand: siteConfig.name });
 }

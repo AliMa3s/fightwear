@@ -1,4 +1,4 @@
-# Beeldcredits – FIGHT Gear (prototype)
+# Beeldcredits – Fightwear (prototype)
 
 Alle foto's komen van [Unsplash](https://unsplash.com) en vallen onder de **Unsplash License** (https://unsplash.com/license): gratis te gebruiken, ook commercieel, en aanpassen mag. Naamsvermelding is niet verplicht, maar we vermelden de fotografen toch. Er zijn geen Unsplash+-foto's gebruikt.
 

@@ -9,7 +9,7 @@
   # Static export: serve ./out as-is, without the Next.js server runtime.
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
-# The shop used to be called FAST Gear: old links to the hoodie keep working.
+# The hoodie used to have another page address: old links keep working.
 [[redirects]]
   from = "/product/fast-zip-hoodie/*"
   to = "/product/fight-zip-hoodie/"

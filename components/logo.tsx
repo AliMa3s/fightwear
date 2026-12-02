@@ -6,7 +6,7 @@ export const LOGO_F_PATH = 'M3.5 35 11 5h24.5l-1.75 7H16.25l-1.125 4.5H28.5L26.8
 export const LOGO_SPARK_PATH = 'M31 16.5h5.5l-1.625 6.5H29.375z';
 
 /**
- * Original FIGHT Gear mark: a forward-leaning "F" whose middle bar breaks
+ * Original Fightwear mark: a forward-leaning "F" whose middle bar breaks
  * into an accent-colored speed spark — motion and punch.
  */
 export function LogoMark({ className }: { className?: string }) {
@@ -50,7 +50,7 @@ export function Logo({
           )}
         >
           <span className="logo-word text-ink-50">{siteConfig.logoText.primary}</span>
-          <span className="logo-word ml-[0.16em] text-accent">{siteConfig.logoText.secondary}</span>
+          <span className="logo-word text-accent">{siteConfig.logoText.secondary}</span>
         </span>
       )}
       <span className="sr-only">{siteConfig.name}</span>

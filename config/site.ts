@@ -8,9 +8,9 @@ export const FIGHT_ACADEMY_URL =
   process.env.NEXT_PUBLIC_FIGHT_ACADEMY_URL || 'https://www.fightacademydeinze.be';
 
 export const siteConfig = {
-  name: 'FIGHT Gear',
-  /** Text-based wordmark: rendered as "FIGHT" + "GEAR" in the display font. */
-  logoText: { primary: 'FIGHT', secondary: 'GEAR' },
+  name: 'Fightwear',
+  /** Text-based wordmark: rendered as one word, "FIGHT" + "WEAR" (accent color), in the display font. */
+  logoText: { primary: 'FIGHT', secondary: 'WEAR' },
   tagline: 'Klaar voor de ring.',
   description:
     'De clubshop van Fight Academy Deinze: handschoenen, kledij, bescherming en accessoires voor kickboksen, boksen en Muay Thai.',

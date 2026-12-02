@@ -1,4 +1,4 @@
-# FIGHT Gear — webshop prototype
+# Fightwear — webshop prototype
 
 A clickable, fully working **front-end prototype** of the webshop for **Fight Academy Deinze** (part of Fast Fitness): gloves,
 clothing, protection and accessories for kickboxing, boxing and Muay Thai. It exists to show the club owner what the shop could
@@ -15,7 +15,7 @@ look like and how easy it is to manage.
   choice in the footer and menu switch to dark (remembered per browser, no flash on load).
   Photo sections (hero, category tiles, member block) stay dark in both modes.
 - Motion (CSS first; animations live under “MOTION” in `app/globals.css`):
-  - The FIGHT GEAR logo drives in on page load; on hover the orange spark zips and the mark leans forward.
+  - The FIGHTWEAR logo drives in on page load; on hover the orange spark zips and the mark leans forward.
   - Hero slider (`components/home/hero-slider.tsx`): three posters that change every 6.5 s. The new photo wipes in from
     the right, the headline rises from a mask and its second line lands with a punch. The progress bars are buttons;
     there is a pause button, swipe works on touch screens, and hovering a button or keyboard focus pauses it.
@@ -94,11 +94,11 @@ which a plain static host can't map).
 set `NEXT_PUBLIC_BASE_PATH=/<repo>` at build time and `basePath` / `assetPrefix` / all image paths follow it. To test locally:
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/fight-gear npm run build
-NEXT_PUBLIC_BASE_PATH=/fight-gear npm run preview   # http://localhost:4173/fight-gear/
+NEXT_PUBLIC_BASE_PATH=/fightwear npm run build
+NEXT_PUBLIC_BASE_PATH=/fightwear npm run preview   # http://localhost:4173/fightwear/
 ```
 
-(PowerShell: `$env:NEXT_PUBLIC_BASE_PATH="/fight-gear"; npm run build`)
+(PowerShell: `$env:NEXT_PUBLIC_BASE_PATH="/fightwear"; npm run build`)
 
 ## Configuration
 
@@ -121,7 +121,7 @@ next to a text wordmark from `config/site.ts`.
   `getCurrentUser`, `updateProfile`, `getUsers`, `setCustomerType`), `orders.ts` (`createOrder`, `getOrders`, `getOrdersForUser`,
   `getOrder`, `updateOrderStatus`), `cart.ts`, `admin.ts`, `photos.ts`. The UI only talks to these functions (through hooks in
   `lib/hooks/use-data.ts`), so a Supabase implementation can replace them without touching the UI.
-- **Storage**: localStorage for products, users, sessions, cart, orders and payments (`fastgear:v1:*` keys, an internal name from before the rename); IndexedDB for
+- **Storage**: localStorage for products, users, sessions, cart, orders and payments (`fastgear:v1:*` keys, an internal name from the first shop name); IndexedDB for
   uploaded product photos. `lib/data/events.ts` keeps all open tabs in sync.
 - **Payments** (`lib/payments/`): `createPayment(order)` and `handlePaymentResult(paymentId, outcome?)` behind a
   `PaymentProvider` interface. The fake provider is used now; a Mollie provider can implement the same interface.

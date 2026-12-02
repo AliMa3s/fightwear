@@ -1,5 +1,5 @@
 // Serves the static export in ./out like GitHub Pages would (base path + gzip).
-// Usage: npm run build && npm run preview   (optionally NEXT_PUBLIC_BASE_PATH=/fight-gear)
+// Usage: npm run build && npm run preview   (optionally NEXT_PUBLIC_BASE_PATH=/fightwear)
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import http from 'node:http';
@@ -59,5 +59,5 @@ http
     (gzip ? stream.pipe(createGzip()) : stream).pipe(res);
   })
   .listen(port, () => {
-    console.log(`FIGHT Gear preview: http://localhost:${port}${base}/`);
+    console.log(`Fightwear preview: http://localhost:${port}${base}/`);
   });

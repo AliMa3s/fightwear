@@ -7,7 +7,7 @@ import { Logo, LogoMark } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
 import { ThemeToggle } from '@/components/ui/theme-switch';
-import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, PackageIcon, RulerIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
+import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, MailIcon, PackageIcon, RulerIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
 import { useToast } from '@/components/ui/toast';
 import { siteConfig } from '@/config/site';
 import { adminLogin, adminLogout, isAdminLoggedIn } from '@/lib/data/admin';
@@ -17,11 +17,13 @@ import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
 
 const NAV = [
-  { href: routes.admin.home, label: t.admin.nav.dashboard, icon: GridIcon, exact: true },
-  { href: routes.admin.products, label: t.admin.nav.products, icon: TagIcon },
-  { href: routes.admin.orders, label: t.admin.nav.orders, icon: PackageIcon },
-  { href: routes.admin.customers, label: t.admin.nav.customers, icon: UsersIcon },
-  { href: routes.admin.sizeTables, label: t.admin.nav.sizeTables, icon: RulerIcon },
+  // `short`: label in the phone bottom bar, where six items share the width.
+  { href: routes.admin.home, label: t.admin.nav.dashboard, short: t.admin.navShort.dashboard, icon: GridIcon, exact: true },
+  { href: routes.admin.products, label: t.admin.nav.products, short: t.admin.navShort.products, icon: TagIcon },
+  { href: routes.admin.orders, label: t.admin.nav.orders, short: t.admin.navShort.orders, icon: PackageIcon },
+  { href: routes.admin.customers, label: t.admin.nav.customers, short: t.admin.navShort.customers, icon: UsersIcon },
+  { href: routes.admin.sizeTables, label: t.admin.nav.sizeTables, short: t.admin.navShort.sizeTables, icon: RulerIcon },
+  { href: routes.admin.contact, label: t.admin.nav.contact, short: t.admin.navShort.contact, icon: MailIcon },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {
@@ -207,23 +209,24 @@ function AdminFrame({ children }: { children: ReactNode }) {
         aria-label={t.admin.title}
         className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-800 bg-ink-950/95 pb-[calc(env(safe-area-inset-bottom)+var(--badge-h,0px))] backdrop-blur-xl lg:hidden"
       >
-        <ul className="grid grid-cols-4">
-          {NAV.map(({ href, label, icon: Icon, exact }) => {
+        <ul className="grid grid-cols-6">
+          {NAV.map(({ href, label, short, icon: Icon, exact }) => {
             const active = isActive(href, exact);
             return (
               <li key={href}>
                 <Link
                   href={href}
+                  aria-label={label}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] font-medium transition-colors',
+                    'flex min-h-16 flex-col items-center justify-center gap-1 text-[11.5px] font-medium transition-colors',
                     active ? 'text-ink-50' : 'text-ink-400',
                   )}
                 >
-                  <span className={cn('flex h-8 w-14 items-center justify-center rounded-full transition-colors', active && 'bg-accent-soft text-accent-ink')}>
+                  <span className={cn('flex h-8 w-12 items-center justify-center rounded-full transition-colors', active && 'bg-accent-soft text-accent-ink')}>
                     <Icon size={22} />
                   </span>
-                  {label}
+                  {short}
                 </Link>
               </li>
             );

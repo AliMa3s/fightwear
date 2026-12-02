@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getVersion, subscribe, type DataTopic } from '@/lib/data/events';
 import { getOrder, getOrders, getOrdersForUser } from '@/lib/data/orders';
 import { getProduct, getProducts } from '@/lib/data/products';
+import { DEFAULT_CONTACT, getContact } from '@/lib/data/contact';
 import { getSizeTables } from '@/lib/data/size-tables';
 import { getUsers } from '@/lib/data/users';
-import type { Order, OrderStatus, Product, SizeTable, User } from '@/lib/types';
+import type { ContactInfo, Order, OrderStatus, Product, SizeTable, User } from '@/lib/types';
 
 /** Re-renders when data of a topic changes (in this tab or another tab). */
 export function useDataVersion(topic: DataTopic): number {
@@ -129,6 +130,13 @@ export function useSizeTables() {
   const version = useDataVersion('sizeTables');
   const { data, loading } = useResource<SizeTable[]>('size-tables', version, getSizeTables);
   return { tables: data ?? [], loading };
+}
+
+/** Contact page content and pickup point; the defaults show until the stored version is read. */
+export function useContactInfo() {
+  const version = useDataVersion('contact');
+  const { data, loading } = useResource<ContactInfo>('contact', version, getContact);
+  return { contact: data ?? DEFAULT_CONTACT, loading };
 }
 
 export function useUsers() {

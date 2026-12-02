@@ -36,5 +36,6 @@ export const routes = {
     order: (id: string) => `/admin/bestellingen/detail/?id=${encodeURIComponent(id)}`,
     customers: '/admin/klanten/',
     sizeTables: '/admin/maattabellen/',
+    contact: '/admin/contact/',
   },
 } as const;

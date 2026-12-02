@@ -6,10 +6,9 @@ import { OrderLines } from '@/components/shop/order-summary';
 import { ButtonLink } from '@/components/ui/button';
 import { AlertIcon, ArrowLeftIcon, MailIcon, PhoneIcon, PinIcon, StoreIcon, TruckIcon } from '@/components/ui/icons';
 import { CustomerTypeBadge, EmptyState, MethodBadge, Skeleton, StatusPill } from '@/components/ui/misc';
-import { siteConfig } from '@/config/site';
 import { statusOptions } from '@/lib/admin-helpers';
 import { formatDateTime, formatPrice } from '@/lib/format';
-import { useOrder } from '@/lib/hooks/use-data';
+import { useOrder, useContactInfo } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import { cn } from '@/lib/utils';
@@ -17,6 +16,7 @@ import { AdminCard } from './admin-shell';
 import { useOrderStatusChange } from './order-actions';
 
 export function OrderDetail() {
+  const { contact } = useContactInfo();
   const id = useSearchParams().get('id');
   const { order, loading } = useOrder(id);
   const { change, busy, dialog } = useOrderStatusChange();
@@ -129,7 +129,7 @@ export function OrderDetail() {
                 {delivery.address.postalCode} {delivery.address.city}
               </span>
             ) : (
-              <span>{siteConfig.pickup.address}</span>
+              <span>{contact.pickupAddress}</span>
             )}
           </p>
           <div className="mt-4 border-t border-ink-800 pt-4">

@@ -17,7 +17,7 @@ import { seedCatalog } from '@/data/seed';
 import { totalStock } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { useDocumentTitle } from '@/lib/hooks/use-document-title';
-import { useProduct, useProducts, useSizeTables } from '@/lib/hooks/use-data';
+import { useProduct, useProducts, useSizeTables, useContactInfo } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { getPrice } from '@/lib/pricing';
 import { routes } from '@/lib/routes';
@@ -75,6 +75,7 @@ function StockIndicator({ stock, selected }: { stock: number; selected: boolean 
 }
 
 function ProductDetail({ product }: { product: Product }) {
+  const { contact } = useContactInfo();
   const { user } = useAuth();
   const { add, items, openCart } = useCart();
   const toast = useToast();
@@ -274,7 +275,7 @@ function ProductDetail({ product }: { product: Product }) {
               </Accordion>
               <Accordion title={t.product.deliveryTitle} icon={<StoreIcon size={18} />}>
                 {t.product.deliveryText(
-                  siteConfig.pickup.address,
+                  contact.pickupAddress,
                   formatPrice(siteConfig.shipping.flatRate),
                   siteConfig.shipping.deliveryTime,
                 )}

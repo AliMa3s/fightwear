@@ -7,7 +7,7 @@ import { AlertIcon, CheckIcon, PinIcon, SearchIcon, StoreIcon, TruckIcon, XCircl
 import { EmptyState, MethodBadge, Skeleton } from '@/components/ui/misc';
 import { siteConfig } from '@/config/site';
 import { formatDateTime } from '@/lib/format';
-import { useOrder } from '@/lib/hooks/use-data';
+import { useOrder, useContactInfo } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
 import type { Order, OrderStatus } from '@/lib/types';
@@ -52,6 +52,7 @@ export function OrderProgress({ order }: { order: Order }) {
 }
 
 export function OrderConfirmationView() {
+  const { contact } = useContactInfo();
   const id = useSearchParams().get('id');
   const { user, ready } = useAuth();
   const { order, loading } = useOrder(id);
@@ -105,7 +106,7 @@ export function OrderConfirmationView() {
             {isPickup ? t.order.pickupTitle : t.order.shippingTitle}
           </h2>
           {isPickup ? (
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-300">{t.order.pickupText(siteConfig.pickup.address)}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink-300">{t.order.pickupText(contact.pickupAddress)}</p>
           ) : (
             <>
               <p className="mt-3 text-[15px] text-ink-300">{t.order.shippingText(siteConfig.shipping.deliveryTime)}</p>

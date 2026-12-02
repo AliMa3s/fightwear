@@ -4,9 +4,9 @@
  * With Supabase this can be replaced by realtime subscriptions.
  */
 
-export type DataTopic = 'products' | 'users' | 'orders' | 'cart' | 'session' | 'admin' | 'payments' | 'sizeTables';
+export type DataTopic = 'products' | 'users' | 'orders' | 'cart' | 'session' | 'admin' | 'payments' | 'sizeTables' | 'contact';
 
-const TOPICS: DataTopic[] = ['products', 'users', 'orders', 'cart', 'session', 'admin', 'payments', 'sizeTables'];
+const TOPICS: DataTopic[] = ['products', 'users', 'orders', 'cart', 'session', 'admin', 'payments', 'sizeTables', 'contact'];
 
 const listeners = new Map<DataTopic, Set<() => void>>(TOPICS.map((topic) => [topic, new Set()]));
 const versions = new Map<DataTopic, number>(TOPICS.map((topic) => [topic, 0]));

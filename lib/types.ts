@@ -15,6 +15,27 @@ export interface SizeTable {
   rows: string[][];
 }
 
+/** One block on the contact page. "pickup" shows the pickup address and hours. */
+export type ContactBlockType = 'email' | 'phone' | 'whatsapp' | 'address' | 'hours' | 'link' | 'text' | 'pickup';
+
+export interface ContactBlock {
+  id: string;
+  type: ContactBlockType;
+  label: string;
+  value: string;
+}
+
+/** Contact page and pickup point, edited in Beheer → Contact. */
+export interface ContactInfo {
+  intro: string;
+  blocks: ContactBlock[];
+  note: string;
+  /** Also shown at checkout, in the footer and on product pages. */
+  pickupAddress: string;
+  pickupHours: string;
+  showCompany: boolean;
+}
+
 export type CustomerType = 'klant' | 'abonnee' | 'personeel';
 
 export type ProductBadge = 'nieuw' | 'sale';

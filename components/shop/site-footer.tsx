@@ -3,6 +3,7 @@ import { Logo } from '@/components/logo';
 import { MethodBadge } from '@/components/ui/misc';
 import { ThemeSwitcher } from '@/components/ui/theme-switch';
 import { siteConfig } from '@/config/site';
+import { PickupAddress } from './contact-content';
 import { CATEGORY_IDS } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
@@ -43,7 +44,7 @@ export function SiteFooter() {
           <p className="mt-6 text-sm leading-relaxed text-ink-400">
             {t.footer.pickup}
             <br />
-            {siteConfig.pickup.address}
+            <PickupAddress />
           </p>
           <h2 className="eyebrow mt-7 text-ink-400">{t.theme.label}</h2>
           <ThemeSwitcher className="mt-3 max-w-xs" />

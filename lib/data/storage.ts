@@ -21,6 +21,7 @@ export const KEYS = {
   adminSession: 'admin-session',
   payments: 'payments',
   sizeTables: 'size-tables',
+  contact: 'contact',
 } as const;
 
 type Key = (typeof KEYS)[keyof typeof KEYS];
@@ -36,6 +37,7 @@ const KEY_TOPICS: Record<Key, DataTopic | 'all'> = {
   'admin-session': 'admin',
   payments: 'payments',
   'size-tables': 'sizeTables',
+  contact: 'contact',
 };
 
 setStorageKeyResolver((fullKey) => {

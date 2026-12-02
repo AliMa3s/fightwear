@@ -14,6 +14,7 @@ import { siteConfig } from '@/config/site';
 import type { CartLine, CartTotals } from '@/lib/cart';
 import { checkStock } from '@/lib/data/products';
 import { formatPrice } from '@/lib/format';
+import { useContactInfo } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { createPayment } from '@/lib/payments';
 import { routes } from '@/lib/routes';
@@ -37,6 +38,7 @@ type Errors = Partial<Record<'name' | 'email' | 'street' | 'postalCode' | 'city'
 const FIELD_ORDER: Array<keyof Errors> = ['name', 'email', 'street', 'postalCode', 'city', 'terms'];
 
 function CheckoutForm({ user }: { user: User }) {
+  const { contact: shop } = useContactInfo();
   const router = useRouter();
   const [contact, setContact] = useState({ name: user.name, email: user.email, phone: user.phone, childName: user.childName });
   const [delivery, setDelivery] = useState<DeliveryMethod>('afhalen');
@@ -217,7 +219,7 @@ function CheckoutForm({ user }: { user: User }) {
                 onChange={() => setDelivery('afhalen')}
                 icon={<StoreIcon />}
                 title={t.checkout.pickup}
-                description={siteConfig.pickup.address}
+                description={shop.pickupAddress}
                 aside={<span className="text-success">{t.checkout.free}</span>}
               />
               <RadioCard
@@ -232,7 +234,7 @@ function CheckoutForm({ user }: { user: User }) {
               />
             </div>
             {delivery === 'afhalen' ? (
-              <p className="mt-4 text-sm leading-relaxed text-ink-400">{t.checkout.pickupInfo(siteConfig.pickup.hours)}</p>
+              <p className="mt-4 text-sm leading-relaxed text-ink-400">{t.checkout.pickupInfo(shop.pickupHours)}</p>
             ) : (
               <div className="mt-5 grid animate-fade-in gap-4 rounded-xl border border-ink-800 bg-ink-925 p-4 sm:grid-cols-[1fr_8rem_1fr] sm:p-5">
                 <TextField

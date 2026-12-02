@@ -7,7 +7,7 @@ import { Logo, LogoMark } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/field';
 import { ThemeToggle } from '@/components/ui/theme-switch';
-import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, PackageIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
+import { AlertIcon, ExternalIcon, GridIcon, InfoIcon, LogoutIcon, PackageIcon, RulerIcon, TagIcon, UsersIcon } from '@/components/ui/icons';
 import { useToast } from '@/components/ui/toast';
 import { siteConfig } from '@/config/site';
 import { adminLogin, adminLogout, isAdminLoggedIn } from '@/lib/data/admin';
@@ -21,6 +21,7 @@ const NAV = [
   { href: routes.admin.products, label: t.admin.nav.products, icon: TagIcon },
   { href: routes.admin.orders, label: t.admin.nav.orders, icon: PackageIcon },
   { href: routes.admin.customers, label: t.admin.nav.customers, icon: UsersIcon },
+  { href: routes.admin.sizeTables, label: t.admin.nav.sizeTables, icon: RulerIcon },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {

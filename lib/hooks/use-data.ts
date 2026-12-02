@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getVersion, subscribe, type DataTopic } from '@/lib/data/events';
 import { getOrder, getOrders, getOrdersForUser } from '@/lib/data/orders';
 import { getProduct, getProducts } from '@/lib/data/products';
+import { getSizeTables } from '@/lib/data/size-tables';
 import { getUsers } from '@/lib/data/users';
-import type { Order, OrderStatus, Product, User } from '@/lib/types';
+import type { Order, OrderStatus, Product, SizeTable, User } from '@/lib/types';
 
 /** Re-renders when data of a topic changes (in this tab or another tab). */
 export function useDataVersion(topic: DataTopic): number {
@@ -121,6 +122,13 @@ export function useOrder(id: string | null) {
     id ? getOrder(id) : Promise.resolve(null),
   );
   return { order: data ?? null, loading };
+}
+
+/** All size tables (defaults until they are edited in Beheer). */
+export function useSizeTables() {
+  const version = useDataVersion('sizeTables');
+  const { data, loading } = useResource<SizeTable[]>('size-tables', version, getSizeTables);
+  return { tables: data ?? [], loading };
 }
 
 export function useUsers() {

@@ -3,7 +3,7 @@
  * "Demo resetten" can wipe it in one go. Only used inside lib/data and lib/payments.
  */
 import { siteConfig } from '@/config/site';
-import { BRAND_HOODIE_NAME, BRAND_PULLOVER_NAME, BRAND_TEE_NAME, createSeed, SEED_VERSION } from '@/data/seed';
+import { BRAND_HOODIE_NAME, BRAND_PULLOVER_NAME, BRAND_TEE_NAME, createSeed, SEED_VERSION, STARTER_SET_ID } from '@/data/seed';
 import { setStorageKeyResolver, type DataTopic } from './events';
 import { clearPhotos } from './photos';
 
@@ -20,6 +20,7 @@ export const KEYS = {
   session: 'session',
   adminSession: 'admin-session',
   payments: 'payments',
+  sizeTables: 'size-tables',
 } as const;
 
 type Key = (typeof KEYS)[keyof typeof KEYS];
@@ -34,6 +35,7 @@ const KEY_TOPICS: Record<Key, DataTopic | 'all'> = {
   session: 'session',
   'admin-session': 'admin',
   payments: 'payments',
+  'size-tables': 'sizeTables',
 };
 
 setStorageKeyResolver((fullKey) => {
@@ -95,7 +97,8 @@ export function clearAllKeys(): void {
  * The shop was called FAST Gear and then FIGHT Gear, and two products used to carry the club name. Demo data
  * already stored in a browser keeps its accounts, orders, cart and edits: only old names and ids get the current ones.
  */
-const CONTENT_REV = 2;
+/** 2: club names gone. 3: the starter set (new category) is added to stored products. */
+const CONTENT_REV = 3;
 
 function renameStoredBrand(): boolean {
   const read = (key: Key) => window.localStorage.getItem(PREFIX + key);
@@ -120,6 +123,9 @@ function renameStoredBrand(): boolean {
       const renamed = renames.reduce((text, [from, to]) => text.replaceAll(from, to), raw);
       if (renamed !== raw) window.localStorage.setItem(PREFIX + key, renamed);
     }
+    const stored = readJSON<Array<{ id: string }>>(KEYS.products, []);
+    const starter = createSeed(new Date()).products.find((p) => p.id === STARTER_SET_ID);
+    if (starter && !stored.some((p) => p.id === STARTER_SET_ID)) writeJSON(KEYS.products, [...stored, starter]);
     return true;
   } catch {
     return false; // Storage full: try again on the next visit.

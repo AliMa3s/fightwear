@@ -17,7 +17,7 @@ import { seedCatalog } from '@/data/seed';
 import { totalStock } from '@/lib/catalog';
 import { formatPrice } from '@/lib/format';
 import { useDocumentTitle } from '@/lib/hooks/use-document-title';
-import { useProduct, useProducts } from '@/lib/hooks/use-data';
+import { useProduct, useProducts, useSizeTables } from '@/lib/hooks/use-data';
 import { t } from '@/lib/i18n';
 import { getPrice } from '@/lib/pricing';
 import { routes } from '@/lib/routes';
@@ -99,7 +99,9 @@ function ProductDetail({ product }: { product: Product }) {
   const maxReached = !!variant && variant.stock > 0 && available === 0;
   const qty = Math.max(1, Math.min(quantity, Math.max(1, available)));
   const kindLabel = product.variantKind === 'gewicht' ? t.product.weight : t.product.size;
-  const hasSizeGuide = hasVariants && product.category !== 'accessoires';
+  const { tables: allTables } = useSizeTables();
+  const sizeTables = allTables.filter((table) => table.category === product.category);
+  const hasSizeGuide = hasVariants && sizeTables.length > 0;
 
   const related = useMemo(
     () => products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4),
@@ -322,7 +324,7 @@ function ProductDetail({ product }: { product: Product }) {
         </div>
       </div>
 
-      <SizeGuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} category={product.category} />
+      <SizeGuideDialog open={guideOpen} onClose={() => setGuideOpen(false)} tables={sizeTables} />
     </div>
   );
 }

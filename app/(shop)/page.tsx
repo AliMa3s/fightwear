@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/ui/misc';
 import { CATEGORY_IDS, CATEGORY_IMAGES } from '@/lib/catalog';
 import { t } from '@/lib/i18n';
 import { routes } from '@/lib/routes';
-import { asset } from '@/lib/utils';
+import { asset, cn } from '@/lib/utils';
 
 const USP_ICONS = [StoreIcon, TruckIcon, CardIcon, ReturnIcon];
 
@@ -46,13 +46,17 @@ export default function HomePage() {
       {/* ——— Categories: tiles wipe up one after the other, photos settle into place ——— */}
       <section className="wrap pt-16 sm:pt-20">
         <SectionHeading title={t.home.categoriesTitle} />
-        <ul data-theme="dark" className="stagger stagger-wipe grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
-          {CATEGORY_IDS.map((category) => (
-            <li key={category}>
+        <ul data-theme="dark" className="stagger stagger-wipe grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-4">
+          {CATEGORY_IDS.map((category, index) => (
+            // An odd last tile spans the full row on phones and tablets.
+            <li key={category} className={cn(index === CATEGORY_IDS.length - 1 && CATEGORY_IDS.length % 2 === 1 && 'col-span-2 lg:col-span-1')}>
               {/* overflow-clip (not hidden) so the photo's scroll animation follows the page. */}
               <Link
                 href={routes.shop({ categorie: category })}
-                className="group relative block aspect-[4/5] overflow-clip rounded-xl bg-ink-900 ring-1 ring-inset ring-ink-50/[0.05]"
+                className={cn(
+                  'group relative block overflow-clip rounded-xl bg-ink-900 ring-1 ring-inset ring-ink-50/[0.05]',
+                  index === CATEGORY_IDS.length - 1 && CATEGORY_IDS.length % 2 === 1 ? 'aspect-[8/5] lg:aspect-[4/5]' : 'aspect-[4/5]',
+                )}
               >
                 <div className="settle-img absolute inset-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +75,7 @@ export default function HomePage() {
                   <ArrowRightIcon size={18} />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                  <p className="heading text-[clamp(1.2rem,5.6vw,1.65rem)] text-ink-50 sm:text-4xl lg:text-[1.85rem] xl:text-4xl">
+                  <p className="heading text-[clamp(1.2rem,5.6vw,1.65rem)] text-ink-50 sm:text-4xl lg:text-[1.45rem] xl:text-[1.8rem]">
                     {t.categories[category].label}
                   </p>
                   <p className="mt-1 flex items-center gap-1 text-[13px] font-medium text-ink-300 sm:hidden">

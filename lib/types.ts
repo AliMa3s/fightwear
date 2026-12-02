@@ -3,7 +3,17 @@
  * All money amounts are integers in euro cents, including VAT.
  */
 
-export type CategoryId = 'handschoenen' | 'kleding' | 'bescherming' | 'accessoires';
+export type CategoryId = 'handschoenen' | 'kleding' | 'bescherming' | 'accessoires' | 'startersets';
+
+/** A size table (maattabel) shown on product pages of its category; edited in Beheer. */
+export interface SizeTable {
+  id: string;
+  category: CategoryId;
+  title: string;
+  headers: string[];
+  /** Each row has one cell per header; the first cell is the size. */
+  rows: string[][];
+}
 
 export type CustomerType = 'klant' | 'abonnee' | 'personeel';
 

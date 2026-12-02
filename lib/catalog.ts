@@ -1,13 +1,14 @@
 import type { CategoryId, VariantKind } from './types';
 
 /** The fixed shop categories, in display order. Labels live in lib/i18n. */
-export const CATEGORY_IDS: CategoryId[] = ['handschoenen', 'kleding', 'bescherming', 'accessoires'];
+export const CATEGORY_IDS: CategoryId[] = ['handschoenen', 'bescherming', 'kleding', 'accessoires', 'startersets'];
 
 export const CATEGORY_IMAGES: Record<CategoryId, string> = {
   handschoenen: 'categories/handschoenen',
   kleding: 'categories/kleding',
   bescherming: 'categories/bescherming',
   accessoires: 'categories/accessoires',
+  startersets: 'products/gloves-red-2',
 };
 
 export function isCategoryId(value: unknown): value is CategoryId {
@@ -44,6 +45,13 @@ export const SIZE_PRESETS: Record<CategoryId, { kind: Exclude<VariantKind, 'geen
     groups: [
       { label: 'Maat', options: ['S', 'M', 'L'] },
       { label: 'Lengte', options: ['2,5 m', '3,5 m', '4,5 m'] },
+    ],
+  },
+  startersets: {
+    kind: 'maat',
+    groups: [
+      { label: 'Set', options: ['XS', 'S', 'M', 'L', 'XL'] },
+      { label: 'Leeftijd', options: ['Junior', 'Senior'] },
     ],
   },
 };

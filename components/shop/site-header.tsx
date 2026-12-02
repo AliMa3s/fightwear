@@ -42,7 +42,7 @@ export function SiteHeader() {
             <MenuIcon />
           </IconButton>
 
-          <Link href={routes.home} className="logo-link mr-auto flex min-h-11 items-center rounded-md lg:mr-8">
+          <Link href={routes.home} className="logo-link mr-auto flex min-h-11 items-center rounded-md lg:mr-5 xl:mr-8">
             {/* Slightly smaller name on the narrowest phones, so it fits next to the buttons. */}
             <Logo animated textClassName="max-[379px]:text-[1.3rem]" />
           </Link>
@@ -115,7 +115,7 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'group relative flex h-11 items-center rounded-md px-3 font-display text-[17px] font-bold uppercase tracking-[0.06em] transition-colors',
+        'group relative flex h-11 items-center rounded-md px-2 font-display text-[16px] font-bold uppercase tracking-[0.05em] xl:px-3 xl:text-[17px] xl:tracking-[0.06em] transition-colors',
         active ? 'text-ink-50' : 'text-ink-300 hover:text-ink-50',
       )}
     >

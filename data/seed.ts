@@ -27,6 +27,7 @@ export const SEED_VERSION = 2;
 export const BRAND_HOODIE_NAME = `${siteConfig.name} Zip Hoodie`;
 export const BRAND_TEE_NAME = `${siteConfig.name} T-shirt`;
 export const BRAND_PULLOVER_NAME = `${siteConfig.name} Hoodie`;
+export const STARTER_SET_ID = 'starterset-kickboksen';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -488,6 +489,35 @@ const PRODUCTS: SeedProduct[] = [
     badge: null,
     sortOrder: 20,
     ageDays: 140,
+  },
+
+  // ——— Startersets ———
+  {
+    id: STARTER_SET_ID,
+    name: 'Starterset Kickboksen',
+    category: 'startersets',
+    description:
+      'Alles voor je eerste lessen in één pakket: bokshandschoenen, scheenbeschermers, bandages en een bitje. Kies je set-maat — in de maattabel zie je welke maat van elk onderdeel erin zit.\n\nVoordeliger dan alles apart.',
+    images: [
+      photo('gloves-red-1', 'Rode bokshandschoenen'),
+      photo('shin-guards-1', 'Scheenbeschermers (voorlopige afbeelding)'),
+      photo('handwraps-2', 'Opgerolde bandages'),
+      photo('mouthguard-1', 'Bitje'),
+    ],
+    price: 8995,
+    discount: null,
+    variantKind: 'maat',
+    variants: sizes([
+      ['XS', 3],
+      ['S', 5],
+      ['M', 6],
+      ['L', 5],
+      ['XL', 3],
+    ]),
+    visible: true,
+    badge: 'nieuw',
+    sortOrder: 1,
+    ageDays: 1,
   },
 ];
 
